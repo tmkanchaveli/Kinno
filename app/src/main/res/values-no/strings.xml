@@ -1148,4 +1148,12 @@
     <string name="player_compact_season_episode">S%1$d:E%2$d</string>
     <string name="kinno_about_origin">En uavhengig versjon basert på Nuvio TV fra Tapframe og bidragsytere.</string>
     <string name="kinno_about_scan">Skann med telefonen for å åpne eller dele lenken.</string>
+    <string name="sports_connect_live_tv">Koble til direkte-TV</string>
+    <string name="sports_no_live_channels">Sjekk at kilden for direkte-TV er aktivert og inneholder kanaler.</string>
+    <string name="livetv_guide_empty">Legg til en kilde for å se kanaler og sendetider.</string>
+    <string name="connect_playback_source">Koble til en avspillingskilde</string>
+    <string name="playback_addon_link">Lenke til tillegg</string>
+    <string name="playback_source_help">For å se filmer og serier kan du skrive inn en lenke fra leverandøren eller legge den til fra telefonen.</string>
+    <string name="playback_live_playlist">Legg til spilleliste for direkte-TV</string>
+    <string name="search_source_number">Kilde %1$d</string>
 </resources>

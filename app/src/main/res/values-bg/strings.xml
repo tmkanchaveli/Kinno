@@ -2557,7 +2557,6 @@
     <string name="cd_trailer_controls">Управление на трейлъра</string>
     <string name="cd_seek_bar">Лента за търсене</string>
     <string name="cd_unlink">Прекратяване на връзката</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Лого на Trakt</string>
     <string name="cd_trakt_qr">QR код за активиране на Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -3415,4 +3414,12 @@
     <string name="appearance_restore_kinno_colors_summary">Използване на оригиналната палитра и фона на Kinno за този профил</string>
     <string name="kinno_about_origin">Независима версия, базирана на Nuvio TV от Tapframe и сътрудници.</string>
     <string name="kinno_about_scan">Сканирайте кода с телефона си, за да отворите или споделите връзката.</string>
+    <string name="sports_connect_live_tv">Свързване на телевизия на живо</string>
+    <string name="sports_no_live_channels">Проверете дали източникът за телевизия на живо е активен и има канали.</string>
+    <string name="livetv_guide_empty">Добавете източник, за да видите каналите и програмата.</string>
+    <string name="connect_playback_source">Свързване на източник за възпроизвеждане</string>
+    <string name="playback_addon_link">Връзка към добавката</string>
+    <string name="playback_source_help">За да гледате филми и сериали, въведете връзката от доставчика си или я добавете от телефона си.</string>
+    <string name="playback_live_playlist">Добавяне на списък с канали на живо</string>
+    <string name="search_source_number">Източник %1$d</string>
 </resources>

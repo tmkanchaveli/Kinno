@@ -377,6 +377,14 @@ internal fun TopNavigationDock(
                             requestedPrimaryFocus = null
                             autoNavigationRoute = null
                         }
+                    }.focusProperties {
+                        // Entering from page content must not select the nearest geometric tab.
+                        // Leave horizontal navigation, pointer and explicit focus requests alone.
+                        onEnter = {
+                            if (requestedFocusDirection == FocusDirection.Up && currentRoute in primaryRoutes) {
+                                requesters[currentRoute]?.requestFocus()
+                            }
+                        }
                     }.focusGroup()
                     .onPreviewKeyEvent { event ->
                         if (event.key == Key.DirectionLeft || event.key == Key.DirectionRight) {

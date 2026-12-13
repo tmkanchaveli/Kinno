@@ -2588,7 +2588,6 @@
     <string name="cd_trailer_controls">Nút điều khiển trailer</string>
     <string name="cd_seek_bar">Thanh tua</string>
     <string name="cd_unlink">Hủy liên kết</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">Mã QR kích hoạt Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -3447,4 +3446,12 @@
     <string name="appearance_restore_kinno_colors_summary">Dùng bảng màu và hình nền gốc của Kinno cho hồ sơ này</string>
     <string name="kinno_about_origin">Phiên bản độc lập dựa trên Nuvio TV của Tapframe và các cộng tác viên.</string>
     <string name="kinno_about_scan">Quét bằng điện thoại để mở hoặc chia sẻ liên kết này.</string>
+    <string name="sports_connect_live_tv">Kết nối truyền hình trực tiếp</string>
+    <string name="sports_no_live_channels">Kiểm tra xem nguồn truyền hình trực tiếp đã bật và có kênh hay chưa.</string>
+    <string name="livetv_guide_empty">Thêm nguồn để xem các kênh và lịch phát sóng.</string>
+    <string name="connect_playback_source">Kết nối nguồn phát</string>
+    <string name="playback_addon_link">Liên kết tiện ích</string>
+    <string name="playback_source_help">Để xem phim lẻ và phim bộ, hãy nhập liên kết của nhà cung cấp hoặc thêm liên kết từ điện thoại.</string>
+    <string name="playback_live_playlist">Thêm danh sách kênh truyền hình trực tiếp</string>
+    <string name="search_source_number">Nguồn %1$d</string>
 </resources>

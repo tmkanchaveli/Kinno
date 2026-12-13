@@ -2332,7 +2332,6 @@
 <string name="cd_preview">Anteprima</string>
 <string name="cd_test">Test</string>
 <string name="cd_unlink">Scollega</string>
-<string name="cd_nuvio_logo">Kinno</string>
 <string name="cd_trakt_logo">Logo Trakt</string>
 <string name="cd_trakt_qr">QR attivazione Trakt</string>
 <string name="cd_imdb">IMDb</string>
@@ -3374,4 +3373,12 @@
     <string name="player_compact_season_episode">S%1$d:E%2$d</string>
     <string name="kinno_about_origin">Versione indipendente basata su Nuvio TV di Tapframe e collaboratori.</string>
     <string name="kinno_about_scan">Scansiona con il telefono per aprire o condividere il link.</string>
+    <string name="sports_connect_live_tv">Collega la TV in diretta</string>
+    <string name="sports_no_live_channels">Verifica che la sorgente TV in diretta sia attiva e contenga canali.</string>
+    <string name="livetv_guide_empty">Aggiungi una sorgente per vedere i canali e gli orari dei programmi.</string>
+    <string name="connect_playback_source">Collega una sorgente di riproduzione</string>
+    <string name="playback_addon_link">Link dell’addon</string>
+    <string name="playback_source_help">Per guardare film e serie, inserisci il link del tuo fornitore o aggiungilo dal telefono.</string>
+    <string name="playback_live_playlist">Aggiungi una playlist TV in diretta</string>
+    <string name="search_source_number">Sorgente %1$d</string>
 </resources>

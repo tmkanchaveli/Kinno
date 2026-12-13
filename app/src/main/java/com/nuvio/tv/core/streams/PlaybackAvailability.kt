@@ -23,9 +23,14 @@ internal data class PlaybackAvailability(
     val addons: List<Addon> = emptyList(),
     val scrapers: List<ScraperInfo> = emptyList(),
     val isLoaded: Boolean = false,
+    val hasEnabledServer: Boolean = false,
     private val cachedMeta: (String, String) -> Meta? = { _, _ -> null },
     private val serverStreams: (String, String) -> Boolean = { _, _ -> false }
 ) {
+    // A configured source may not accept this particular title's type or ID.
+    val hasPlaybackSource = hasEnabledServer || scrapers.any { it.enabled } ||
+        addons.any { addon -> addon.enabled && addon.resources.any { it.name == "stream" } }
+
     fun canStream(
         type: String,
         videoId: String,

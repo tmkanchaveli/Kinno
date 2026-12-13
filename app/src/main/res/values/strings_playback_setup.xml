@@ -1,0 +1,7 @@
+<resources>
+    <string name="connect_playback_source">Connect a playback source</string>
+    <string name="playback_addon_link">Add-on link</string>
+    <string name="playback_source_help">To watch movies and series, enter a link from your provider or add it from your phone.</string>
+    <string name="playback_live_playlist">Add a Live TV playlist</string>
+    <string name="search_source_number">Source %1$d</string>
+</resources>

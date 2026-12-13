@@ -1,0 +1,5 @@
+<resources>
+    <string name="sports_connect_live_tv">Connect Live TV</string>
+    <string name="sports_no_live_channels">Check that your Live TV source is enabled and has channels.</string>
+    <string name="livetv_guide_empty">Add a source to see channels and programme times.</string>
+</resources>

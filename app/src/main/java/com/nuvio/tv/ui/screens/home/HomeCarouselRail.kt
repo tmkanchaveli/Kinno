@@ -269,7 +269,7 @@ internal fun HomeCarouselCard(index: Int, content: @Composable (Modifier, Boolea
         return
     }
     var focused by remember(rail, index) { mutableStateOf(false) }
-    val scale = animateFloatAsState(if (focused) 1.07f else 1f,
+    val focusProgress = animateFloatAsState(if (focused) 1f else 0f,
         tween(HOME_CAROUSEL_SCALE_MS, easing = homeCarouselEasing), label = "homePosterScale")
     val origin = if (LocalLayoutDirection.current == LayoutDirection.Rtl) 1f else 0f
     val visible by remember(rail, index) { derivedStateOf { index in rail.visible } }
@@ -280,8 +280,11 @@ internal fun HomeCarouselCard(index: Int, content: @Composable (Modifier, Boolea
         if (it.hasFocus) rail.focused = index
     }.graphicsLayer {
         transformOrigin = TransformOrigin(origin, .5f)
-        scaleX = scale.value
-        scaleY = scale.value
+        // Scaling is anchored at the leading edge, so the entire growth consumes the
+        // trailing gutter. Keep room for the focus stroke even on a wide backdrop.
+        val growth = minOf(0.07f, 6.dp.toPx() / size.width.coerceAtLeast(1f))
+        scaleX = 1f + focusProgress.value * growth
+        scaleY = scaleX
     }
     content(modifier, LocalPrimaryPageActive.current && (visible || (focused && rail.inWindow && rail.rowVisible.value())))
 }

@@ -1,5 +1,23 @@
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.ui.unit.dp
+import com.nuvio.tv.ui.components.PosterCardStyle
+
+/** Keep the configured proportions, but give enlarged captions enough room to identify a film. */
+internal fun PosterCardStyle.withGridTextScale(fontScale: Float): PosterCardStyle {
+    if (fontScale <= 1.2f) return this
+    val readableWidth = 126.dp + 54.dp * (fontScale - 1f).coerceAtMost(1f)
+    if (width >= readableWidth) return this
+    return copy(width = readableWidth, height = readableWidth / aspectRatio)
+}
+
+/** Move only as far as needed. On a very short viewport keep the top of oversized art reachable. */
+internal fun gridReflowOffset(top: Int, height: Int, start: Int, end: Int): Int = when {
+    top < start || height > end - start -> top - start
+    top + height > end -> top + height - end
+    else -> 0
+}
+
 internal fun GridItem.isGridCard(): Boolean =
     this is GridItem.Content || this is GridItem.SeeAll || this is GridItem.CollectionFolder
 
@@ -41,6 +59,14 @@ internal fun visibleGridSections(
 }
 
 internal class GridSectionNames(private val starts: List<Int>, private val names: List<String>) {
+    fun pinnedAt(firstVisibleIndex: Int, focusedIndex: Int?): String? {
+        val first = starts.binarySearch(firstVisibleIndex)
+        // Wait until the inline heading has left the viewport. Don't carry a previous
+        // category past the next heading when the viewer moves across the boundary.
+        if (first >= 0 || (focusedIndex != null && starts.binarySearch(focusedIndex) != first)) return null
+        return names.getOrNull(-first - 2)
+    }
+
     fun at(visibleIndex: Int): String? {
         val position = starts.binarySearch(visibleIndex)
         return names.getOrNull(if (position >= 0) position else -position - 2)

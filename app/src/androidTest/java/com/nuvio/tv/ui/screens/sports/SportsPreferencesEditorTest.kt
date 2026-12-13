@@ -2,15 +2,21 @@
 
 package com.nuvio.tv.ui.screens.sports
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.InputModeManager
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.nuvio.tv.core.sports.SportsKind
@@ -31,9 +37,58 @@ class SportsPreferencesEditorTest {
         compose.setContent { NuvioTheme {
             SportsPreferencesEditor(SportsPreferences(), false, false, onSave = { saved++ }, onBrowseAll = { browsed++ })
         } }
-        compose.onNodeWithTag("sports_save").assertIsNotEnabled()
+        compose.onNodeWithTag("sports_save").assertDoesNotExist()
         compose.onNodeWithTag("sports_browse_all").assertIsDisplayed().assertIsEnabled().performClick()
         compose.runOnIdle { assertEquals(1, browsed); assertEquals(0, saved) }
+    }
+
+    @Test fun downAlwaysReachesTheAvailableActionEvenAfterRemovingTheLastSport() {
+        var browsed = 0
+        var saved: SportsPreferences? = null
+        lateinit var input: InputModeManager
+        compose.setContent { NuvioTheme {
+            input = LocalInputModeManager.current
+            SportsPreferencesEditor(SportsPreferences(), false, false, onSave = { saved = it }, onBrowseAll = { browsed++ })
+        } }
+        compose.runOnIdle { assertTrue(input.requestInputMode(InputMode.Keyboard)) }
+        val soccer = compose.onNodeWithTag("sports_choice_Soccer")
+        val browse = compose.onNodeWithTag("sports_browse_all")
+        val next = compose.onNodeWithTag("sports_save")
+        fun press(key: Key) = compose.onRoot().performKeyInput { pressKey(key) }
+        soccer.performSemanticsAction(SemanticsActions.RequestFocus) { assertTrue(it()) }
+        press(Key.DirectionDown)
+        browse.assertIsFocused().assertIsEnabled()
+        press(Key.DirectionUp)
+        soccer.assertIsFocused()
+        press(Key.DirectionCenter)
+        soccer.assertIsSelected()
+        press(Key.DirectionDown)
+        next.assertIsFocused().assertIsEnabled()
+        press(Key.DirectionCenter)
+        compose.runOnIdle { assertEquals(setOf(SportsKind.Soccer), saved?.sports) }
+        press(Key.DirectionUp)
+        press(Key.DirectionCenter)
+        soccer.assertIsNotSelected()
+        press(Key.DirectionDown)
+        browse.assertIsFocused()
+        press(Key.DirectionCenter)
+        compose.runOnIdle { assertEquals(1, browsed) }
+    }
+
+    @Test fun sportLabelsAndSelectedCheckFitAtDoubleTextSize() {
+        compose.setContent { NuvioTheme {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, 2f)) {
+                SportsPreferencesEditor(SportsPreferences(sports = setOf(SportsKind.F1)), false, false, {}, onBrowseAll = {})
+            }
+        } }
+        for (label in listOf("Soccer", "Formula 1", "UFC")) {
+            val layouts = mutableListOf<TextLayoutResult>()
+            compose.onNodeWithText(label, useUnmergedTree = true).assertIsDisplayed()
+                .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+            assertFalse("$label should fit at 2×", layouts.single().hasVisualOverflow)
+            assertFalse("$label should be complete at 2×", layouts.single().isLineEllipsized(0))
+        }
+        compose.onNodeWithTag("sports_choice_F1").assertIsSelected().assertHeightIsAtLeast(48.dp)
     }
 
     @Test fun sportChoicesAndFooterKeepCenteredContentCompleteTextAndFullTargets() {

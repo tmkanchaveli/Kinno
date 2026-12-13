@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.sports
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.border
@@ -9,6 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.ChevronLeft
@@ -32,7 +34,11 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.*
 import com.nuvio.tv.R
 import com.nuvio.tv.core.livetv.LiveTvChannel
+import com.nuvio.tv.core.livetv.LiveTvState
 import com.nuvio.tv.core.sports.*
+import com.nuvio.tv.ui.navigation.LocalPrimaryPageActive
+import com.nuvio.tv.ui.screens.livetv.LiveChannelTimeline
+import com.nuvio.tv.ui.screens.livetv.liveGuideEmptyState
 import com.nuvio.tv.ui.theme.KinnoMaterialBackground
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.time.YearMonth
@@ -238,11 +244,37 @@ private fun SportsStandings(rows: List<SportsStanding>, selected: SportsEntityKe
 
 @Composable
 internal fun SportsHubFixtureDetail(fixture: SportsFixture, busy: Boolean, focus: SportsHubFocusState,
-    entry: FocusRequester, onBack: () -> Unit, onPlay: (LiveTvChannel) -> Unit, modifier: Modifier = Modifier) {
+    entry: FocusRequester, onBack: () -> Unit, onPlay: (LiveTvChannel) -> Unit,
+    live: LiveTvState, now: Long, onSources: () -> Unit, modifier: Modifier = Modifier) {
     val dates = rememberSportsHubDateLabels()
     val displayTitle = fixture.hubDisplayTitle(stringResource(R.string.sports_hub_versus))
+    val active = LocalPrimaryPageActive.current
+    var returningFromSources by remember(fixture.id) { mutableStateOf(false) }
+    var showingGuide by remember(fixture.id) { mutableStateOf(false) }
+    val scroll = rememberLazyListState()
+    LaunchedEffect(active) {
+        if (active && returningFromSources) {
+            returningFromSources = false
+            // The source action can disappear when the new guide arrives.
+            scroll.scrollToItem(0)
+            focus.pending = "fixture-detail:back"
+        }
+    }
+    if (showingGuide) {
+        // Keep the originating match and its parent (dashboard, sports guide or team) in place.
+        val close = {
+            showingGuide = false
+            focus.pending = if (fixture.watchOptions.isEmpty() && fixtureGuideStatus(live).second == R.string.livetv_guide) "fixture-detail:guide"
+                else "fixture-detail:back"
+        }
+        BackHandler(enabled = active, onBack = close)
+        LiveChannelTimeline(live.channels, live.programs, now, initialChannelId = null, onBack = close,
+            onWatch = { channel, _ -> if (!busy) onPlay(channel) },
+            emptyState = liveGuideEmptyState(live, false, false, onSources, close))
+        return
+    }
     LazyColumn(modifier.fillMaxSize().padding(horizontal = 32.dp), contentPadding = PaddingValues(vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        state = scroll, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
             SportsHubAction(stringResource(R.string.sports_hub_back), onBack, icon = Icons.AutoMirrored.Outlined.ArrowBack,
                 modifier = Modifier.focusRequester(entry).testTag("sports_fixture_back").sportsHubFocus(focus, "fixture-detail:back"))
@@ -272,8 +304,16 @@ internal fun SportsHubFixtureDetail(fixture: SportsFixture, busy: Boolean, focus
                 }
             }
         }
-        item { SportsHubSectionHeading(stringResource(R.string.sports_hub_watch_options)) }
-        if (fixture.watchOptions.isEmpty()) item { SportsHubNotice(stringResource(R.string.sports_hub_no_watch_match)) }
+        item {
+            if (fixture.watchOptions.isNotEmpty()) {
+                SportsHubSectionHeading(stringResource(R.string.sports_hub_watch_options))
+            } else {
+                FixtureGuideStatus(live, focus, onGuide = { showingGuide = true }) {
+                    returningFromSources = true
+                    onSources()
+                }
+            }
+        }
         items(fixture.watchOptions, key = { "${it.channel.id}:${it.program.startMillis}" }) { option ->
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -286,6 +326,32 @@ internal fun SportsHubFixtureDetail(fixture: SportsFixture, busy: Boolean, focus
                 SportsHubAction(stringResource(R.string.sports_hub_open_channel), { onPlay(option.channel) }, enabled = !busy, glass = true,
                     modifier = Modifier.sportsHubFocus(focus, "watch:${option.channel.id}"))
             }
+        }
+    }
+}
+
+private fun fixtureGuideStatus(live: LiveTvState): Pair<Int, Int?> = when {
+    live.storageFailed -> R.string.livetv_storage_failed to null
+    !live.ready || live.refreshing -> R.string.livetv_refreshing to null
+    live.settings.sources.isEmpty() -> R.string.sports_sources_needed to R.string.sports_connect_live_tv
+    live.failedSourceIds.isNotEmpty() -> R.string.livetv_source_failed to R.string.livetv_sources
+    live.channels.isEmpty() -> R.string.sports_no_live_channels to R.string.livetv_sources
+    live.guideFailed -> R.string.livetv_guide_failed to R.string.livetv_sources
+    live.programs.values.none { it.isNotEmpty() } -> R.string.livetv_no_programme to R.string.livetv_add_epg
+    else -> R.string.sports_hub_no_watch_match to R.string.livetv_guide
+}
+
+@Composable
+private fun FixtureGuideStatus(live: LiveTvState, focus: SportsHubFocusState, onGuide: () -> Unit, onSources: () -> Unit) {
+    val (message, action) = fixtureGuideStatus(live)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.sports_hub_watch_options), style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(message), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
+        if (action == R.string.livetv_guide) {
+            SportsHubAction(stringResource(R.string.livetv_guide), onGuide,
+                modifier = Modifier.testTag("sports_fixture_guide").sportsHubFocus(focus, "fixture-detail:guide"))
+        } else if (action != null) {
+            SportsHubAction(stringResource(action), onSources, modifier = Modifier.testTag("sports_fixture_sources"))
         }
     }
 }

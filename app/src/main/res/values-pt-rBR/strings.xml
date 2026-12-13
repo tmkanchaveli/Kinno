@@ -2584,7 +2584,6 @@
     <string name="cd_trailer_controls">Controles do trailer</string>
     <string name="cd_seek_bar">Barra de reprodução</string>
     <string name="cd_unlink">Desvincular</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">QR de ativação Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -3442,4 +3441,12 @@
     <string name="appearance_restore_kinno_colors_summary">Usar a paleta e o plano de fundo originais do Kinno neste perfil</string>
     <string name="kinno_about_origin">Versão independente baseada no Nuvio TV da Tapframe e colaboradores.</string>
     <string name="kinno_about_scan">Escaneie com o celular para abrir ou compartilhar este link.</string>
+    <string name="sports_connect_live_tv">Conectar TV ao vivo</string>
+    <string name="sports_no_live_channels">Verifique se a fonte de TV ao vivo está ativa e tem canais.</string>
+    <string name="livetv_guide_empty">Adicione uma fonte para ver os canais e os horários dos programas.</string>
+    <string name="connect_playback_source">Conectar uma fonte de reprodução</string>
+    <string name="playback_addon_link">Link do addon</string>
+    <string name="playback_source_help">Para assistir a filmes e séries, insira o link do seu provedor ou adicione o link pelo celular.</string>
+    <string name="playback_live_playlist">Adicionar lista de reprodução de TV ao vivo</string>
+    <string name="search_source_number">Fonte %1$d</string>
 </resources>

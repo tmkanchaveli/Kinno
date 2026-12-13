@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens
 
+import com.nuvio.tv.ui.screens.search.searchShelfTitle
+
 import com.nuvio.tv.domain.model.catalogRowLegacyKey
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -131,6 +133,7 @@ fun CatalogSeeAllScreen(
         .collectAsStateWithLifecycle()
     val searchCatalogRow = searchUiState?.value?.catalogRows?.catalogSeeAllRow(catalogInstanceKey, catalogKey)
     val searchHeading = searchCatalogRow?.let { searchUiState?.value?.shelfHeadings?.get(it.stableKey()) }
+    val showProvider = uiState.catalogAddonNameEnabled && (!isSearchMode || searchHeading?.showProvider == true)
     val serverRow = serverCatalog?.row?.collectAsState()
     val serverFailed = serverCatalog?.failed?.collectAsState()
     val catalogRow = when {
@@ -232,13 +235,14 @@ fun CatalogSeeAllScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = searchHeading?.title?.takeIf(String::isNotBlank) ?: catalogRow?.catalogName ?: stringResource(R.string.catalog_see_all_title_fallback),
+                text = searchCatalogRow?.searchShelfTitle(searchHeading, showProvider)
+                    ?: catalogRow?.catalogName ?: stringResource(R.string.catalog_see_all_title_fallback),
                 style = MaterialTheme.typography.headlineLarge,
                 color = NuvioTheme.colors.TextPrimary
             )
         }
 
-        if (uiState.catalogAddonNameEnabled && searchHeading?.includesProvider != true) {
+        if (showProvider) {
             catalogRow?.addonName?.let { addonName ->
                 Text(
                     modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xxxl),

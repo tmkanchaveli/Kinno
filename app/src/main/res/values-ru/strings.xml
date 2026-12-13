@@ -1662,7 +1662,6 @@
     <string name="cd_preview">Предпросмотр</string>
     <string name="cd_test">Тест</string>
     <string name="cd_unlink">Отвязать</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Логотип Trakt</string>
     <string name="cd_trakt_qr">QR-код активации Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -3124,4 +3123,12 @@
     <string name="appearance_restore_kinno_colors_summary">Восстановить исходную палитру и фон Kinno для этого профиля</string>
     <string name="kinno_about_origin">Независимая версия на основе Nuvio TV от Tapframe и других разработчиков.</string>
     <string name="kinno_about_scan">Отсканируйте код телефоном, чтобы открыть ссылку или поделиться ею.</string>
+    <string name="sports_connect_live_tv">Подключить ТВ</string>
+    <string name="sports_no_live_channels">Проверьте, включён ли источник ТВ и есть ли в нём каналы.</string>
+    <string name="livetv_guide_empty">Добавьте источник, чтобы увидеть каналы и программу передач.</string>
+    <string name="connect_playback_source">Подключить источник воспроизведения</string>
+    <string name="playback_addon_link">Ссылка на аддон</string>
+    <string name="playback_source_help">Чтобы смотреть фильмы и сериалы, введите ссылку от провайдера или добавьте её с телефона.</string>
+    <string name="playback_live_playlist">Добавить плейлист телеканалов</string>
+    <string name="search_source_number">Источник %1$d</string>
 </resources>

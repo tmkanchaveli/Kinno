@@ -104,7 +104,7 @@ fun AboutSettingsContent(
                     ) {
                         MemberBrandWordmark(
                             height = 38.dp,
-                            contentDescription = stringResource(R.string.cd_nuvio_logo)
+                            contentDescription = stringResource(R.string.app_name)
                         )
                         Column(modifier = Modifier.weight(1f)) {
                             Text(

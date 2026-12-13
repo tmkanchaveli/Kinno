@@ -14,6 +14,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -43,6 +44,7 @@ import kotlinx.coroutines.delay
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.focusRequester
@@ -50,6 +52,7 @@ import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.ExperimentalComposeUiApi
 import com.nuvio.tv.ui.util.asStable
 import com.nuvio.tv.ui.util.contentTextDirection
@@ -365,21 +368,23 @@ fun GridHomeContent(
         val contentFocusRequester = LocalContentFocusRequester.current
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val gridWidth = maxWidth
-        // Calculate actual columns from available width (matching GridCells.Adaptive logic)
+        // Keep the same catalogue keys and See All position across changes in text size.
+        // Enlarged cards reflow onto more rows without removing the selected item.
         val horizontalPadding = NuvioTheme.spacing.xxxl + NuvioTheme.spacing.xl
         val spacing = NuvioTheme.spacing.md
         val availableWidth = gridWidth - horizontalPadding
         val globalLandscape = LocalLandscapePosterMode.current
-        val landscapeGridMinWidth = posterCardStyle.height // portrait height ≈ good landscape card width
-        val gridColumnMinSize = if (globalLandscape) landscapeGridMinWidth else posterCardStyle.width
-        val actualColumnsPerRow = remember(availableWidth, gridColumnMinSize, spacing) {
-            val cols = ((availableWidth + spacing) / (gridColumnMinSize + spacing)).toInt()
-            cols.coerceAtLeast(1)
-        }
+        val density = LocalDensity.current
+        val fontScale = density.fontScale
+        val wrapLabels = uiState.posterLabelsEnabled && fontScale > 1.2f
+        val gridStyle = if (wrapLabels) posterCardStyle.withGridTextScale(fontScale) else posterCardStyle
+        val gridColumnMinSize = if (globalLandscape) gridStyle.height else gridStyle.width
+        val baseWidth = if (globalLandscape) posterCardStyle.height else posterCardStyle.width
+        val previewColumns = ((availableWidth + spacing) / (baseWidth + spacing)).toInt().coerceAtLeast(1)
         val gridRowCount = if (posterCardStyle.width.value.toInt() <= 104) 2 else 3
 
-        val visibleSections = remember(postItems, actualColumnsPerRow, gridRowCount) {
-            visibleGridSections(postItems, actualColumnsPerRow, gridRowCount)
+        val visibleSections = remember(postItems, previewColumns, gridRowCount) {
+            visibleGridSections(postItems, previewColumns, gridRowCount)
         }
         val firstCardKey = remember(visibleSections) { visibleSections.firstOrNull { it.first.isGridCard() }?.second }
         fun cardRequester(key: String): FocusRequester {
@@ -391,6 +396,23 @@ fun GridHomeContent(
         val insertedRows = (if (hasContinueWatching) 1 else 0) + (if (hasUpcoming) 1 else 0)
         val sectionNames = remember(visibleSections, preItems.size, insertedRows) {
             gridSectionNames(visibleSections, preItems.size + insertedRows)
+        }
+
+        // A font or viewport change reflows an already focused card without a new
+        // focus event. Reveal its measured cell, including the caption below the poster.
+        val edgeInset = with(density) { NuvioTheme.spacing.md.roundToPx() }
+        LaunchedEffect(density, gridWidth, maxHeight, gridColumnMinSize) {
+            val key = lastFocusedGridItemKey.value ?: return@LaunchedEffect
+            if (key == "hero" || !contentHasFocus.value || activeCwRowKey.value != null) return@LaunchedEffect
+            withFrameNanos { }
+            if (key != lastFocusedGridItemKey.value || !contentHasFocus.value || activeCwRowKey.value != null) {
+                return@LaunchedEffect
+            }
+            val layout = gridState.layoutInfo
+            val cell = layout.visibleItemsInfo.firstOrNull { it.key == key } ?: return@LaunchedEffect
+            val delta = gridReflowOffset(cell.offset.y, cell.size.height,
+                layout.viewportStartOffset + edgeInset, layout.viewportEndOffset - edgeInset)
+            if (delta != 0) gridState.scrollBy(delta.toFloat())
         }
 
         LazyVerticalGrid(
@@ -708,8 +730,9 @@ fun GridHomeContent(
                         GridContentCard(
                             item = gridItem.item,
                             focusRequester = cardRequester(itemKey),
-                            posterCardStyle = posterCardStyle,
+                            posterCardStyle = gridStyle,
                             showLabel = uiState.posterLabelsEnabled,
+                            wrapLabel = wrapLabels,
                             isWatched = isCatalogItemWatched(gridItem.item),
                             onFocused = remember(itemKey, gridItem.item) {
                                 {
@@ -746,7 +769,7 @@ fun GridHomeContent(
 
                     is GridItem.SeeAll -> {
                         SeeAllGridCard(
-                            posterCardStyle = posterCardStyle,
+                            posterCardStyle = gridStyle,
                             focusRequester = cardRequester(itemKey),
                             onFocused = remember(itemKey) {
                                 {
@@ -795,6 +818,7 @@ fun GridHomeContent(
         GridStickyHeader(
             gridState = gridState,
             sectionNames = sectionNames,
+            focusedItemKey = lastFocusedGridItemKey,
             isScrolledPastHeroState = isScrolledPastHeroState
         )
         } // end BoxWithConstraints
@@ -805,11 +829,17 @@ fun GridHomeContent(
 private fun GridStickyHeader(
     gridState: androidx.compose.foundation.lazy.grid.LazyGridState,
     sectionNames: GridSectionNames,
+    focusedItemKey: State<String?>,
     isScrolledPastHeroState: androidx.compose.runtime.State<Boolean>
 ) {
-    val currentSectionName by remember(gridState, sectionNames) {
+    val headerHeightPx = with(LocalDensity.current) {
+        (MaterialTheme.typography.titleLarge.lineHeight.toDp() + NuvioTheme.spacing.md * 2).roundToPx()
+    }
+    val currentSectionName by remember(gridState, sectionNames, focusedItemKey, headerHeightPx) {
         derivedStateOf {
-            sectionNames.at(gridState.firstVisibleItemIndex)
+            val focused = gridState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == focusedItemKey.value }
+            if (focused != null && focused.offset.y < headerHeightPx) null
+            else sectionNames.pinnedAt(gridState.firstVisibleItemIndex, focused?.index)
         }
     }
 
@@ -818,8 +848,20 @@ private fun GridStickyHeader(
         enter = fadeIn(),
         exit = fadeOut()
     ) {
+        val background = NuvioTheme.colors.Background
         StickyCategoryHeader(
-            sectionName = currentSectionName ?: ""
+            sectionName = currentSectionName ?: "",
+            modifier = Modifier.drawBehind {
+                // Hide a thin strip of the previous row's captions and poster bottoms.
+                // Leave a substantial, readable partial row alone at larger text sizes.
+                val focused = gridState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == focusedItemKey.value }
+                if (focused != null) {
+                    val end = focused.offset.y - 10.dp.toPx()
+                    if (end > size.height && end - size.height <= 60.dp.toPx()) {
+                        drawRect(background, size = size.copy(height = end))
+                    }
+                }
+            }
         )
     }
 }
@@ -849,25 +891,16 @@ private fun StickyCategoryHeader(
     sectionName: String,
     modifier: Modifier = Modifier
 ) {
-    val bgColor = NuvioTheme.colors.Background
-    val headerGradient = remember(bgColor) {
-        Brush.verticalGradient(
-            colorStops = arrayOf(
-                0.0f to bgColor,
-                0.7f to bgColor.copy(alpha = 0.95f),
-                1.0f to Color.Transparent
-            )
-        )
-    }
-
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(headerGradient)
+            .background(NuvioTheme.colors.Background)
             .padding(horizontal = NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.md)
     ) {
         Text(
             text = sectionName,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             style = MaterialTheme.typography.titleLarge.copy(
                 textDirection = sectionName.contentTextDirection()
             ),

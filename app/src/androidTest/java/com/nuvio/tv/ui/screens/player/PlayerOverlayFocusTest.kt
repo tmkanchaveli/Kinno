@@ -79,19 +79,16 @@ class PlayerOverlayFocusTest {
     }
 
     @Test
-    fun combinedTracksButtonChoosesAvailableSectionAndKeepsItsOpener() {
+    fun closedCaptionsAlwaysOpenSubtitlesAndRememberTheDockControl() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val title = context.getString(R.string.player_audio_and_subtitles,
-            context.getString(R.string.audio_dialog_title), context.getString(R.string.subtitle_dialog_title))
-        val track = TrackInfo(0, "English", "en")
-        val state = mutableStateOf(PlayerUiState(serverSubtitleTracks = listOf(track)))
+            context.getString(R.string.subtitle_dialog_title), context.getString(R.string.audio_dialog_title))
         val openers = PlayerPanelOpeners()
-        val rail = FocusRequester()
-        val opened = mutableListOf<String>()
+        var subtitlesOpened = false
         compose.setContent {
             val input = LocalInputModeManager.current
             NuvioTheme {
-                PlayerTracksControl(state.value, openers, rail, {}, {}, { opened += "audio" }, { opened += "subtitles" })
+                PlayerTracksControl(openers, null, {}, {}) { subtitlesOpened = true }
             }
             LaunchedEffect(Unit) {
                 input.requestInputMode(InputMode.Keyboard)
@@ -102,12 +99,8 @@ class PlayerOverlayFocusTest {
         control.assertIsFocused().performKeyInput { pressKey(Key.DirectionCenter) }
         compose.runOnIdle {
             assertEquals(openers.tracks, openers.opener)
-            state.value = PlayerUiState(serverAudioTracks = listOf(track))
+            assertEquals(true, subtitlesOpened)
         }
-        control.assertIsFocused().performKeyInput { pressKey(Key.DirectionCenter) }
-        compose.runOnIdle { state.value = PlayerUiState(isLoadingAddonSubtitles = true) }
-        control.assertIsFocused().performKeyInput { pressKey(Key.DirectionCenter) }
-        compose.runOnIdle { assertEquals(listOf("subtitles", "audio", "subtitles"), opened) }
     }
 
     @Test

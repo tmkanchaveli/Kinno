@@ -2579,7 +2579,6 @@
     <string name="cd_trailer_controls">Előzetes vezérlői</string>
     <string name="cd_seek_bar">Lejátszási pozíció csúszkája</string>
     <string name="cd_unlink">Leválasztás</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Trakt logó</string>
     <string name="cd_trakt_qr">Trakt aktivációs QR-kód</string>
     <string name="cd_imdb">IMDb</string>
@@ -3431,4 +3430,12 @@ Próbálj meg egy másik forrást. [%1$s]</string>
     <string name="player_compact_season_episode">É%1$d:R%2$d</string>
     <string name="kinno_about_origin">A Tapframe és közreműködői által fejlesztett Nuvio TV független változata.</string>
     <string name="kinno_about_scan">A hivatkozás megnyitásához vagy megosztásához olvasd be a kódot a telefonoddal.</string>
+    <string name="sports_connect_live_tv">Élő TV csatlakoztatása</string>
+    <string name="sports_no_live_channels">Ellenőrizd, hogy az élő tévéadás forrása aktív-e, és tartalmaz-e csatornákat.</string>
+    <string name="livetv_guide_empty">Adj hozzá egy forrást a csatornák és a műsoridők megtekintéséhez.</string>
+    <string name="connect_playback_source">Lejátszási forrás csatlakoztatása</string>
+    <string name="playback_addon_link">Bővítmény hivatkozása</string>
+    <string name="playback_source_help">Filmek és sorozatok nézéséhez írd be a szolgáltatótól kapott hivatkozást, vagy add hozzá a telefonodról.</string>
+    <string name="playback_live_playlist">Élő TV lejátszási listájának hozzáadása</string>
+    <string name="search_source_number">%1$d. forrás</string>
 </resources>

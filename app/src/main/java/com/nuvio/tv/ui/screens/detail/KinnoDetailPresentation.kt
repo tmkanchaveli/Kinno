@@ -86,7 +86,8 @@ internal fun rememberDetailBackdropShade(): ImageBitmap {
         val bitmap = android.graphics.Bitmap.createBitmap(width, 2, android.graphics.Bitmap.Config.ARGB_8888)
         val start = if (rtl) width.toFloat() else 0f
         val end = if (rtl) width * .22f else width * .78f
-        val alphas = floatArrayOf(1f, .95f, .84f, .70f, .52f, .34f, .18f, .07f, 0f)
+        // Hold contrast through the last words of the synopsis, then clear the artwork on the right.
+        val alphas = floatArrayOf(1f, .95f, .84f, .76f, .69f, .61f, .40f, .10f, 0f)
         val stops = floatArrayOf(0f, .10f, .22f, .36f, .52f, .66f, .78f, .90f, 1f)
         val paint = android.graphics.Paint().apply {
             shader = android.graphics.LinearGradient(start, 0f, end, 0f,

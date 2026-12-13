@@ -1027,4 +1027,12 @@ Klaida: Bandomoji simuliuojama klaida — tai nėra tikras gedimas. Šaltinis gr
     <string name="player_compact_season_episode">S%1$d:E%2$d</string>
     <string name="kinno_about_origin">Nepriklausoma „Tapframe“ ir kitų kūrėjų programos „Nuvio TV“ versija.</string>
     <string name="kinno_about_scan">Nuskaitykite telefonu, kad atidarytumėte nuorodą arba ja pasidalytumėte.</string>
+    <string name="sports_connect_live_tv">Prijungti tiesioginę TV</string>
+    <string name="sports_no_live_channels">Patikrinkite, ar tiesioginės TV šaltinis įjungtas ir ar jame yra kanalų.</string>
+    <string name="livetv_guide_empty">Pridėkite šaltinį, kad matytumėte kanalus ir laidų laiką.</string>
+    <string name="connect_playback_source">Prijungti atkūrimo šaltinį</string>
+    <string name="playback_addon_link">Priedo nuoroda</string>
+    <string name="playback_source_help">Jei norite žiūrėti filmus ir serialus, įveskite paslaugų teikėjo nuorodą arba pridėkite ją iš telefono.</string>
+    <string name="playback_live_playlist">Pridėti tiesioginės TV grojaraštį</string>
+    <string name="search_source_number">Šaltinis %1$d</string>
 </resources>

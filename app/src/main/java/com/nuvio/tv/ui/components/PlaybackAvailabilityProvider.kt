@@ -45,11 +45,12 @@ internal class PlaybackAvailabilityViewModel @Inject constructor(
         addonRepository.getInstalledAddons(),
         enabledScrapers,
         serverRepository.uiState
-    ) { addons, scrapers, _ ->
+    ) { addons, scrapers, servers ->
         PlaybackAvailability(
             addons,
             scrapers,
             isLoaded = true,
+            hasEnabledServer = servers.connections.any { it.enabled },
             cachedMeta = metaRepository::getCachedMeta,
             serverStreams = serverStreams::canServe
         )

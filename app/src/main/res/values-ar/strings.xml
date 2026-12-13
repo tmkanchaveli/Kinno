@@ -2004,7 +2004,6 @@
     <string name="cd_preview">معاينة</string>
     <string name="cd_test">اختبار</string>
     <string name="cd_unlink">إلغاء الارتباط</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">شعار Trakt</string>
     <string name="cd_trakt_qr">رمز QR لتفعيل Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -3055,4 +3054,12 @@
     <string name="player_compact_season_episode">م%1$d:ح%2$d</string>
     <string name="kinno_about_origin">نسخة مستقلة مشتقة من تطبيق Nuvio TV الذي طوّره Tapframe والمساهمون.</string>
     <string name="kinno_about_scan">امسح الرمز بهاتفك لفتح الرابط أو مشاركته.</string>
+    <string name="sports_connect_live_tv">ربط البث التلفزيوني المباشر</string>
+    <string name="sports_no_live_channels">تأكد من تفعيل مصدر البث المباشر واحتوائه على قنوات.</string>
+    <string name="livetv_guide_empty">أضف مصدرًا لعرض القنوات ومواعيد البرامج.</string>
+    <string name="connect_playback_source">ربط مصدر للتشغيل</string>
+    <string name="playback_addon_link">رابط الإضافة</string>
+    <string name="playback_source_help">لمشاهدة الأفلام والمسلسلات، أدخل رابط مزوّد الخدمة أو أضفه من هاتفك.</string>
+    <string name="playback_live_playlist">إضافة قائمة قنوات للبث المباشر</string>
+    <string name="search_source_number">المصدر %1$d</string>
 </resources>

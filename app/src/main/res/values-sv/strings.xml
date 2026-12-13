@@ -1549,7 +1549,6 @@
     <string name="cd_preview">Förhandsvisning</string>
     <string name="cd_test">Testa</string>
     <string name="cd_unlink">Avlänka</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Trakt-logotyp</string>
     <string name="cd_trakt_qr">Trakt-aktiverings-QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -1788,4 +1787,12 @@
     <string name="appearance_restore_kinno_colors_summary">Använd Kinnos ursprungliga färgpalett och bakgrund för den här profilen</string>
     <string name="kinno_about_origin">En fristående version baserad på Nuvio TV av Tapframe och andra medverkande.</string>
     <string name="kinno_about_scan">Skanna med mobilen för att öppna eller dela länken.</string>
+    <string name="sports_connect_live_tv">Anslut direktsänd tv</string>
+    <string name="sports_no_live_channels">Kontrollera att tv-källan är aktiverad och innehåller kanaler.</string>
+    <string name="livetv_guide_empty">Lägg till en källa för att se kanaler och sändningstider.</string>
+    <string name="connect_playback_source">Anslut en uppspelningskälla</string>
+    <string name="playback_addon_link">Länk till tillägg</string>
+    <string name="playback_source_help">För att se filmer och serier anger du länken från din leverantör eller lägger till den från mobilen.</string>
+    <string name="playback_live_playlist">Lägg till en lista med tv-kanaler</string>
+    <string name="search_source_number">Källa %1$d</string>
 </resources>

@@ -40,6 +40,52 @@ class KinnoDetailPresentationTest {
     @Test fun returningWithoutInstallingFocusesPlaybackSetup() = verifySetupReturn(installed = false)
     @Test fun returningWithANewSourceFocusesPlay() = verifySetupReturn(installed = true)
 
+    @Test fun secondEpisodeRestoresItsOwnActionWhenSourcesChange() {
+        val episodes = (1..3).map { Video("test:1:$it", "Part $it", "2020-01-01", null,
+            season = 1, episode = it, overview = null) }
+        val action = androidx.compose.runtime.mutableStateOf(DetailPlaybackAction.SETUP)
+        var requested: Video? = null
+        val up = FocusRequester()
+        compose.setContent { NuvioTheme {
+            LocalInputModeManager.current.requestInputMode(InputMode.Keyboard)
+            val current = action.value
+            EpisodesRow(
+                episodes = episodes, onEpisodeClick = { requested = it }, playbackAction = { current },
+                onToggleEpisodeWatched = {}, upFocusRequester = up,
+                restoreEpisodeId = episodes[1].id, restoreFocusToken = 1
+            )
+        } }
+        val selected = compose.onNodeWithTag("episode_card_1_2")
+        selected.assertIsFocused()
+        compose.onNodeWithTag("episode_action_1_2", useUnmergedTree = true)
+            .assertIsDisplayed().assertTextEquals("Set up playback")
+        compose.onNodeWithTag("episode_play_cue_1_2", useUnmergedTree = true).assertDoesNotExist()
+        compose.onRoot().performKeyInput { pressKey(Key.DirectionCenter) }
+        compose.runOnIdle {
+            assertEquals(episodes[1], requested)
+            action.value = DetailPlaybackAction.PLAY
+        }
+        selected.assertIsFocused()
+        compose.onNodeWithTag("episode_action_1_2", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("episode_play_cue_1_2", useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    @Test fun longProductionCreditsStayBelowTheSynopsisAndAboveTheActions() {
+        compose.setContent { NuvioTheme {
+            HeroContentSection(
+                meta = meta(ContentType.MOVIE).copy(country = "United Kingdom, Canada, Belgium, Norway, Germany, Italy"),
+                nextEpisode = null, nextToWatch = null, onPlayClick = {}, isInLibrary = false,
+                onToggleLibrary = {}, onLibraryLongPress = {}, isMovieWatched = false,
+                isMovieWatchedPending = false, onToggleMovieWatched = {}
+            )
+        } }
+        val story = compose.onNodeWithTag("detail_synopsis").getUnclippedBoundsInRoot()
+        val credits = compose.onNodeWithTag("detail_credits")
+            .assertTextContains("United Kingdom", substring = true).getUnclippedBoundsInRoot()
+        val action = compose.onNodeWithContentDescription("Add to library").getUnclippedBoundsInRoot()
+        assertTrue(story.bottom <= credits.top && credits.bottom <= action.top)
+    }
+
     private fun verifySetupReturn(installed: Boolean) {
         val ready = androidx.compose.runtime.mutableStateOf(false)
         val playFocus = FocusRequester()

@@ -122,7 +122,8 @@ internal fun SportsHubContent(
                 else -> Column(Modifier.fillMaxSize()) {
                     Box(Modifier.weight(1f).fillMaxWidth()) {
                         when {
-                            fixture != null -> SportsHubFixtureDetail(fixture, busy, focus, entry, closeFixture, onPlay)
+                            fixture != null -> SportsHubFixtureDetail(fixture, busy, focus, entry, closeFixture, onPlay,
+                                live = state.live, now = state.guideTimeMillis, onSources = onSources)
                             guideOpen -> SportsTimelineGuide(state, selectedSport, guidePosition, closeGuide,
                                 onFixture = { position, match ->
                                     guidePosition = position

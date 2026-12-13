@@ -855,4 +855,12 @@
     <string name="player_compact_season_episode">S%1$d:E%2$d</string>
     <string name="kinno_about_origin">O versiune independentă bazată pe Nuvio TV, creat de Tapframe și colaboratori.</string>
     <string name="kinno_about_scan">Scanează cu telefonul pentru a deschide sau a distribui linkul.</string>
+    <string name="sports_connect_live_tv">Conectează TV în direct</string>
+    <string name="sports_no_live_channels">Verifică dacă sursa TV în direct este activă și conține canale.</string>
+    <string name="livetv_guide_empty">Adaugă o sursă pentru a vedea canalele și orele de difuzare.</string>
+    <string name="connect_playback_source">Conectează o sursă de redare</string>
+    <string name="playback_addon_link">Link pentru complement</string>
+    <string name="playback_source_help">Pentru a viziona filme și seriale, introdu un link de la furnizor sau adaugă-l de pe telefon.</string>
+    <string name="playback_live_playlist">Adaugă o listă de redare TV în direct</string>
+    <string name="search_source_number">Sursa %1$d</string>
 </resources>

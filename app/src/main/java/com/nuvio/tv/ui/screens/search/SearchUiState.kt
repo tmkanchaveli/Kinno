@@ -46,32 +46,36 @@ internal fun SearchUiState.canFocusSubmittedResult(pending: String?): Boolean {
     return !isSearching || first.matchesSearchTitle(pending)
 }
 
-data class SearchShelfHeading(val title: String, val includesProvider: Boolean)
+data class SearchShelfHeading(
+    val showProvider: Boolean,
+    val showCatalog: Boolean,
+    val sourceOrdinal: Int? = null
+)
 
 /** Keep headings stable in configured order, even when results arrive or move into Best match. */
 internal fun searchShelfHeadings(targets: List<Pair<Addon, CatalogDescriptor>>): Map<String, SearchShelfHeading> {
-    val names = targets.map { (addon, catalog) -> catalog.name.trim().ifBlank { addon.displayName } }
-    val nameCounts = names.groupingBy { it.lowercase() }.eachCount()
-    val headings = targets.mapIndexed { index, (addon, _) ->
-        val name = names[index]
-        val qualify = nameCounts.getValue(name.lowercase()) > 1
-        val title = if (qualify && !name.equals(addon.displayName, ignoreCase = true)) {
-            listOf(name, addon.displayName).filter(String::isNotBlank).joinToString(" · ")
-        } else name
-        SearchShelfHeading(title, qualify || name.equals(addon.displayName, ignoreCase = true))
+    // A provider's Movies and Series shelves are distinct even if both are called Popular.
+    // Disambiguate within a media type only. Never display a provider URL as an identifier.
+    data class Shelf(val type: String, val provider: String, val name: String)
+    val shelves = targets.map { (addon, catalog) ->
+        Shelf(catalog.apiType.lowercase(), addon.displayName.trim().lowercase(), catalog.name.trim().lowercase())
     }
-    val titleCounts = headings.groupingBy { it.title.lowercase() }.eachCount()
-    val occurrences = mutableMapOf<String, Int>()
+    val typeCounts = shelves.groupingBy { it.type }.eachCount()
+    val providerCounts = shelves.groupingBy { it.type to it.provider }.eachCount()
+    val shelfCounts = shelves.groupingBy { it }.eachCount()
+    val occurrences = mutableMapOf<Shelf, Int>()
     return buildMap {
         targets.forEachIndexed { index, (addon, catalog) ->
-            val heading = headings[index]
-            val label = heading.title.lowercase()
-            val numbered = if (titleCounts.getValue(label) > 1) {
-                val ordinal = occurrences.getOrDefault(label, 0) + 1
-                occurrences[label] = ordinal
-                heading.copy(title = "${heading.title} ($ordinal)")
-            } else heading
-            put(catalogRowStableKey(addon.id, addon.baseUrl, catalog.apiType, catalog.id), numbered)
+            val shelf = shelves[index]
+            val ordinal = if (shelfCounts.getValue(shelf) > 1) {
+                (occurrences.getOrDefault(shelf, 0) + 1).also { occurrences[shelf] = it }
+            } else null
+            val heading = SearchShelfHeading(
+                showProvider = typeCounts.getValue(shelf.type) > 1,
+                showCatalog = providerCounts.getValue(shelf.type to shelf.provider) > 1,
+                sourceOrdinal = ordinal
+            )
+            put(catalogRowStableKey(addon.id, addon.baseUrl, catalog.apiType, catalog.id), heading)
         }
     }
 }

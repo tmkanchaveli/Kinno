@@ -2340,7 +2340,6 @@
     <string name="cd_preview">Voorbeeld</string>
     <string name="cd_test">Testen</string>
     <string name="cd_unlink">Ontkoppelen</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Trakt-logo</string>
     <string name="cd_trakt_qr">QR-code voor Trakt-activering</string>
     <string name="cd_imdb">IMDb</string>
@@ -3150,4 +3149,12 @@
     <string name="appearance_restore_kinno_colors_summary">Gebruik het oorspronkelijke kleurenpalet en de achtergrond van Kinno voor dit profiel</string>
     <string name="kinno_about_origin">Een onafhankelijke versie op basis van Nuvio TV van Tapframe en andere bijdragers.</string>
     <string name="kinno_about_scan">Scan met je telefoon om deze link te openen of te delen.</string>
+    <string name="sports_connect_live_tv">Live-tv koppelen</string>
+    <string name="sports_no_live_channels">Controleer of je bron voor live-tv is ingeschakeld en zenders bevat.</string>
+    <string name="livetv_guide_empty">Voeg een bron toe om zenders en uitzendtijden te zien.</string>
+    <string name="connect_playback_source">Een afspeelbron koppelen</string>
+    <string name="playback_addon_link">Link naar de add-on</string>
+    <string name="playback_source_help">Voer de link van je aanbieder in of voeg deze via je telefoon toe om films en series te kijken.</string>
+    <string name="playback_live_playlist">Afspeellijst voor live-tv toevoegen</string>
+    <string name="search_source_number">Bron %1$d</string>
 </resources>

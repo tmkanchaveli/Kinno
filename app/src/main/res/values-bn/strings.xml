@@ -2354,7 +2354,6 @@
     <string name="cd_preview">পূর্বরূপ</string>
     <string name="cd_test">টেস্ট</string>
     <string name="cd_unlink">আনলিংক করুন</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Trakt লোগো</string>
     <string name="cd_trakt_qr">Trakt অ্যাক্টিভেশন QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -3237,4 +3236,12 @@
     <string name="player_compact_season_episode">স%1$d:প%2$d</string>
     <string name="kinno_about_origin">Tapframe ও সহযোগীদের তৈরি Nuvio TV-এর ওপর ভিত্তি করে তৈরি একটি স্বতন্ত্র সংস্করণ।</string>
     <string name="kinno_about_scan">লিংক খুলতে বা শেয়ার করতে ফোন দিয়ে কোডটি স্ক্যান করুন।</string>
+    <string name="sports_connect_live_tv">লাইভ টিভি যুক্ত করুন</string>
+    <string name="sports_no_live_channels">লাইভ টিভির উৎস চালু আছে এবং তাতে চ্যানেল আছে কি না দেখুন।</string>
+    <string name="livetv_guide_empty">চ্যানেল ও অনুষ্ঠানের সময়সূচি দেখতে একটি উৎস যোগ করুন।</string>
+    <string name="connect_playback_source">প্লেব্যাকের উৎস যুক্ত করুন</string>
+    <string name="playback_addon_link">অ্যাডনের লিংক</string>
+    <string name="playback_source_help">সিনেমা ও সিরিজ দেখতে সেবাদাতার লিংকটি লিখুন বা ফোন থেকে যোগ করুন।</string>
+    <string name="playback_live_playlist">লাইভ টিভির প্লেলিস্ট যোগ করুন</string>
+    <string name="search_source_number">উৎস %1$d</string>
 </resources>

@@ -20,7 +20,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
@@ -141,7 +143,7 @@ internal fun SportsPreferencesEditor(
         }.take(8)
     }
     val entry = LocalContentFocusRequester.current
-    val pageActive = LocalPrimaryPageActive.current
+    val continueFocus = remember { FocusRequester() }
     val localGlassBackdrop = remember { HazeState() }
     val sharedGlassBackdrop = LocalKinnoGlassBackdrop.current
     val glassBackdrop = sharedGlassBackdrop ?: localGlassBackdrop
@@ -155,13 +157,40 @@ internal fun SportsPreferencesEditor(
                 Text(stringResource(R.string.sports_choose), style = MaterialTheme.typography.headlineMedium)
                 Text(stringResource(R.string.sports_choose_hint), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
                 LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(4.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    item {
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    item(key = "sports") {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             SportsKind.entries.forEachIndexed { index, kind ->
                                 SportsChoiceButton(kind.displayName(), kind in sports,
-                                    modifier = Modifier.testTag("sports_choice_${kind.name}").then(if (index == 0) Modifier.focusRequester(entry) else Modifier),
+                                    modifier = Modifier.testTag("sports_choice_${kind.name}")
+                                        .then(if (index == 0) Modifier.focusRequester(entry) else Modifier)
+                                        .focusProperties { if (!saving && (sports.isNotEmpty() || onBrowseAll != null)) down = continueFocus },
                                     enabled = !saving, liquid = true) { sports = if (kind in sports) sports - kind else sports + kind }
                             }
+                        }
+                        // Keep the next step directly below the choices, ahead of optional leagues.
+                        if (failed) Text(stringResource(R.string.sports_save_failed),
+                            style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.Error)
+                        FlowRow(Modifier.padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            // Reuse the focus node if Down arrives while the last choice is toggling.
+                            val browseFirst = sports.isEmpty() && onBrowseAll != null
+                            SportsEditorActionButton(
+                                label = stringResource(when {
+                                    browseFirst -> R.string.sports_explore_without_interests
+                                    initial.completed -> R.string.livetv_save
+                                    else -> R.string.sports_continue
+                                }),
+                                onClick = {
+                                    if (sports.isEmpty()) onBrowseAll?.invoke()
+                                    else onSave(initial.copy(completed = true, sports = sports, soccerLeagueIds = leagues, soccerTeamIds = teams))
+                                },
+                                enabled = !saving && (sports.isNotEmpty() || browseFirst), primary = true,
+                                modifier = Modifier.testTag(if (browseFirst) "sports_browse_all" else "sports_save")
+                                    .focusRequester(continueFocus))
+                            onCancel?.let { SportsEditorActionButton(stringResource(R.string.livetv_cancel), it,
+                                enabled = !saving, modifier = Modifier.testTag("sports_cancel")) }
+                            if (!browseFirst) onBrowseAll?.let { SportsHubAction(stringResource(R.string.sports_explore_without_interests), it,
+                                enabled = !saving, modifier = Modifier.testTag("sports_browse_all")) }
                         }
                     }
                     if (SportsKind.Soccer in sports) {
@@ -201,17 +230,6 @@ internal fun SportsPreferencesEditor(
                             }
                         }
                     }
-                }
-                if (failed) Text(stringResource(R.string.sports_save_failed), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.Error)
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    SportsEditorActionButton(
-                        label = stringResource(if (initial.completed) R.string.livetv_save else R.string.sports_continue),
-                        onClick = { onSave(initial.copy(completed = true, sports = sports, soccerLeagueIds = leagues, soccerTeamIds = teams)) },
-                        enabled = sports.isNotEmpty() && !saving, primary = true, modifier = Modifier.testTag("sports_save"))
-                    onCancel?.let { SportsEditorActionButton(stringResource(R.string.livetv_cancel), it,
-                        enabled = !saving, modifier = Modifier.testTag("sports_cancel")) }
-                    onBrowseAll?.let { SportsHubAction(stringResource(R.string.sports_explore_without_interests), it,
-                        enabled = !saving, modifier = Modifier.testTag("sports_browse_all")) }
                 }
             }
         }
@@ -258,17 +276,19 @@ private fun SportsEditorActionButton(
     primary: Boolean = false,
 ) {
     val shape = SportsActionFocusShape(verticalInset = 5.dp)
-    Box(Modifier.width(156.dp).height(48.dp)) {
+    val targetHeight = with(LocalDensity.current) { maxOf(48.dp, 20.sp.toDp() + 24.dp) }
+    val radius = (targetHeight - 10.dp) / 2
+    Box {
         val surface = Modifier.matchParentSize().padding(vertical = 5.dp)
         if (useKinnoPetrol) {
-            Box(surface.kinnoControlSurface(radius = 19.dp, primary = primary, selected = chosen == true, enabled = enabled))
+            Box(surface.kinnoControlSurface(radius = radius, primary = primary, selected = chosen == true, enabled = enabled))
         } else {
-            KinnoMaterialBackground(surface.alpha(if (enabled) 1f else 0.45f), cornerRadius = 19.dp,
+            KinnoMaterialBackground(surface.alpha(if (enabled) 1f else 0.45f), cornerRadius = radius,
                 tint = if (primary) Color(0xFFB94B08) else if (chosen == true) Color(0xFFB94B08).copy(alpha = 0.22f)
                     else Color(0xFF101923).copy(alpha = 0.20f))
         }
         Button(onClick = onClick, enabled = enabled,
-            modifier = modifier.fillMaxSize()
+            modifier = modifier.focusProperties { canFocus = enabled }
                 .then(if (chosen != null) Modifier.semantics { selected = chosen } else Modifier)
                 .tvPointerActivation(enabled = enabled, onClick = onClick),
             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
@@ -277,7 +297,8 @@ private fun SportsEditorActionButton(
                 contentColor = NuvioTheme.colors.TextPrimary, focusedContainerColor = Color.Transparent,
                 focusedContentColor = NuvioTheme.colors.TextPrimary, disabledContainerColor = Color.Transparent),
             border = ButtonDefaults.border(focusedBorder = Border(sportsActionFocusBorder(), shape = shape))) {
-            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), horizontalArrangement = Arrangement.Center,
+            // Keep the 156 dp default target including 12 dp padding on both sides.
+            Row(Modifier.widthIn(min = 132.dp).heightIn(min = targetHeight), horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically) {
                 SportsEditorActionLabel(label, chosen)
             }
@@ -297,7 +318,7 @@ private fun SportsEditorActionLabel(label: String, chosen: Boolean?) {
         Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis,
             style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 20.sp,
                 platformStyle = PlatformTextStyle(includeFontPadding = false)),
-            fontWeight = if (chosen == true) FontWeight.SemiBold else FontWeight.Normal)
+            fontWeight = if (chosen != null) FontWeight.SemiBold else FontWeight.Normal)
     }
 }
 

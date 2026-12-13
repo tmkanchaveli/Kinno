@@ -1327,13 +1327,15 @@ private fun MetaDetailsContent(
             episodesForSeason = episodesForSeason
         )
     }
-    val isPlayEnabled = playbackAvailability.canStream(meta.apiType, heroVideo?.id ?: meta.id, meta.id, heroVideo)
-    val offerPlaybackSetup = remember(playbackAvailability, isPlayEnabled, heroVideo, meta) {
-        playbackAvailability.isLoaded && !isPlayEnabled && heroVideo?.available != false &&
-            !com.nuvio.tv.core.util.isUnreleasedTitle(heroVideo?.released ?: meta.released, meta.releaseInfo)
+    val heroAction = remember(playbackAvailability, meta, heroVideo) {
+        playbackAvailability.detailPlaybackAction(meta, heroVideo)
     }
-    val canPlayEpisode = remember(playbackAvailability, meta.apiType, meta.id) {
-        { video: Video -> playbackAvailability.canStream(meta.apiType, video.id, meta.id, video) }
+    val isPlayEnabled = heroAction == DetailPlaybackAction.PLAY
+    val episodeAction = remember(playbackAvailability, meta) {
+        { video: Video -> playbackAvailability.detailPlaybackAction(meta, video) }
+    }
+    val canPlayEpisode = remember(episodeAction) {
+        { video: Video -> episodeAction(video) == DetailPlaybackAction.PLAY }
     }
     val nestedPrefetchStrategy = remember { LazyListPrefetchStrategy(nestedPrefetchItemCount = 2) }
     val listState = rememberLazyListState(prefetchStrategy = nestedPrefetchStrategy)
@@ -1376,6 +1378,7 @@ private fun MetaDetailsContent(
         onDispose { onDetailChromeVisibilityChanged(false) }
     }
     val heroPlayButtonFocusRequester = remember { FocusRequester() }
+    var episodeRowFocused by remember(meta.id) { mutableStateOf(false) }
     var synopsisTruncated by remember(meta.id, meta.description) { mutableStateOf(false) }
     val heroPlayFocusRequester = if (synopsisTruncated) null else heroPlayButtonFocusRequester
     val randomEpisodeFocusRequester = remember { FocusRequester() }
@@ -1471,6 +1474,20 @@ private fun MetaDetailsContent(
     }
     var lastDetailDpadKey by rememberSaveable(meta.id) { mutableIntStateOf(0) }
     val tapScroll = remember { DetailTapScroll() }
+    // A quick Right after Down can cancel the vertical reveal. Once the column has
+    // settled, expose just the clipped part of the focused row, including on return.
+    LaunchedEffect(episodeRowFocused, selectedSeason, detailFastScrolling) {
+        if (!episodeRowFocused || detailFastScrolling) return@LaunchedEffect
+        withFrameNanos { }
+        snapshotFlow { listState.isScrollInProgress }.first { !it }
+        val layout = listState.layoutInfo
+        val row = layout.visibleItemsInfo.firstOrNull { it.key == "episodes_$selectedSeason" }
+            ?: return@LaunchedEffect
+        val overflow = row.offset + row.size - layout.viewportEndOffset
+        val distance = minOf(overflow, row.offset - layout.viewportStartOffset)
+        if (distance > 0) listState.animateScrollBy(distance.toFloat(), NuvioMotion.slowTween())
+    }
+
     val episodeRowStayVerticalResponder = remember(lastDetailDpadKey, pendingRestoreType) {
         object : BringIntoViewResponder {
             override fun calculateRectForParent(localRect: Rect): Rect {
@@ -1649,9 +1666,20 @@ private fun MetaDetailsContent(
     }
 
     LaunchedEffect(heroRestoreToken) {
-        if (heroRestoreToken > 0) {
+        if (heroRestoreToken > 0 && pendingRestoreType != RestoreTarget.EPISODE) {
             markHeroRestore()
             restoreFocusToken += 1
+        }
+    }
+
+    // A newly installed source may not support this title. In that case the hero's
+    // entry requester belongs to Library, because playback has no actionable button.
+    LaunchedEffect(restoreFocusToken, heroAction) {
+        if (pendingRestoreType == RestoreTarget.HERO && restoreFocusToken > 0 &&
+            heroAction == DetailPlaybackAction.NO_MATCH && !shufflePoolEmpty &&
+            heroPlayButtonFocusRequester.requestFocusAfterFrames()
+        ) {
+            clearPendingRestore()
         }
     }
 
@@ -2125,10 +2153,23 @@ private fun MetaDetailsContent(
             }
         }
     }
-    val episodeClick = remember(onEpisodeClick, canPlayEpisode) {
+    val episodeContext = LocalContext.current
+    val episodeClick = remember(onEpisodeClick, onManageAddons, episodeAction, episodeContext) {
         { video: Video ->
-            if (canPlayEpisode(video)) markEpisodeRestore(video.id)
-            onEpisodeClick(video)
+            when (val action = episodeAction(video)) {
+                DetailPlaybackAction.PLAY -> {
+                    markEpisodeRestore(video.id)
+                    onEpisodeClick(video)
+                }
+                DetailPlaybackAction.SETUP -> {
+                    showRandomEpisodeOverlay = false
+                    initialHeroFocusRequested = true
+                    capturePageScroll()
+                    markEpisodeRestore(video.id)
+                    onManageAddons()
+                }
+                else -> Toast.makeText(episodeContext, action.label, Toast.LENGTH_SHORT).show()
+            }
         }
     }
     val episodeManualClick = remember(onEpisodeManualPlayClick, canPlayEpisode) {
@@ -2314,7 +2355,7 @@ private fun MetaDetailsContent(
                                     repeat(2) { withFrameNanos { } }
                                     val moved = listState.firstVisibleItemIndex != beforeIndex ||
                                         kotlin.math.abs(listState.firstVisibleItemScrollOffset - beforeOffset) > 2
-                                    if (moved || listState.isScrollInProgress || !listState.canScrollForward) {
+                                    if (episodeRowFocused || moved || listState.isScrollInProgress || !listState.canScrollForward) {
                                         return@launch
                                     }
                                     val remaining = remainingDetailScrollPx()
@@ -2434,7 +2475,9 @@ private fun MetaDetailsContent(
                         nextToWatch = nextToWatch,
                         onPlayClick = { if (shufflePoolEmpty) showRandomEpisodeOverlay = true else heroPlayClick() },
                         isPlayEnabled = shufflePoolEmpty || isPlayEnabled,
-                        onPlaybackSetup = if (offerPlaybackSetup && !shufflePoolEmpty) {
+                        emphasizePlayback = !episodeRowFocused,
+                        unavailablePlaybackLabel = stringResource(heroAction.label),
+                        onPlaybackSetup = if (heroAction == DetailPlaybackAction.SETUP && !shufflePoolEmpty) {
                             {
                                 markHeroRestore()
                                 onManageAddons()
@@ -2546,7 +2589,9 @@ private fun MetaDetailsContent(
                     } else {
                         null
                     }
-                    Box(modifier = Modifier.bringIntoViewResponder(episodeRowStayVerticalResponder)) {
+                    Box(modifier = Modifier.bringIntoViewResponder(episodeRowStayVerticalResponder)
+                        .onFocusChanged { episodeRowFocused = it.hasFocus }
+                        .focusGroup()) {
                         EpisodesRow(
                             episodes = episodesForSeason,
                             fallbackArtwork = meta.background?.takeIf(String::isNotBlank) ?: meta.poster,
@@ -2558,7 +2603,7 @@ private fun MetaDetailsContent(
                             episodeOptionsOverlayStyle = episodeOptionsOverlayStyle,
                             posterCardCornerRadiusDp = posterCardCornerRadiusDp,
                             onEpisodeClick = episodeClick,
-                            canPlayEpisode = canPlayEpisode,
+                            playbackAction = episodeAction,
                             onEpisodeManualPlayClick = episodeManualClick,
                             onEpisodeStartFromBeginningClick = { video ->
                                 if (canPlayEpisode(video)) markEpisodeRestore(video.id)

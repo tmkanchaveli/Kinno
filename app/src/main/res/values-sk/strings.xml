@@ -1943,7 +1943,6 @@
     <string name="cd_preview">Náhľad</string>
     <string name="cd_test">Testovať</string>
     <string name="cd_unlink">Odpojiť</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">Trakt aktivačné QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -3463,4 +3462,12 @@
     <string name="player_compact_season_episode">S%1$d:E%2$d</string>
     <string name="kinno_about_origin">Nezávislá verzia aplikácie Nuvio TV od tímu Tapframe a ďalších prispievateľov.</string>
     <string name="kinno_about_scan">Naskenujte kód telefónom a otvorte alebo zdieľajte odkaz.</string>
+    <string name="sports_connect_live_tv">Pripojiť živé TV vysielanie</string>
+    <string name="sports_no_live_channels">Skontrolujte, či je zdroj TV vysielania zapnutý a obsahuje kanály.</string>
+    <string name="livetv_guide_empty">Pridajte zdroj a zobrazia sa kanály a časy vysielania.</string>
+    <string name="connect_playback_source">Pripojiť zdroj prehrávania</string>
+    <string name="playback_addon_link">Odkaz na doplnok</string>
+    <string name="playback_source_help">Ak chcete sledovať filmy a seriály, zadajte odkaz od poskytovateľa alebo ho pridajte z telefónu.</string>
+    <string name="playback_live_playlist">Pridať zoznam TV kanálov</string>
+    <string name="search_source_number">Zdroj %1$d</string>
 </resources>

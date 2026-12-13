@@ -75,7 +75,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import android.util.Log
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
@@ -119,6 +118,8 @@ fun HeroContentSection(
     onPlayClick: () -> Unit,
     isPlayEnabled: Boolean = true,
     onPlaybackSetup: (() -> Unit)? = null,
+    unavailablePlaybackLabel: String? = null,
+    emphasizePlayback: Boolean = true,
     onPlayLongPress: (() -> Unit)? = null,
     isInLibrary: Boolean,
     onToggleLibrary: () -> Unit,
@@ -167,16 +168,18 @@ fun HeroContentSection(
     val strCreator = stringResource(R.string.hero_creator)
     val strDirector = stringResource(R.string.hero_director)
     val strWriter = stringResource(R.string.hero_writer)
-    val creditLine = remember(meta.director, meta.writer, isSeriesApi) {
+    val creditLine = remember(meta.director, meta.writer, meta.country, isSeriesApi, strCreator, strDirector, strWriter) {
         val directorLine = meta.director.takeIf { it.isNotEmpty() }?.joinToString(", ")
         val writerLine = meta.writer.takeIf { it.isNotEmpty() }?.joinToString(", ")
-        when {
+        val credit = when {
             !directorLine.isNullOrBlank() -> {
                 if (isSeriesApi) strCreator.format(directorLine) else strDirector.format(directorLine)
             }
             !writerLine.isNullOrBlank() -> strWriter.format(writerLine)
             else -> null
         }
+        val countries = meta.country?.trim()?.takeIf(String::isNotEmpty)?.let(::normalizeCountryLabel)
+        listOfNotNull(credit, countries).joinToString("  •  ")
     }
 
     // Stable content geometry: no 600 ms relayout whenever metadata/art arrives.
@@ -184,7 +187,7 @@ fun HeroContentSection(
     val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
     val heroMinHeight = if (isTrailerPlaying) configuration.screenHeightDp.dp
         else maxOf(240.dp, configuration.screenHeightDp.dp * 0.46f)
-    val textWidth = if (fontScale > 1.2f) 0.92f else 0.66f
+    val textWidth = if (fontScale > 1.2f) 0.92f else 0.58f
     Column(
         Modifier.fillMaxWidth().heightIn(min = heroMinHeight).testTag("detail_hero")
             .padding(start = 48.dp, end = 48.dp, top = 16.dp, bottom = 16.dp),
@@ -207,24 +210,24 @@ fun HeroContentSection(
         }
         if (!isTrailerPlaying) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(Modifier.fillMaxWidth(textWidth)) {
+                Box(Modifier.fillMaxWidth(if (fontScale > 1.2f) textWidth else 0.66f)) {
                     MetaInfoRow(meta, hideMetaInfoImdb, showFullReleaseDate, tmdbRating)
                 }
                 if (mdbListRatings?.isEmpty() == false) {
                     MDBListRatingsRow(ratings = mdbListRatings, order = mdbListRatingOrder)
                 }
                 meta.description?.takeIf { it.isNotBlank() }?.let { description ->
-                    SynopsisDescription(description = description, maxLines = 2, compact = true, onArtwork = useKinnoPetrol,
+                    SynopsisDescription(description = description, maxLines = 2, compact = true, onArtwork = true,
                         onShowFullDescription = onShowFullDescription,
                         downFocusRequester = playButtonFocusRequester,
                         onFocused = onHeroActionFocused, onTruncationChanged = onTruncationChanged,
                         modifier = Modifier.fillMaxWidth(textWidth).testTag("detail_synopsis"))
                 }
-                if (!creditLine.isNullOrBlank()) {
+                if (creditLine.isNotBlank()) {
                     HeroMetadataText(creditLine, style = MaterialTheme.typography.labelMedium.copy(
                         textDirection = creditLine.contentTextDirection()),
-                        color = NuvioTheme.colors.TextSecondary, maxLines = 1,
-                        overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth(textWidth))
+                        color = NuvioTheme.colors.TextSecondary, maxLines = if (fontScale <= 1.2f) 2 else 1,
+                        overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth(textWidth).testTag("detail_credits"))
                 }
                     val primaryActionable = isPlayEnabled || onPlaybackSetup != null
                     val entryFocusModifier = if (entryFocusRequester != null && entryFocusRequester != FocusRequester.Default &&
@@ -237,9 +240,10 @@ fun HeroContentSection(
                             text = when {
                                 isPlayEnabled -> nextToWatch?.displayText
                                 onPlaybackSetup != null -> stringResource(R.string.set_up_playback)
-                                else -> stringResource(R.string.playback_unavailable)
+                                else -> unavailablePlaybackLabel ?: stringResource(R.string.playback_unavailable)
                             },
                             setupAction = !isPlayEnabled && onPlaybackSetup != null,
+                            emphasized = emphasizePlayback,
                             enabled = primaryActionable,
                             onClick = if (isPlayEnabled) onPlayClick else onPlaybackSetup ?: {},
                             onLongPress = onPlayLongPress.takeIf { isPlayEnabled },
@@ -341,6 +345,7 @@ private fun detailHeroActionSize(): Dp = with(LocalDensity.current) {
 internal fun PlayButton(
     text: String?,
     setupAction: Boolean = false,
+    emphasized: Boolean = true,
     enabled: Boolean = true,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -372,7 +377,7 @@ internal fun PlayButton(
             }
         },
         modifier = modifier.heightIn(min = actionSize)
-            .kinnoControlSurface(radius = 999.dp, primary = true, enabled = enabled)
+            .kinnoControlSurface(radius = 999.dp, primary = emphasized || playFocused, enabled = enabled)
             .detailArtworkRefraction(focused = enabled && playFocused)
             .kinnoFocusReflection(focused = enabled && playFocused)
             .tvPointerActivation(enabled = enabled, onLongClick = onLongPress, onClick = onClick)
@@ -453,7 +458,7 @@ internal fun PlayButton(
         ) {
             if (setupAction) {
                 Icon(Icons.Default.Extension, null, modifier = Modifier.size(18.dp))
-            } else {
+            } else if (enabled) {
                 Icon(playPainter, null, modifier = Modifier.size(18.dp))
             }
             AnimatedVisibility(
@@ -608,7 +613,6 @@ private fun MetaInfoRow(
         }
     }
     val imdbRating = if (hideImdbRating) null else meta.imdbRating
-    val reserveImdbRatingHeight = meta.imdbRating != null
     val shouldShowImdbRating = imdbRating != null
     val shouldShowTmdbRating = tmdbRating != null
     val tmdbModel = remember(context) {
@@ -643,17 +647,10 @@ private fun MetaInfoRow(
             else -> meta.status?.trim()?.takeIf { it.isNotBlank() }?.uppercase()
         }
     }
-    Log.d("HeroBadge", "name=${meta.name} ageRating=${meta.ageRating} status=${meta.status} ageRatingBadge=$ageRatingBadge statusBadge=$statusBadge")
-    val secondaryItems = remember(runtimeText, meta.country, meta.language) {
-        buildList<String> {
-            runtimeText?.takeIf { it.isNotBlank() }?.let { add(it) }
-            meta.country?.trim()?.takeIf { it.isNotBlank() }?.let { add(normalizeCountryLabel(it)) }
-            meta.language?.trim()?.takeIf { it.isNotBlank() }?.let { add(it.uppercase()) }
-        }
-    }
+    val language = meta.language?.trim()?.takeIf(String::isNotEmpty)?.uppercase()
 
     Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-        // Primary row: Genres, Release, Ratings
+        // Keep the viewing basics together. Production countries follow the story.
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -667,7 +664,7 @@ private fun MetaInfoRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                if (yearText != null || shouldShowImdbRating || shouldShowTmdbRating) {
+                if (yearText != null || runtimeText != null || shouldShowImdbRating || shouldShowTmdbRating) {
                     MetaInfoDivider()
                 }
             }
@@ -678,9 +675,18 @@ private fun MetaInfoRow(
                     style = MaterialTheme.typography.labelLarge,
                     color = NuvioTheme.extendedColors.textSecondary
                 )
-                if (shouldShowImdbRating || shouldShowTmdbRating) {
+                if (runtimeText != null || shouldShowImdbRating || shouldShowTmdbRating) {
                     MetaInfoDivider()
                 }
+            }
+
+            runtimeText?.let { runtime ->
+                HeroMetadataText(
+                    text = runtime,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = NuvioTheme.extendedColors.textSecondary
+                )
+                if (shouldShowImdbRating || shouldShowTmdbRating) MetaInfoDivider()
             }
 
             imdbRating?.let { rating ->
@@ -723,8 +729,7 @@ private fun MetaInfoRow(
             }
         }
 
-        // Secondary row: Runtime, Age Rating, Status, Country, Language
-        if (ageRatingBadge != null || statusBadge != null || secondaryItems.isNotEmpty()) {
+        if (ageRatingBadge != null || statusBadge != null || language != null) {
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -747,18 +752,13 @@ private fun MetaInfoRow(
                         )
                     }
                 }
-                if ((ageRatingBadge != null || statusBadge != null) && secondaryItems.isNotEmpty()) {
-                    MetaInfoDivider()
-                }
-                secondaryItems.forEachIndexed { index, value ->
+                if (language != null) {
+                    if (ageRatingBadge != null || statusBadge != null) MetaInfoDivider()
                     HeroMetadataText(
-                        text = value,
+                        text = language,
                         style = MaterialTheme.typography.labelMedium,
                         color = NuvioTheme.colors.TextPrimary
                     )
-                    if (index < secondaryItems.lastIndex) {
-                        MetaInfoDivider()
-                    }
                 }
             }
         }

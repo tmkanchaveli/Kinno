@@ -1,12 +1,15 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.ui.theme.KinnoPetrol
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.theme.useKinnoPetrol
 
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
@@ -56,6 +59,7 @@ import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.ui.util.recompositionHighlighter
+import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
 import coil3.compose.AsyncImage
 import com.nuvio.tv.core.image.CustomPosterFallbackInterceptor
@@ -79,10 +83,12 @@ fun GridContentCard(
     downFocusRequester: FocusRequester? = null,
     showReleaseInfo: Boolean = false,
     sharedBackdrop: CatalogBackdropArtwork? = null,
+    wrapLabel: Boolean = false,
     onLongPress: (() -> Unit)? = null,
     onFocused: () -> Unit = {}
 ) {
     val cardShape = remember(posterCardStyle.cornerRadius) { RoundedCornerShape(posterCardStyle.cornerRadius) }
+    val kinno = useKinnoPetrol
     val cardDepthEnabled = LocalCardDepthEnabled.current
     val density = LocalDensity.current
     val globalLandscape = LocalLandscapePosterMode.current
@@ -189,7 +195,8 @@ fun GridContentCard(
             ),
             border = CardDefaults.border(
                 focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth),
+                    border = if (kinno) BorderStroke(2.dp, KinnoPetrol.Ivory)
+                        else NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth),
                     shape = cardShape
                 )
             ),
@@ -198,6 +205,10 @@ fun GridContentCard(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
+                    // Leave a dark edge between the ivory focus ring and bright artwork.
+                    .then(if (kinno && isFocused) Modifier.border(
+                        2.5.dp, Color.Black.copy(alpha = 0.86f), cardShape
+                    ) else Modifier)
                     .clip(cardShape)
                     .nuvioCardDepth(
                         shape = cardShape,
@@ -337,15 +348,28 @@ fun GridContentCard(
         }
 
         if (showLabel && (!showLogo || item.logo.isNullOrBlank())) {
-            FocusMarqueeText(
-                text = item.name,
-                focused = isFocused,
-                style = MaterialTheme.typography.titleMedium,
-                color = NuvioTheme.colors.TextPrimary,
-                modifier = Modifier
-                    .then(if (globalLandscape) Modifier.fillMaxWidth() else Modifier.width(posterCardStyle.width))
-                    .padding(top = NuvioTheme.spacing.sm, start = NuvioTheme.spacing.xxs, end = NuvioTheme.spacing.xxs)
-            )
+            val labelModifier = Modifier
+                .then(if (globalLandscape || wrapLabel) Modifier.fillMaxWidth() else Modifier.width(posterCardStyle.width))
+                .padding(top = NuvioTheme.spacing.sm, start = NuvioTheme.spacing.xxs, end = NuvioTheme.spacing.xxs)
+            if (wrapLabel) {
+                val style = MaterialTheme.typography.titleMedium.copy(textDirection = item.name.contentTextDirection())
+                AutoScrollingText(
+                    text = item.name,
+                    style = style,
+                    color = NuvioTheme.colors.TextPrimary,
+                    maxLines = 2,
+                    autoScrollEnabled = isFocused,
+                    modifier = labelModifier.heightIn(min = with(density) { style.lineHeight.toDp() * 2 })
+                )
+            } else {
+                FocusMarqueeText(
+                    text = item.name,
+                    focused = isFocused,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = labelModifier
+                )
+            }
             item.releaseInfo?.takeIf { showReleaseInfo }?.let { info ->
                 FocusMarqueeText(
                     text = info,

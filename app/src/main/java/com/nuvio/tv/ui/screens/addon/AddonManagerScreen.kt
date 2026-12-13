@@ -140,7 +140,9 @@ fun AddonManagerScreen(
     showBuiltInHeader: Boolean = true,
     onBackPress: () -> Unit = {},
     onNavigateToCatalogOrder: () -> Unit = {},
-    onNavigateToCollections: () -> Unit = {}
+    onNavigateToCollections: () -> Unit = {},
+    playbackSetup: Boolean = false,
+    onLiveTvSources: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val firstAddonToggleFocusRequester = remember { FocusRequester() }
@@ -342,7 +344,9 @@ fun AddonManagerScreen(
         ) {
             item {
                 Text(
-                    text = stringResource(R.string.addon_title),
+                    text = stringResource(if (playbackSetup && !viewModel.isReadOnly) {
+                        R.string.connect_playback_source
+                    } else R.string.addon_title),
                     style = MaterialTheme.typography.headlineMedium,
                     color = if (showBuiltInHeader) NuvioTheme.colors.TextPrimary else Color.Transparent
                 )
@@ -376,10 +380,18 @@ fun AddonManagerScreen(
                     ) {
                         Column(modifier = Modifier.padding(20.dp)) {
                             Text(
-                                text = stringResource(R.string.addon_install_title),
+                                text = stringResource(if (playbackSetup) R.string.playback_addon_link else R.string.addon_install_title),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, textDirection = TextDirection.Content),
                                 color = NuvioTheme.colors.TextPrimary,
                             )
+                            if (playbackSetup) {
+                                Text(
+                                    text = stringResource(R.string.playback_source_help),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = NuvioTheme.colors.TextSecondary,
+                                    modifier = Modifier.padding(top = NuvioTheme.spacing.xs)
+                                )
+                            }
                             Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -503,6 +515,14 @@ fun AddonManagerScreen(
                         }
                     }
                 )
+            }
+
+            if (playbackSetup && !viewModel.isReadOnly) {
+                item {
+                    KinnoTvButton(onClick = onLiveTvSources) {
+                        Text(stringResource(R.string.playback_live_playlist))
+                    }
+                }
             }
 
             if (!viewModel.isReadOnly && !isEssential && hasHomeVisibleCatalogs) {

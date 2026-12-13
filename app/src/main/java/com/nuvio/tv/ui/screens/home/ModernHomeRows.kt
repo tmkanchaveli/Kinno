@@ -54,6 +54,8 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -1126,7 +1128,7 @@ internal fun ModernCarouselCard(
     var longPressTriggered by remember { mutableStateOf(false) }
     val longPressKeyTracker = rememberLongPressKeyTracker()
     val backgroundCardColor = NuvioTheme.colors.BackgroundCard
-    val focusRingBorder = NuvioTheme.focusRing.border(1.25.dp)
+    val focusRingBorder = NuvioTheme.focusRing.border(2.dp)
     val titleMedium = MaterialTheme.typography.titleMedium
     val backgroundPainter = remember(backgroundCardColor) { ColorPainter(backgroundCardColor) }
     val focusedBorder = remember(cardShape, focusRingBorder) {
@@ -1184,6 +1186,11 @@ internal fun ModernCarouselCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(cardHeight)
+                .then(if (isFocused && !isFastScrolling) Modifier.drawWithCache {
+                    val outline = cardShape.createOutline(size, layoutDirection, this)
+                    val keyline = Stroke(5.dp.toPx())
+                    onDrawBehind { drawOutline(outline, Color.Black.copy(alpha = 0.86f), style = keyline) }
+                } else Modifier)
                 .focusRequester(focusRequester)
                 .onFocusChanged {
                     isFocused = it.isFocused

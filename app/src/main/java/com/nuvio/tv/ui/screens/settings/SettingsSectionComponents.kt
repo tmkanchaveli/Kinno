@@ -27,6 +27,8 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Border
@@ -59,14 +61,15 @@ internal fun SettingsCollapsibleSection(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     ) {
+        val sectionState = stringResource(if (expanded) R.string.layout_open else R.string.layout_closed)
         SettingsActionRow(
             title = title,
             subtitle = description,
-            value = stringResource(if (expanded) R.string.layout_open else R.string.layout_closed),
             onClick = onToggle,
             leadingIcon = icon,
             trailingIcon = if (expanded) Icons.Default.ExpandMore else Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            modifier = if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier,
+            modifier = Modifier.semantics { stateDescription = sectionState }
+                .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier),
             onFocused = onFocused
         )
 

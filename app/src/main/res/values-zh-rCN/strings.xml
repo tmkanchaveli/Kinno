@@ -2420,7 +2420,6 @@
     <string name="cd_preview">预览</string>
     <string name="cd_test">测试</string>
     <string name="cd_unlink">取消链接</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Trakt 标志</string>
     <string name="cd_trakt_qr">Trakt 启用 QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -3239,4 +3238,12 @@
     <string name="player_compact_season_episode">第%1$d季第%2$d集</string>
     <string name="kinno_about_origin">基于 Tapframe 及其他贡献者开发的 Nuvio TV 的独立分支。</string>
     <string name="kinno_about_scan">用手机扫码即可打开或分享此链接。</string>
+    <string name="sports_connect_live_tv">连接电视直播</string>
+    <string name="sports_no_live_channels">请确认直播源已启用且包含频道。</string>
+    <string name="livetv_guide_empty">添加直播源即可查看频道和节目播出时间。</string>
+    <string name="connect_playback_source">连接播放源</string>
+    <string name="playback_addon_link">扩展链接</string>
+    <string name="playback_source_help">要观看电影和剧集，请输入服务商提供的链接，或通过手机添加。</string>
+    <string name="playback_live_playlist">添加电视直播播放列表</string>
+    <string name="search_source_number">来源 %1$d</string>
 </resources>

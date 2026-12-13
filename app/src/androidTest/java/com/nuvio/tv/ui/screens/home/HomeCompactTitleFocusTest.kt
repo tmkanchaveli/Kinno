@@ -97,7 +97,19 @@ class HomeCompactTitleFocusTest {
             )
             val rows = shelves.mapIndexed { index, row ->
                 HeroCarouselRow("title-row-$index", row.catalogName, index,
-                    row.items.map { buildCatalogItem(it, row, false, 0) }.asStable())
+                    row.items.map { film ->
+                        // A catalogue background is also eligible for poster recovery and prefetch.
+                        // Give the full-size URLs only to the hero so a request unambiguously
+                        // measures its dwell, even while the rail is warming its thumbnails.
+                        val item = buildCatalogItem(film.copy(background = null), row, false, 0)
+                        val card = item.copy(heroPreview = item.heroPreview.copy(
+                            backdrop = null, frozenBackdropUrl = film.background))
+                        assertEquals(film.background, card.heroPreview.sharpArtworkSources().first())
+                        assertEquals(listOf(film.poster), modernHomeCardArtwork(card,
+                            useLandscapeOverlayTreatment = false, alwaysShowLandscapeClearlogo = false,
+                            expandEnabled = false, isExpanded = false).urls)
+                        card
+                    }.asStable())
             }
             val presentation = ModernHomePresentationState(rows.asStable(), buildCarouselRowLookups(rows))
             val ui = HomeUiState(catalogRows = shelves, isLoading = false, layoutPreferencesReady = true,
@@ -175,6 +187,8 @@ class HomeCompactTitleFocusTest {
             compose.mainClock.advanceTimeBy(800)
             compose.waitForIdle()
             caption(0, true)
+            assertTrue("Only A should load before the first Right: $requests",
+                requests.none { it == "/second.png" || it == "/third.png" })
             compose.mainClock.autoAdvance = false
             val right = SystemClock.uptimeMillis()
             for (index in 1..2) {
@@ -192,6 +206,7 @@ class HomeCompactTitleFocusTest {
             compose.waitUntil(8_000) { artwork.forDetail(films[2].id, "movie", "") != null }
             compose.mainClock.advanceTimeBy(550)
             caption(2, true)
+            assertTrue("The settled final title loaded its own backdrop", "/third.png" in requests)
             assertFalse("The passed-over middle movie was never loaded", "/second.png" in requests)
             assertTrue(alignmentErrors.joinToString(), alignmentErrors.isEmpty())
         } finally {

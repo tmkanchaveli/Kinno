@@ -1384,7 +1384,7 @@ fun ModernHomeContent(
             }
             // The list has one fixed viewport. The first row owns a permanent intro
             // spacer, which scrolls away naturally instead of resizing focused content.
-            val compactBandHeight = (screenHeight * 0.28f).coerceAtMost(160.dp)
+            val compactBandHeight = (screenHeight * if (largeText) 0.34f else 0.28f).coerceAtMost(160.dp)
             val rowsViewportHeight = screenHeight - compactBandHeight
             val expandedHeroHeight = screenHeight - expandedRowsViewportHeight
             val introSpacerHeight = (expandedHeroHeight - compactBandHeight).coerceAtLeast(0.dp)
@@ -1607,7 +1607,7 @@ fun ModernHomeContent(
             CompactHeroTitleBlock(
                 previewProvider = { captionScene().preview },
                 modifier = Modifier.align(Alignment.TopStart)
-                    .height(compactBandHeight).fillMaxWidth(MODERN_HERO_TEXT_WIDTH_FRACTION)
+                    .height(compactBandHeight).fillMaxWidth(if (largeText) 0.74f else 0.54f)
                     .padding(start = rowHorizontalPadding, end = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.lg)
                     .graphicsLayer {
                         alpha = ((heroCollapseProgress.value - 0.30f) / 0.70f).coerceIn(0f, 1f)

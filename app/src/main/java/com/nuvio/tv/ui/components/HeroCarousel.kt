@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.components
 
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
@@ -11,6 +12,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,6 +27,8 @@ import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberUpdatedState
@@ -56,12 +60,14 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
+import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.util.StableList
@@ -69,6 +75,7 @@ import com.nuvio.tv.ui.util.recompositionHighlighter
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.nuvio.tv.R
 import com.nuvio.tv.core.image.orderedArtworkUrls
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.ui.navigation.LocalPrimaryPageActive
@@ -113,6 +120,10 @@ fun HeroCarousel(
     var activeIndex by remember { mutableIntStateOf(initialActiveIndex.coerceIn(0, (items.size - 1).coerceAtLeast(0))) }
     if (activeIndex > items.lastIndex) activeIndex = items.lastIndex
     var isFocused by remember { mutableStateOf(false) }
+    val detailsLabel = stringResource(R.string.cw_action_go_to_details)
+    val cueHeight = with(LocalDensity.current) {
+        MaterialTheme.typography.labelLarge.lineHeight.toDp() + NuvioTheme.spacing.md
+    }
     val horizontalRepeat = remember { HomeHorizontalRepeatGate() }
     // Slide whose description is still on its first scroll pass, or -1.
     var descriptionScrollHoldIndex by remember { mutableIntStateOf(-1) }
@@ -160,7 +171,7 @@ fun HeroCarousel(
             .semantics {
                 role = Role.Button
                 contentDescription = items[activeIndex].name
-                onClick {
+                onClick(label = detailsLabel) {
                     currentOnItemClick(items[activeIndex])
                     true
                 }
@@ -204,6 +215,7 @@ fun HeroCarousel(
         // Keep the image loader mounted as the foreground captions change slides.
         Crossfade(
             targetState = activeIndex,
+            modifier = Modifier.padding(bottom = cueHeight + NuvioTheme.spacing.xl),
             animationSpec = tween(300),
             label = "heroSlide"
         ) { index ->
@@ -226,6 +238,33 @@ fun HeroCarousel(
             )
         }
 
+        // The banner is a single remote stop. Keep its action out of the slide transition
+        // so it stays legible when stepping quickly between titles.
+        if (isFocused) {
+            val colors = NuvioTheme.colors
+            val shape = RoundedCornerShape(percent = 50)
+            Box(
+                Modifier.align(Alignment.BottomStart)
+                    .padding(start = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.sm)
+                    .fillMaxWidth(0.34f)
+                    .clearAndSetSemantics { }
+            ) {
+                Row(
+                    Modifier.height(cueHeight)
+                        .background(colors.TextPrimary, shape)
+                        .border(1.dp, colors.Background, shape)
+                        .padding(horizontal = NuvioTheme.spacing.md),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
+                ) {
+                    Icon(Icons.Outlined.Info, contentDescription = null,
+                        modifier = Modifier.size(NuvioTheme.spacing.lg), tint = colors.Background)
+                    Text(detailsLabel, style = MaterialTheme.typography.labelLarge,
+                        color = colors.Background, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+        }
+
         // Indicator dots — optimized to minimize recompositions and layout passes
         val focusRingBrush = NuvioTheme.focusRing.brush()
         val dotColorInactive = remember { Color.White.copy(alpha = 0.3f) }
@@ -233,7 +272,7 @@ fun HeroCarousel(
         Row(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = NuvioTheme.spacing.lg),
+                .padding(bottom = NuvioTheme.spacing.sm + (cueHeight - 6.dp) / 2),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
             repeat(items.size) { index ->
@@ -326,7 +365,7 @@ private fun HeroCarouselSlide(
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(start = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl)
+                .padding(horizontal = NuvioTheme.spacing.xxxl)
                 .fillMaxWidth(0.42f),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
@@ -431,7 +470,7 @@ private fun HeroCarouselSlide(
                         textDirection = description.contentTextDirection()
                     ),
                     color = NuvioTheme.colors.TextPrimary,
-                    maxLines = 4,
+                    maxLines = if (density.fontScale > 1.4f) 3 else 4,
                     autoScrollEnabled = descriptionAutoScrollEnabled,
                     onScrollHoldChanged = onDescriptionScrollHoldChanged
                 )

@@ -119,7 +119,7 @@ class PlayerGlassDockTest {
                             ControlButton(Icons.Default.PlayArrow, contentDescription = "Play", onClick = {}, focusRequester = play)
                         },
                     ) {
-                        ControlButton(Icons.Default.ClosedCaption, contentDescription = "Audio & Subtitles", onClick = {})
+                        ControlButton(Icons.Default.ClosedCaption, contentDescription = "Subtitles & Audio", onClick = {})
                         ControlButton(Icons.Default.MoreHoriz, contentDescription = "More actions", onClick = {})
                     }
                     PlayerUtilityCaption(utilityFocus, 18.dp, Modifier.matchParentSize())
@@ -127,7 +127,7 @@ class PlayerGlassDockTest {
             }
         }
         val transport = compose.onNodeWithContentDescription("Play")
-        val clips = compose.onNodeWithContentDescription("Audio & Subtitles")
+        val clips = compose.onNodeWithContentDescription("Subtitles & Audio")
         val more = compose.onNodeWithContentDescription("More actions")
         val caption = compose.onNodeWithTag("player_utility_caption", useUnmergedTree = true)
         val actions = compose.onNodeWithTag("player_action_row")
@@ -136,7 +136,7 @@ class PlayerGlassDockTest {
         caption.assertDoesNotExist()
         transport.performKeyInput { pressKey(Key.DirectionRight) }
         clips.assertIsFocused()
-        compose.runOnIdle { assertEquals("Audio & Subtitles", utilityFocus.caption?.label) }
+        compose.runOnIdle { assertEquals("Subtitles & Audio", utilityFocus.caption?.label) }
         val clipsCaption = caption.assertIsDisplayed().fetchSemanticsNode().boundsInRoot
         val clipsBounds = clips.fetchSemanticsNode().boundsInRoot
         assertEquals(clipsBounds.center.x, clipsCaption.center.x, 1f)
@@ -152,6 +152,42 @@ class PlayerGlassDockTest {
         compose.runOnIdle { play.requestFocus() }
         transport.assertIsFocused()
         caption.assertDoesNotExist()
+    }
+
+    @Test fun largeLiveUtilityLabelsFitBetweenTheChannelHeadingAndControls() {
+        val focus = PlayerUtilityFocus()
+        val openers = PlayerPanelOpeners()
+        lateinit var input: InputModeManager
+        compose.setContent {
+            input = LocalInputModeManager.current
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, 2f)) {
+                NuvioTheme {
+                    Box(Modifier.fillMaxSize()) {
+                        Column(Modifier.align(Alignment.BottomCenter)) {
+                            Text("Channel", Modifier.fillMaxWidth().testTag("channel"))
+                            PlayerGlassDock(
+                                utilityFocus = focus,
+                                trailingContent = { Text("LIVE") },
+                                transportControls = {
+                                    ControlButton(Icons.Default.PlayArrow, contentDescription = "Play", onClick = {}, primary = true)
+                                }
+                            ) {
+                                PlayerTracksControl(openers, null, {}, {}) {}
+                                ControlButton(Icons.Default.MoreHoriz, contentDescription = "More", onClick = {})
+                            }
+                        }
+                        PlayerUtilityCaption(focus, 18.dp, Modifier.matchParentSize())
+                    }
+                }
+            }
+        }
+        compose.runOnIdle { input.requestInputMode(InputMode.Keyboard); openers.tracks.requestFocus() }
+        val caption = compose.onNodeWithTag("player_utility_caption", useUnmergedTree = true)
+            .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        val heading = compose.onNodeWithTag("channel").fetchSemanticsNode().boundsInRoot
+        val title = compose.runOnIdle { requireNotNull(focus.caption).label }
+        val key = compose.onNodeWithContentDescription(title).assertIsFocused().fetchSemanticsNode().boundsInRoot
+        assertTrue("Label clears the channel and controls", heading.bottom <= caption.top && caption.bottom <= key.top)
     }
 
     @Test fun remoteCrossesEpisodeArrowsAndUtilityGroupWithoutMovingTheTimeline() {
@@ -303,8 +339,8 @@ class PlayerGlassDockTest {
         compose.runOnIdle { assertEquals(1, clicks); assertEquals(measuredAtRest, measures) }
     }
 
-    @Test fun circularKeysUseWhiteTransportAndSmokedUtilitiesWithAVisibleFocusChange() {
-        val captions = FocusRequester()
+    @Test fun onlyTheFocusedKeyHasAnAmberRingOnTheExpandedDock() {
+        val play = FocusRequester()
         val background = Color(0xFF171A1C)
         lateinit var input: InputModeManager
         compose.setContent {
@@ -313,25 +349,32 @@ class PlayerGlassDockTest {
                 Column(Modifier.requiredSize(520.dp, 160.dp).background(background)) {
                     Row {
                         ControlButton(Icons.Default.PlayArrow, contentDescription = "Play", onClick = {}, primary = true,
-                            modifier = Modifier.testTag("primary"))
+                            focusRequester = play, modifier = Modifier.testTag("primary"))
                         ControlButton(Icons.Default.ClosedCaption, contentDescription = "Captions", onClick = {},
-                            focusRequester = captions, modifier = Modifier.testTag("utility"))
+                            modifier = Modifier.testTag("utility"))
                     }
                     ProgressBar(50, 100, {}, {})
                 }
             }
         }
-        val primary = compose.onNodeWithTag("primary").captureToImage().asAndroidBitmap()
-        fun midFill(bitmap: Bitmap) = android.graphics.Color.red(bitmap.getPixel(bitmap.width / 5, bitmap.height / 2))
+        fun hasAmberRing(bitmap: Bitmap) = (0 until bitmap.width / 4).any { x ->
+            val pixel = bitmap.getPixel(x, bitmap.height / 2)
+            android.graphics.Color.red(pixel) > 230 && android.graphics.Color.green(pixel) in 145..195 &&
+                android.graphics.Color.blue(pixel) in 55..110
+        }
+        compose.runOnIdle { input.requestInputMode(InputMode.Keyboard); play.requestFocus() }
+        val primary = compose.onNodeWithTag("primary").assertIsFocused().captureToImage().asAndroidBitmap()
         assertEquals(0xFF171A1C.toInt(), primary.getPixel(1, 1))
-        assertTrue("Light transport surface is visible", midFill(primary) > 220)
-        assertTrue("Dark play glyph is visible", android.graphics.Color.red(primary.getPixel(primary.width / 2, primary.height / 2)) < 65)
+        assertTrue("Play has the amber focus ring", hasAmberRing(primary))
+        assertTrue("Play glyph is bright", android.graphics.Color.red(primary.getPixel(primary.width / 2, primary.height / 2)) > 220)
         val idle = compose.onNodeWithTag("utility").captureToImage().asAndroidBitmap()
-        // The 85% RGB(15,22,28) fill over the fixture's RGB(23,26,28) video.
-        assertTrue("Unfocused utility is translucent graphite", midFill(idle) in 14..19)
-        compose.runOnIdle { input.requestInputMode(InputMode.Keyboard); captions.requestFocus() }
+        assertTrue("Idle utility has no ring", !hasAmberRing(idle))
+        compose.onNodeWithTag("primary").performKeyInput { pressKey(Key.DirectionRight) }
         val focused = compose.onNodeWithTag("utility").assertIsFocused().captureToImage().asAndroidBitmap()
-        assertTrue("A focused utility gains the light fill", midFill(focused) > 220)
+        assertTrue("The ring follows focus to captions", hasAmberRing(focused))
+        val idlePlay = compose.onNodeWithTag("primary").captureToImage().asAndroidBitmap()
+        assertTrue("Play loses its ring", !hasAmberRing(idlePlay))
+        assertTrue("Play remains dark", android.graphics.Color.red(idlePlay.getPixel(idlePlay.width / 5, idlePlay.height / 2)) < 65)
         val seek = compose.onNodeWithContentDescription(InstrumentationRegistry.getInstrumentation().targetContext.getString(R.string.cd_seek_bar))
             .assertHeightIsEqualTo(48.dp).captureToImage().asAndroidBitmap()
         assertTrue("Seek thumb has a white center", (0 until seek.height).any {

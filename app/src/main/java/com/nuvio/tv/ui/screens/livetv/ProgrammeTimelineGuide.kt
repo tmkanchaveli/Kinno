@@ -5,6 +5,7 @@ package com.nuvio.tv.ui.screens.livetv
 import android.os.Build
 import android.os.Trace
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -82,6 +83,12 @@ internal fun ProgrammeTimelineGuide(
         { row, entry, _ -> onActivate(row, entry) }, modifier, initialTimeMillis, rowHeading)
 }
 
+internal class GuideEmptyState(
+    @StringRes val message: Int,
+    @StringRes val actionLabel: Int? = null,
+    val onAction: () -> Unit = {},
+)
+
 @Composable
 internal fun ProgrammeTimelineGuideWithAnchor(
     title: String, rows: List<GuideRow>, nowMillis: Long, initialRowId: String?,
@@ -89,11 +96,13 @@ internal fun ProgrammeTimelineGuideWithAnchor(
     modifier: Modifier = Modifier, initialTimeMillis: Long = nowMillis,
     rowHeading: String = stringResource(R.string.livetv_channels),
     restoredPosition: GuidePosition? = null,
+    emptyState: GuideEmptyState = GuideEmptyState(R.string.livetv_empty_filter),
 ) {
     val active = LocalPrimaryPageActive.current
     val focusTrace = if (BuildConfig.IS_DEBUG_BUILD && Build.VERSION.SDK_INT >= 29) remember { GuideFocusTrace() } else null
     val grid = remember { FocusRequester() }
     val back = remember { FocusRequester() }
+    val recovery = remember { FocusRequester() }
     val pageEntry = LocalContentFocusRequester.current
     val pageEntryModifier = if (pageEntry == FocusRequester.Default) Modifier else Modifier.focusRequester(pageEntry)
     var gridFocused by remember { mutableStateOf(false) }
@@ -129,10 +138,15 @@ internal fun ProgrammeTimelineGuideWithAnchor(
         }
     }
     val isEmpty = rows.isEmpty()
-    LaunchedEffect(active, isEmpty) {
+    val contentTarget = when {
+        !isEmpty -> grid
+        emptyState.actionLabel != null -> recovery
+        else -> back
+    }
+    LaunchedEffect(active, contentTarget) {
         if (active) {
             withFrameNanos { }
-            if (isEmpty) back.requestFocus() else grid.requestFocus()
+            contentTarget.requestFocus()
         }
     }
     LaunchedEffect(rowIndex, rows.size, active) {
@@ -219,13 +233,20 @@ internal fun ProgrammeTimelineGuideWithAnchor(
                         TimelinePreview(chosen, 70.dp, viewportHeight, wide = true)
                     }
                 }
-                LiveTvButton(onBack, (if (isEmpty) pageEntryModifier else Modifier).focusRequester(back).focusProperties {
-                    if (!isEmpty) down = grid
+                LiveTvButton(onBack, (if (contentTarget == back) pageEntryModifier else Modifier).focusRequester(back).focusProperties {
+                    if (contentTarget != back) down = contentTarget
                 }.testTag("timeline_back"), sizeToLabel = true, pill = true) { Text(stringResource(R.string.livetv_back)) }
             }
             if (isEmpty) {
-                Text(stringResource(R.string.livetv_empty_filter), modifier = Modifier.padding(vertical = 24.dp),
-                    color = KinnoPetrol.SecondaryText)
+                Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)) {
+                    Text(stringResource(emptyState.message), style = MaterialTheme.typography.bodyLarge, color = KinnoPetrol.SecondaryText)
+                    emptyState.actionLabel?.let { label ->
+                        LiveTvButton(emptyState.onAction, pageEntryModifier.focusRequester(recovery)
+                            .focusProperties { up = back }.testTag("timeline_recovery"), primary = true, sizeToLabel = true) {
+                            Text(stringResource(label))
+                        }
+                    }
+                }
                 return@Column
             }
             if (!wide) TimelinePreview(chosen, if (compact) 48.dp else 58.dp, viewportHeight)

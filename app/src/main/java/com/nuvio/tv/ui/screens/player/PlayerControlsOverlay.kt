@@ -191,7 +191,6 @@ internal fun PlayerControlsOverlay(
     onShowSourcesPanel: () -> Unit,
     onShowPartyPanel: (() -> Unit)?,
     partyActive: Boolean,
-    onShowAudioDialog: () -> Unit,
     onShowSubtitleDialog: () -> Unit,
     onShowSpeedDialog: () -> Unit,
     onToggleAspectRatio: () -> Unit,
@@ -317,7 +316,7 @@ internal fun PlayerControlsOverlay(
                     PlayerGlassDock(
                         timeline = timeline,
                         inlineTimeline = inlineTimeline,
-                        utilityFocus = utilityFocus.takeUnless { uiState.isLive },
+                        utilityFocus = utilityFocus,
                         trailingContent = { PlayerControlsTimeTextHost(viewModel = viewModel) },
                         transportControls = {
                             if (uiState.hasEpisodeTransport) {
@@ -354,8 +353,8 @@ internal fun PlayerControlsOverlay(
                             }
                         },
                     ) {
-                        PlayerTracksControl(uiState, panelOpeners, progressUpTarget, onHideControls,
-                            onResetHideTimer, onShowAudioDialog, onShowSubtitleDialog)
+                        PlayerTracksControl(panelOpeners, progressUpTarget, onHideControls,
+                            onResetHideTimer, onShowSubtitleDialog)
                         ControlButton(
                             icon = Icons.Default.SwapHoriz,
                             iconPainter = customSourcePainter,
@@ -591,7 +590,7 @@ internal fun ControlButton(
         interactionSource = interactionSource,
         modifier = modifier
             .size(if (primary && !compact) 60.dp else 48.dp)
-            .playerGlassKey(primary, enabled, compact) { isFocused }
+            .playerGlassKey(primary, enabled) { isFocused }
             .then(if (enabled) Modifier else Modifier.focusProperties { canFocus = false })
             .semantics { role = Role.Button }
             .tvPointerActivation(enabled = enabled, onClick = onClick)
@@ -637,10 +636,10 @@ internal fun ControlButton(
         colors = ClickableSurfaceDefaults.colors(
             containerColor = Color.Transparent,
             focusedContainerColor = Color.Transparent,
-            contentColor = if (primary && !compact) Color(0xFF171A1C) else contentColor,
-            focusedContentColor = if (compact) Color.White else Color(0xFF171A1C),
+            contentColor = contentColor,
+            focusedContentColor = Color.White,
             pressedContainerColor = Color.Transparent,
-            pressedContentColor = if (compact) Color.White else Color(0xFF171A1C),
+            pressedContentColor = Color.White,
             disabledContainerColor = Color.Transparent,
             disabledContentColor = Color.White.copy(alpha = 0.38f),
         ),

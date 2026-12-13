@@ -2840,7 +2840,6 @@
     <string name="cd_trailer_controls">Fragman kontrolleri</string>
     <string name="cd_seek_bar">İlerleme çubuğu</string>
     <string name="cd_unlink">Bağlantıyı kes</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Trakt logosu</string>
     <string name="cd_trakt_qr">Trakt etkinleştirme QR kodu</string>
     <string name="cd_simkl_qr">Simkl etkinleştirme QR kodu</string>
@@ -3461,4 +3460,12 @@
     <string name="appearance_restore_kinno_colors_summary">Bu profil için Kinno’nun özgün renk paletini ve arka planını kullan</string>
     <string name="kinno_about_origin">Tapframe ve katkıda bulunanların geliştirdiği Nuvio TV tabanlı bağımsız bir sürüm.</string>
     <string name="kinno_about_scan">Bağlantıyı açmak veya paylaşmak için telefonunuzla tarayın.</string>
+    <string name="sports_connect_live_tv">Canlı TV bağla</string>
+    <string name="sports_no_live_channels">Canlı TV kaynağınızın etkin olduğunu ve kanal içerdiğini kontrol edin.</string>
+    <string name="livetv_guide_empty">Kanalları ve yayın saatlerini görmek için bir kaynak ekleyin.</string>
+    <string name="connect_playback_source">Oynatma kaynağı bağla</string>
+    <string name="playback_addon_link">Eklenti bağlantısı</string>
+    <string name="playback_source_help">Film ve dizi izlemek için sağlayıcınızın verdiği bağlantıyı girin veya telefonunuzdan ekleyin.</string>
+    <string name="playback_live_playlist">Canlı TV oynatma listesi ekle</string>
+    <string name="search_source_number">Kaynak %1$d</string>
 </resources>

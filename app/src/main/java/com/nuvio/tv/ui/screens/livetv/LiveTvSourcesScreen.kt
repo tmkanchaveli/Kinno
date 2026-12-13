@@ -20,11 +20,14 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -146,18 +149,28 @@ fun LiveTvSourcesScreen(onBack: () -> Unit, viewModel: LiveTvViewModel = hiltVie
                             onRemove = { if (!busy) removeGuide = source })
                     }
                 }
-                Column(Modifier.weight(0.58f).verticalScroll(rememberScrollState()).padding(6.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Column(Modifier.weight(0.58f).padding(6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     key(editor) {
-                        when {
-                            editor?.startsWith("source:") == true -> SourceEditor(
-                                editingSource?.let { selected -> state.settings.sources.firstOrNull { it.id == selected.id } }, busy, viewModel, ::closeEditor)
-                            editor?.startsWith("guide:") == true -> GuideEditor(
-                                editingGuide?.let { selected -> state.settings.epgSources.firstOrNull { it.id == selected.id } }, busy, viewModel, ::closeEditor)
-                            else -> {
-                                Text(stringResource(R.string.livetv_source_details), style = MaterialTheme.typography.titleLarge)
-                                Text(stringResource(R.string.livetv_private), color = NuvioTheme.colors.TextSecondary)
-                                Text(stringResource(R.string.livetv_epg_help), color = NuvioTheme.colors.TextSecondary)
-                                Text(stringResource(R.string.livetv_sources_order_help), color = NuvioTheme.colors.TextSecondary)
+                        val source = editingSource?.let { selected -> state.settings.sources.firstOrNull { it.id == selected.id } }
+                        val guide = editingGuide?.let { selected -> state.settings.epgSources.firstOrNull { it.id == selected.id } }
+                        val editingPlaylist = editor?.startsWith("source:") == true
+                        val editingEpg = editor?.startsWith("guide:") == true
+                        val title = when {
+                            editingPlaylist -> if (source == null) R.string.livetv_add_source else R.string.livetv_edit_source
+                            editingEpg -> if (guide == null) R.string.livetv_add_epg else R.string.livetv_edit_epg
+                            else -> R.string.livetv_source_details
+                        }
+                        Text(stringResource(title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+                        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 4.dp, vertical = 4.dp),
+                            verticalArrangement = Arrangement.spacedBy(if (editor == null) 14.dp else 10.dp)) {
+                            when {
+                                editingPlaylist -> SourceEditor(source, busy, viewModel, ::closeEditor)
+                                editingEpg -> GuideEditor(guide, busy, viewModel, ::closeEditor)
+                                else -> {
+                                    Text(stringResource(R.string.livetv_private), color = NuvioTheme.colors.TextSecondary)
+                                    Text(stringResource(R.string.livetv_epg_help), color = NuvioTheme.colors.TextSecondary)
+                                    Text(stringResource(R.string.livetv_sources_order_help), color = NuvioTheme.colors.TextSecondary)
+                                }
                             }
                         }
                     }
@@ -191,6 +204,9 @@ private fun ColumnScope.SourceEditor(source: LiveTvSource?, busy: Boolean, viewM
     var username by remember { mutableStateOf(source?.username.orEmpty()) }
     var password by remember { mutableStateOf(source?.password.orEmpty()) }
     var mac by remember { mutableStateOf(source?.macAddress.orEmpty()) }
+    val save = remember { FocusRequester() }
+    val canSave = !busy && name.isNotBlank() && url.isNotBlank()
+    val lastField = Modifier.focusProperties { if (canSave) down = save }
     val context = LocalContext.current
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
@@ -200,14 +216,17 @@ private fun ColumnScope.SourceEditor(source: LiveTvSource?, busy: Boolean, viewM
             } catch (_: Exception) { viewModel.showFileError() }
         }
     }
-    Text(stringResource(if (source == null) R.string.livetv_add_source else R.string.livetv_edit_source), style = MaterialTheme.typography.titleLarge)
     // Two short rows stay usable on a 720p TV without squeezing the labels.
     LiveTvSourceType.entries.chunked(2).forEach { types ->
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             types.forEach { option ->
                 LiveTvButton(enabled = !busy && source == null, onClick = { if (type != option) { type = option; url = "" } },
-                    colors = ButtonDefaults.colors(containerColor = if (type == option) NuvioTheme.colors.Primary else NuvioTheme.colors.Surface,
-                        contentColor = if (type == option) NuvioTheme.colors.OnPrimary else NuvioTheme.colors.TextPrimary)) {
+                    modifier = Modifier.semantics { selected = type == option },
+                    colors = ButtonDefaults.colors(
+                        containerColor = if (type == option) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.Surface,
+                        contentColor = NuvioTheme.colors.TextPrimary,
+                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
+                        focusedContentColor = NuvioTheme.colors.FocusContent)) {
                     Text(stringResource(option.labelResource()))
                 }
             }
@@ -215,20 +234,22 @@ private fun ColumnScope.SourceEditor(source: LiveTvSource?, busy: Boolean, viewM
     }
     LabeledInput(stringResource(R.string.livetv_name), name, { name = it })
     if (type == LiveTvSourceType.M3U_FILE) {
-        LiveTvButton(onClick = { try { picker.launch(arrayOf("*/*")) } catch (_: Exception) { viewModel.showFileError() } }) {
+        LiveTvButton(modifier = lastField, onClick = { try { picker.launch(arrayOf("*/*")) } catch (_: Exception) { viewModel.showFileError() } }) {
             Text(stringResource(R.string.livetv_choose_file))
         }
         if (url.isNotBlank()) Text(stringResource(R.string.livetv_file_selected), color = NuvioTheme.colors.TextSecondary)
-    } else LabeledInput(stringResource(R.string.livetv_url), url, { url = it }, keyboardType = KeyboardType.Uri)
+    } else LabeledInput(stringResource(R.string.livetv_url), url, { url = it }, keyboardType = KeyboardType.Uri,
+        modifier = if (type == LiveTvSourceType.M3U_URL) lastField else Modifier)
     if (type == LiveTvSourceType.XTREAM || type == LiveTvSourceType.STALKER) {
         LabeledInput(stringResource(R.string.livetv_username), username, { username = it })
-        LabeledInput(stringResource(R.string.livetv_password), password, { password = it }, password = true)
+        LabeledInput(stringResource(R.string.livetv_password), password, { password = it }, password = true,
+            modifier = if (type == LiveTvSourceType.XTREAM) lastField else Modifier)
     }
-    if (type == LiveTvSourceType.STALKER) LabeledInput(stringResource(R.string.livetv_mac), mac, { mac = it })
+    if (type == LiveTvSourceType.STALKER) LabeledInput(stringResource(R.string.livetv_mac), mac, { mac = it }, modifier = lastField)
     Text(stringResource(if (type == LiveTvSourceType.XTREAM || type == LiveTvSourceType.STALKER) R.string.livetv_portal_help else R.string.livetv_private),
         style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        LiveTvButton(enabled = !busy && name.isNotBlank() && url.isNotBlank(), onClick = {
+        LiveTvButton(modifier = Modifier.focusRequester(save), enabled = canSave, onClick = {
             viewModel.saveSource(LiveTvSource(id = source?.id ?: UUID.randomUUID().toString(), name = name.trim(), type = type,
                 url = url.trim(), username = username, password = password, macAddress = mac.trim(), enabled = source?.enabled ?: true), close)
         }) { Text(stringResource(R.string.livetv_save)) }
@@ -240,12 +261,14 @@ private fun ColumnScope.SourceEditor(source: LiveTvSource?, busy: Boolean, viewM
 private fun ColumnScope.GuideEditor(source: LiveTvEpgSource?, busy: Boolean, viewModel: LiveTvViewModel, close: () -> Unit) {
     var name by remember { mutableStateOf(source?.name.orEmpty()) }
     var url by remember { mutableStateOf(source?.url.orEmpty()) }
-    Text(stringResource(if (source == null) R.string.livetv_add_epg else R.string.livetv_edit_epg), style = MaterialTheme.typography.titleLarge)
+    val save = remember { FocusRequester() }
+    val canSave = !busy && name.isNotBlank() && url.isNotBlank()
     LabeledInput(stringResource(R.string.livetv_name), name, { name = it })
-    LabeledInput(stringResource(R.string.livetv_url), url, { url = it }, keyboardType = KeyboardType.Uri)
+    LabeledInput(stringResource(R.string.livetv_url), url, { url = it }, keyboardType = KeyboardType.Uri,
+        modifier = Modifier.focusProperties { if (canSave) down = save })
     Text(stringResource(R.string.livetv_epg_help), color = NuvioTheme.colors.TextSecondary)
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        LiveTvButton(enabled = !busy && name.isNotBlank() && url.isNotBlank(), onClick = {
+        LiveTvButton(modifier = Modifier.focusRequester(save), enabled = canSave, onClick = {
             viewModel.saveEpg(LiveTvEpgSource(source?.id ?: UUID.randomUUID().toString(), name.trim(), url.trim(), enabled = source?.enabled ?: true), close)
         }) { Text(stringResource(R.string.livetv_save)) }
         LiveTvButton(enabled = !busy, onClick = close) { Text(stringResource(R.string.livetv_cancel)) }
@@ -304,11 +327,12 @@ internal fun LiveTvSourceManagerRow(
 }
 
 @Composable
-internal fun LabeledInput(label: String, value: String, onChange: (String) -> Unit, password: Boolean = false, keyboardType: KeyboardType = KeyboardType.Text) {
+internal fun LabeledInput(label: String, value: String, onChange: (String) -> Unit, password: Boolean = false,
+    keyboardType: KeyboardType = KeyboardType.Text, modifier: Modifier = Modifier) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(label, style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextSecondary)
         InputField(value, onChange, label, keyboardType = if (password) KeyboardType.Password else keyboardType, isPassword = password,
-            modifier = Modifier.fillMaxWidth())
+            modifier = modifier.fillMaxWidth())
     }
 }
 

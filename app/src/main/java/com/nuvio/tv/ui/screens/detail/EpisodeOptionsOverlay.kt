@@ -101,6 +101,7 @@ internal fun EpisodeOptionsOverlay(
     onDismiss: () -> Unit,
     onPlay: () -> Unit,
     isPlayEnabled: Boolean = true,
+    offerPlaybackSetup: Boolean = false,
     onStartFromBeginning: () -> Unit = {},
     onOpenEpisodeComments: () -> Unit = {},
     showOpenEpisodeComments: Boolean = false,
@@ -196,11 +197,12 @@ internal fun EpisodeOptionsOverlay(
                 label = stringResource(
                     when {
                         isCurrentlyPlaying -> R.string.sources_playing
+                        offerPlaybackSetup -> R.string.set_up_playback
                         isPlayEnabled -> R.string.episodes_play
                         else -> R.string.playback_unavailable
                     }
                 ),
-                enabled = isPlayEnabled && !isCurrentlyPlaying,
+                enabled = (isPlayEnabled || offerPlaybackSetup) && !isCurrentlyPlaying,
                 onClick = onPlay
             )
         )

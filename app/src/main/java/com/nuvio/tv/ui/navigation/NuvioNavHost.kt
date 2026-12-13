@@ -1426,8 +1426,14 @@ private fun PlaybackNavHost(
             )
         }
 
-        composable(Screen.AddonManager.route) {
+        composable(Screen.AddonManager.route) { entry ->
+            val playbackSetup = remember(entry) {
+                val from = navController.previousBackStackEntry?.destination?.route
+                from == Screen.Detail.route || from == Screen.Stream.route
+            }
             AddonManagerScreen(
+                playbackSetup = playbackSetup,
+                onLiveTvSources = { navController.navigate(Screen.LiveTvSources.route) { launchSingleTop = true } },
                 showBuiltInHeader = !hideBuiltInHeaders,
                 onBackPress = { navController.popBackStack() },
                 onNavigateToCatalogOrder = { navController.navigate(Screen.CatalogOrder.route) },

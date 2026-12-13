@@ -28,6 +28,10 @@ import com.nuvio.tv.LocalSidebarExpanded
 import com.nuvio.tv.R
 import com.nuvio.tv.core.livetv.LiveTvChannel
 import com.nuvio.tv.core.livetv.LiveTvProgram
+import com.nuvio.tv.core.livetv.LiveTvSettings
+import com.nuvio.tv.core.livetv.LiveTvSource
+import com.nuvio.tv.core.livetv.LiveTvSourceType
+import com.nuvio.tv.core.livetv.LiveTvState
 import com.nuvio.tv.core.sports.*
 import com.nuvio.tv.ui.navigation.LocalPrimaryPageActive
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -198,6 +202,51 @@ class SportsHubNavigationTest {
             assertEquals(listOf(TEAM_ONE.key), fixture.follows)
             assertTrue(fixture.plays.isEmpty())
         }
+    }
+
+    @Test fun missingSourceOffersSetupAndReturningToTheSameMatchUsesTheLoadedGuide() {
+        val fixture = launch()
+        compose.runOnIdle { fixture.state.value = fixture.state.value.copy(live = LiveTvState(ready = true)) }
+        val match = compose.onNodeWithTag("sports_fixture_${MATCH_ONE.id}")
+        focus(fixture, match)
+        match.performKeyInput { pressKey(Key.DirectionCenter) }
+        val back = compose.onNodeWithTag("sports_fixture_back")
+        waitFocused(back)
+        val noMatch = compose.onNodeWithText(compose.activity.getString(R.string.sports_hub_no_watch_match))
+        noMatch.assertDoesNotExist()
+        val connect = compose.onNodeWithTag("sports_fixture_sources")
+        back.performKeyInput { pressKey(Key.DirectionDown) }
+        waitFocused(connect)
+        connect.assertTextEquals(compose.activity.getString(R.string.sports_connect_live_tv))
+            .performKeyInput { pressKey(Key.DirectionCenter) }
+        compose.runOnIdle {
+            assertEquals(1, fixture.sourcesOpened)
+            fixture.active.value = false
+        }
+        headerFocus(fixture)
+        compose.runOnIdle {
+            val source = LiveTvSource("source", "Fixture", LiveTvSourceType.M3U_URL, "https://example.invalid/playlist")
+            fixture.state.value = fixture.state.value.copy(guideTimeMillis = PROGRAM.startMillis + 60_000, live = LiveTvState(ready = true,
+                settings = LiveTvSettings(sources = listOf(source)), channels = listOf(CHANNEL),
+                programs = mapOf(CHANNEL.id to listOf(PROGRAM))))
+            fixture.active.value = true
+        }
+        waitFocused(back)
+        connect.assertDoesNotExist()
+        noMatch.assertIsDisplayed()
+        val guide = compose.onNodeWithTag("sports_fixture_guide")
+        back.performKeyInput { pressKey(Key.DirectionDown) }
+        waitFocused(guide)
+        guide.performKeyInput { pressKey(Key.DirectionCenter) }
+        val grid = compose.onNodeWithTag("timeline_grid")
+        waitFocused(grid)
+        grid.assertContentDescriptionContains(PROGRAM.title, substring = true)
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        waitFocused(guide)
+        noMatch.assertIsDisplayed()
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        waitFocused(match)
+        assertTrue(fixture.plays.isEmpty())
     }
 
     @Test fun competitionOnlyOptionIsLabelledAndOpensOnlyItsLoadedChannel() {
@@ -411,7 +460,7 @@ class SportsHubNavigationTest {
                                         fixture.state.value = current.copy(preferences = preferences.copy(followedEntities =
                                             if (followed.any { it.key == entity.key }) followed.filterNot { it.key == entity.key } else followed + entity))
                                     },
-                                    onRefresh = {}, onSources = {}, onPlay = { fixture.plays += it.id },
+                                    onRefresh = {}, onSources = { fixture.sourcesOpened++ }, onPlay = { fixture.plays += it.id },
                                 )
                             }
                         }
@@ -464,6 +513,7 @@ class SportsHubNavigationTest {
         val months = mutableListOf<YearMonth>()
         val plays = mutableListOf<String>()
         var closedDetails = 0
+        var sourcesOpened = 0
         var deferQueries = false
         fun updateHub(transform: (SportsHubState) -> SportsHubState) { state.value = state.value.copy(hub = transform(state.value.hub)) }
     }

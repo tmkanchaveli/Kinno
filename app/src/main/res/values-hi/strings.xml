@@ -1023,4 +1023,12 @@
     <string name="player_compact_season_episode">S%1$d:E%2$d</string>
     <string name="kinno_about_origin">Tapframe और सहयोगियों के Nuvio TV पर आधारित एक स्वतंत्र ऐप।</string>
     <string name="kinno_about_scan">लिंक खोलने या शेयर करने के लिए फ़ोन से स्कैन करें।</string>
+    <string name="sports_connect_live_tv">लाइव टीवी जोड़ें</string>
+    <string name="sports_no_live_channels">देखें कि लाइव टीवी का स्रोत चालू है और उसमें चैनल हैं।</string>
+    <string name="livetv_guide_empty">चैनल और कार्यक्रमों का समय देखने के लिए स्रोत जोड़ें।</string>
+    <string name="connect_playback_source">प्लेबैक के लिए स्रोत जोड़ें</string>
+    <string name="playback_addon_link">ऐडऑन का लिंक</string>
+    <string name="playback_source_help">फ़िल्में और सीरीज़ देखने के लिए अपने सेवा प्रदाता का लिंक डालें या फ़ोन से जोड़ें।</string>
+    <string name="playback_live_playlist">लाइव टीवी की प्लेलिस्ट जोड़ें</string>
+    <string name="search_source_number">स्रोत %1$d</string>
 </resources>

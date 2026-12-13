@@ -17,28 +17,24 @@ import com.nuvio.tv.ui.theme.KinnoTvButton
 
 @Composable
 internal fun PlayerTracksControl(
-    uiState: PlayerUiState,
     panelOpeners: PlayerPanelOpeners,
     upFocusRequester: FocusRequester?,
     onHideControls: () -> Unit,
     onFocused: () -> Unit,
-    onOpenAudio: () -> Unit,
     onOpenSubtitles: () -> Unit,
 ) {
     ControlButton(
         icon = Icons.Outlined.ClosedCaption,
         contentDescription = stringResource(R.string.player_audio_and_subtitles,
-            stringResource(R.string.audio_dialog_title), stringResource(R.string.subtitle_dialog_title)),
+            stringResource(R.string.subtitle_dialog_title), stringResource(R.string.audio_dialog_title)),
         focusRequester = panelOpeners.tracks,
         upFocusRequester = upFocusRequester,
         onDownKey = onHideControls,
         onFocused = onFocused,
         onClick = {
             panelOpeners.opener = panelOpeners.tracks
-            val hasAudio = uiState.audioTracks.isNotEmpty() || uiState.serverAudioTracks.isNotEmpty()
-            val hasSubtitles = uiState.subtitleTracks.isNotEmpty() || uiState.serverSubtitleTracks.isNotEmpty() ||
-                uiState.addonSubtitles.isNotEmpty() || uiState.isLoadingAddonSubtitles
-            if (hasSubtitles && !hasAudio) onOpenSubtitles() else onOpenAudio()
+            // Match the remote's CC key even while tracks are still loading.
+            onOpenSubtitles()
         },
     )
 }

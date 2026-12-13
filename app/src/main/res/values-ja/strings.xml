@@ -2585,7 +2585,6 @@
     <string name="cd_trailer_controls">予告編コントロール</string>
     <string name="cd_seek_bar">シークバー</string>
     <string name="cd_unlink">リンク解除</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Traktロゴ</string>
     <string name="cd_trakt_qr">Trakt認証QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -3445,4 +3444,12 @@
     <string name="player_compact_season_episode">S%1$d:E%2$d</string>
     <string name="kinno_about_origin">Tapframeと協力者が開発したNuvio TVから派生した独立版です。</string>
     <string name="kinno_about_scan">スマートフォンで読み取ると、リンクを開いたり共有したりできます。</string>
+    <string name="sports_connect_live_tv">ライブ TV を接続</string>
+    <string name="sports_no_live_channels">ライブ TV の配信元が有効で、チャンネルがあることを確認してください。</string>
+    <string name="livetv_guide_empty">配信元を追加すると、チャンネルと放送時間が表示されます。</string>
+    <string name="connect_playback_source">再生ソースを接続</string>
+    <string name="playback_addon_link">アドオンのリンク</string>
+    <string name="playback_source_help">映画やシリーズを視聴するには、プロバイダーのリンクを入力するか、スマートフォンから追加してください。</string>
+    <string name="playback_live_playlist">ライブ TV のプレイリストを追加</string>
+    <string name="search_source_number">ソース %1$d</string>
 </resources>

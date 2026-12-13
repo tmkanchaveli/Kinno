@@ -103,7 +103,8 @@ class SearchViewModelPaginationTest {
         val state = viewModel.uiState.value
         val rows = state.catalogRows
         assertEquals(providers, rows.map { it.addonBaseUrl })
-        assertEquals(listOf("top · Addon (1)", "top · Addon (2)"), rows.map { state.shelfHeadings.getValue(it.stableKey()).title })
+        assertEquals(listOf(1, 2), rows.map { state.shelfHeadings.getValue(it.stableKey()).sourceOrdinal })
+        assertTrue(state.shelfHeadings.values.all { it.showProvider })
         val chosen = rows.last()
         val route = Screen.CatalogSeeAll.createRoute(chosen.catalogId, chosen.addonId, chosen.apiType, fromSearch = true, catalogKey = chosen.stableKey())
         val key = java.net.URLDecoder.decode(route.substringAfter("&catalogKey="), "UTF-8")
@@ -288,6 +289,21 @@ class SearchViewModelPaginationTest {
         override suspend fun removeAddon(url: String) = error("unused")
         override suspend fun setAddonOrder(urls: List<String>) = error("unused")
         override suspend fun setAddonEnabled(url: String, enabled: Boolean) = error("unused")
+    }
+
+    @Test
+    fun `matching movie and series catalog names need no provider or numbering`() {
+        val movie = CatalogDescriptor(type = ContentType.MOVIE, id = "top", name = "Popular")
+        val series = CatalogDescriptor(type = ContentType.SERIES, id = "top", name = "Popular")
+        val provider = Addon(id = "example", name = "Example", version = "1", description = null,
+            logo = null, baseUrl = "https://example.test", catalogs = listOf(movie, series),
+            types = listOf(ContentType.MOVIE, ContentType.SERIES), resources = emptyList())
+        val headings = searchShelfHeadings(listOf(provider to movie, provider to series))
+        assertEquals(2, headings.size)
+        assertTrue(headings.values.all { !it.showProvider && !it.showCatalog && it.sourceOrdinal == null })
+        val second = provider.copy(displayName = "Other", baseUrl = "https://other.test")
+        val duplicateType = searchShelfHeadings(listOf(provider to movie, second to movie))
+        assertTrue(duplicateType.values.all { it.showProvider && !it.showCatalog && it.sourceOrdinal == null })
     }
 
     private fun newViewModel(

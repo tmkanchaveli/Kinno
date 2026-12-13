@@ -325,6 +325,13 @@ internal fun LiveTvScreen(
             key(restoredTimeline) {
                 LiveChannelTimeline(channels, state.programs, now, selectedChannel.value?.id,
                     onBack = { restoredTimeline = null; closeTimeline() }, onWatch = { channel, position -> play(channel, position) },
+                    emptyState = liveGuideEmptyState(state, scopedChannels.isNotEmpty(), searchResult.isPending,
+                        onSources = onSources, onClearFilters = {
+                            group = "all"
+                            query = ""
+                            searching = false
+                            selectedId.value = null
+                        }),
                     restoredPosition = restoredTimeline)
             }
         } else if (guideOpen && channels.isNotEmpty()) {
@@ -643,10 +650,26 @@ internal fun ChannelGuide(channel: LiveTvChannel, programs: List<LiveTvProgram>,
 // Multiple feeds may supply different programmes for the same start.
 private val LiveTvProgram.selectionKey: String get() = "$startMillis:$title"
 
+internal fun liveGuideEmptyState(
+    state: LiveTvState,
+    hasUnfilteredChannels: Boolean,
+    searchPending: Boolean,
+    onSources: () -> Unit,
+    onClearFilters: () -> Unit,
+): GuideEmptyState = when {
+    state.storageFailed -> GuideEmptyState(R.string.livetv_storage_failed)
+    searchPending -> GuideEmptyState(R.string.livetv_searching)
+    hasUnfilteredChannels -> GuideEmptyState(R.string.livetv_empty_filter, R.string.kinno_library_clear_filters, onClearFilters)
+    !state.ready || state.refreshing -> GuideEmptyState(R.string.livetv_refreshing)
+    state.failedSourceIds.isNotEmpty() -> GuideEmptyState(R.string.livetv_source_failed, R.string.livetv_sources, onSources)
+    else -> GuideEmptyState(R.string.livetv_guide_empty, R.string.livetv_add_source, onSources)
+}
+
 @Composable
-private fun LiveChannelTimeline(
+internal fun LiveChannelTimeline(
     channels: List<LiveTvChannel>, schedules: Map<String, List<LiveTvProgram>>, now: Long, initialChannelId: String?,
     onBack: () -> Unit, onWatch: (LiveTvChannel, GuidePosition) -> Unit,
+    emptyState: GuideEmptyState,
     restoredPosition: GuidePosition? = null,
 ) {
     // Large imported playlists are projected once, away from the TV's input/render thread.
@@ -663,7 +686,7 @@ private fun LiveChannelTimeline(
     var details by remember { mutableStateOf<Pair<LiveTvChannel, LiveTvProgram>?>(null) }
     projection?.let { snapshot ->
         ProgrammeTimelineGuideWithAnchor(stringResource(R.string.livetv_guide), snapshot.rows, now, initialChannelId, onBack,
-            restoredPosition = restoredPosition, onActivate = { row, entry, position ->
+            restoredPosition = restoredPosition, emptyState = emptyState, onActivate = { row, entry, position ->
                 val channel = snapshot.channels[row.id]
                 if (channel != null) {
                     val programme = entry?.id?.toIntOrNull()?.let { snapshot.schedules[channel.id]?.getOrNull(it) }

@@ -68,6 +68,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.onClick as actionLabel
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -391,7 +392,7 @@ fun SeasonTabs(
 
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalFoundationApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
-fun EpisodesRow(
+internal fun EpisodesRow(
     episodes: List<Video>,
     fallbackArtwork: String? = null,
     episodeProgressMap: Map<Pair<Int, Int>, com.nuvio.tv.domain.model.WatchProgress> = emptyMap(),
@@ -402,7 +403,7 @@ fun EpisodesRow(
     episodeOptionsOverlayStyle: EpisodeOptionsOverlayStyle = EpisodeOptionsOverlayStyle.ARTWORK,
     posterCardCornerRadiusDp: Int = 12,
     onEpisodeClick: (Video) -> Unit,
-    canPlayEpisode: (Video) -> Boolean = { true },
+    playbackAction: (Video) -> DetailPlaybackAction = { DetailPlaybackAction.PLAY },
     onEpisodeManualPlayClick: (Video) -> Unit = onEpisodeClick,
     onEpisodeStartFromBeginningClick: (Video) -> Unit = onEpisodeClick,
     onToggleEpisodeWatched: (Video) -> Unit,
@@ -558,6 +559,7 @@ fun EpisodesRow(
             }
             EpisodeCard(
                 episode = episode,
+                action = remember(episode, playbackAction) { playbackAction(episode) },
                 fallbackArtwork = fallbackArtwork,
                 watchProgress = progress,
                 imdbRating = imdbRating,
@@ -577,6 +579,7 @@ fun EpisodesRow(
     }
 
     optionsEpisode?.let { selectedEpisode ->
+        val action = playbackAction(selectedEpisode)
         val selectedWatched = selectedEpisode.season?.let { season ->
             selectedEpisode.episode?.let { episode ->
                 episodeProgressMap[season to episode]?.isCompleted() == true
@@ -611,7 +614,8 @@ fun EpisodesRow(
             onNavigateEpisode = { step ->
                 adjacentEpisode(dedupedEpisodes, selectedEpisode, step)?.let { optionsEpisode = it }
             },
-            isPlayEnabled = canPlayEpisode(selectedEpisode),
+            isPlayEnabled = action == DetailPlaybackAction.PLAY,
+            offerPlaybackSetup = action == DetailPlaybackAction.SETUP,
             onPlay = {
                 onEpisodeClick(selectedEpisode)
                 optionsEpisode = null
@@ -629,7 +633,7 @@ fun EpisodesRow(
                 onEpisodeManualPlayClick(selectedEpisode)
                 optionsEpisode = null
             },
-            showPlayManually = showManualPlayOption && canPlayEpisode(selectedEpisode),
+            showPlayManually = showManualPlayOption && action == DetailPlaybackAction.PLAY,
             onToggleWatched = {
                 onToggleEpisodeWatched(selectedEpisode)
                 optionsEpisode = null
@@ -654,6 +658,7 @@ fun EpisodesRow(
 @Composable
 private fun EpisodeCard(
     episode: Video,
+    action: DetailPlaybackAction,
     fallbackArtwork: String?,
     watchProgress: com.nuvio.tv.domain.model.WatchProgress? = null,
     imdbRating: Double? = null,
@@ -688,7 +693,7 @@ private fun EpisodeCard(
     val showProgress = remember(watchProgress) { watchProgress?.isInProgress() == true }
     val showCompletedBadge = isWatched
     val showNotStartedBadge = !showCompletedBadge && !showProgress
-    val isUnavailable = remember(episode.available) { episode.available == false }
+    val isUnavailable = action == DetailPlaybackAction.UNAVAILABLE || action == DetailPlaybackAction.UPCOMING
     val cardBgColor = NuvioTheme.colors.BackgroundCard
     val isFocusedState = remember { mutableStateOf(false) }
     var isFocused by isFocusedState
@@ -837,7 +842,7 @@ private fun EpisodeCard(
         )
     }
     val strEpisode = stringResource(R.string.episodes_episode)
-    val strUnavailable = stringResource(R.string.episodes_unavailable)
+    val actionText = stringResource(action.label)
     val episodeCode = remember(episode.episode, strEpisode) {
         episode.episode?.let { number -> "E$number" } ?: strEpisode
     }
@@ -856,6 +861,7 @@ private fun EpisodeCard(
         modifier = Modifier
             .width(cardMetrics.cardWidth)
             .testTag("episode_card_${episode.season}_${episode.episode}")
+            .semantics { actionLabel(label = actionText, action = null) }
             .focusRequester(focusRequester)
             .onFocusChanged {
                 isFocused = it.isFocused
@@ -961,13 +967,30 @@ private fun EpisodeCard(
                     )
                 }
 
-            if (isFocused && !isUnavailable) Box(
-                Modifier.align(Alignment.TopEnd)
-                    .padding(top = cardMetrics.cardWidth * 9f / 16f - 38.dp, end = 10.dp)
-                    .size(28.dp).background(Color(0xFFF3F1EA), CircleShape)
-                    .testTag("episode_play_cue_${episode.season}_${episode.episode}"),
-                contentAlignment = Alignment.Center) {
-                Icon(Icons.Default.PlayArrow, null, Modifier.size(20.dp), tint = Color(0xFF171D23))
+            if (isFocused && !isUnavailable) {
+                Box(Modifier.fillMaxWidth().height(cardMetrics.cardWidth * 9f / 16f).padding(10.dp),
+                    contentAlignment = Alignment.BottomEnd) {
+                    if (action == DetailPlaybackAction.PLAY) {
+                        Box(
+                            Modifier.size(28.dp).background(KinnoPetrol.Ivory, CircleShape)
+                                .testTag("episode_play_cue_${episode.season}_${episode.episode}"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(Icons.Default.PlayArrow, null, Modifier.size(20.dp), tint = Color(0xFF171D23))
+                        }
+                    } else {
+                        Text(
+                            text = actionText,
+                            modifier = Modifier.testTag("episode_action_${episode.season}_${episode.episode}")
+                                .background(KinnoPetrol.Ivory, RoundedCornerShape(8.dp))
+                                .padding(horizontal = 10.dp, vertical = 6.dp),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = Color(0xFF171D23),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
             }
 
             Column(
@@ -1102,7 +1125,7 @@ private fun EpisodeCard(
                         )
                 ) {
                     Text(
-                        text = strUnavailable.uppercase(Locale.getDefault()),
+                        text = actionText.uppercase(Locale.getDefault()),
                         style = episodeBadgeStyle,
                         maxLines = 1
                     )

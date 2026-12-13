@@ -1985,7 +1985,6 @@
     <string name="cd_preview">Forhåndsvisning</string>
     <string name="cd_test">Test</string>
     <string name="cd_unlink">Fjern tilknytning</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Trakt-logo</string>
     <string name="cd_trakt_qr">Trakt-aktiverings-QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -2720,4 +2719,12 @@
     <string name="player_compact_season_episode">S%1$d:E%2$d</string>
     <string name="kinno_about_origin">En uafhængig version baseret på Nuvio TV fra Tapframe og øvrige bidragydere.</string>
     <string name="kinno_about_scan">Scan koden med din telefon for at åbne eller dele linket.</string>
+    <string name="sports_connect_live_tv">Tilslut live-tv</string>
+    <string name="sports_no_live_channels">Tjek, at kilden til live-tv er aktiveret og har kanaler.</string>
+    <string name="livetv_guide_empty">Tilføj en kilde for at se kanaler og sendetider.</string>
+    <string name="connect_playback_source">Tilslut en afspilningskilde</string>
+    <string name="playback_addon_link">Link til tilføjelsesprogram</string>
+    <string name="playback_source_help">Indtast linket fra din udbyder, eller tilføj det fra din telefon for at se film og serier.</string>
+    <string name="playback_live_playlist">Tilføj en afspilningsliste til live-tv</string>
+    <string name="search_source_number">Kilde %1$d</string>
 </resources>

@@ -2134,7 +2134,6 @@
     <string name="cd_preview">Pamje paraprake</string>
     <string name="cd_test">Testo</string>
     <string name="cd_unlink">Shkëput</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Logoja e Trakt</string>
     <string name="cd_trakt_qr">QR-ja e aktivizimit Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2905,4 +2904,12 @@
     <string name="player_compact_season_episode">S%1$d:E%2$d</string>
     <string name="kinno_about_origin">Version i pavarur i bazuar në Nuvio TV nga Tapframe dhe kontribuesit.</string>
     <string name="kinno_about_scan">Skano kodin me telefon për të hapur ose ndarë këtë lidhje.</string>
+    <string name="sports_connect_live_tv">Lidh TV drejtpërdrejt</string>
+    <string name="sports_no_live_channels">Kontrollo nëse burimi i TV-së është aktiv dhe ka kanale.</string>
+    <string name="livetv_guide_empty">Shto një burim për të parë kanalet dhe oraret e programeve.</string>
+    <string name="connect_playback_source">Lidh një burim për luajtje</string>
+    <string name="playback_addon_link">Lidhja e shtesës</string>
+    <string name="playback_source_help">Për të parë filma dhe seriale, fut lidhjen nga ofruesi ose shtoje nga telefoni.</string>
+    <string name="playback_live_playlist">Shto një listë kanalesh televizive</string>
+    <string name="search_source_number">Burimi %1$d</string>
 </resources>

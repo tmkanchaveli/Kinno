@@ -106,16 +106,20 @@ private data class ModernHeroSecondaryMeta(
     val details: List<String>
 )
 
-/** Compact browsing context has fixed typography; synopsis belongs to the expanded intro. */
+/** Keep long titles readable above the same fixed shelf. The synopsis belongs to the intro. */
 @Composable
 internal fun CompactHeroTitleBlock(previewProvider: () -> HeroPreview?, modifier: Modifier = Modifier) {
     val preview = previewProvider() ?: return
     Box(modifier = modifier, contentAlignment = Alignment.BottomStart) {
         Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
-            val titleStyle = if (useKinnoPetrol) MaterialTheme.typography.headlineLarge.copy(
-                fontWeight = FontWeight.Bold, letterSpacing = (-0.45).sp) else MaterialTheme.typography.headlineSmall
+            val titleStyle = when {
+                LocalDensity.current.fontScale > 1.2f -> MaterialTheme.typography.headlineSmall.copy(lineHeight = 24.sp)
+                useKinnoPetrol -> MaterialTheme.typography.headlineLarge.copy(
+                    fontWeight = FontWeight.Bold, letterSpacing = (-0.45).sp)
+                else -> MaterialTheme.typography.headlineSmall
+            }
             Text(preview.title, style = titleStyle,
-                color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                color = NuvioTheme.colors.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
             val metadata = listOfNotNull(
                 preview.contentTypeText?.takeIf { it.isNotBlank() },
                 preview.yearText?.takeIf { it.isNotBlank() },

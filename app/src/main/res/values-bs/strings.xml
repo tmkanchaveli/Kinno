@@ -1397,7 +1397,6 @@
     <string name="cd_preview">Pregled</string>
     <string name="cd_test">Testiraj</string>
     <string name="cd_unlink">Odspoji</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Trakt Logo</string>
     <string name="cd_trakt_qr">Trakt QR za aktivaciju</string>
     <string name="cd_imdb">IMDb</string>
@@ -1517,4 +1516,12 @@
     <string name="player_compact_season_episode">S%1$d:E%2$d</string>
     <string name="kinno_about_origin">Nezavisna verzija zasnovana na aplikaciji Nuvio TV koju su razvili Tapframe i saradnici.</string>
     <string name="kinno_about_scan">Skenirajte kod telefonom da biste otvorili ili podijelili link.</string>
+    <string name="sports_connect_live_tv">Poveži TV uživo</string>
+    <string name="sports_no_live_channels">Provjerite je li izvor za TV uživo uključen i ima li kanala.</string>
+    <string name="livetv_guide_empty">Dodajte izvor za prikaz kanala i rasporeda programa.</string>
+    <string name="connect_playback_source">Poveži izvor za reprodukciju</string>
+    <string name="playback_addon_link">Link za dodatak</string>
+    <string name="playback_source_help">Za gledanje filmova i serija unesite link koji ste dobili od pružaoca usluge ili ga dodajte s telefona.</string>
+    <string name="playback_live_playlist">Dodaj listu kanala za TV uživo</string>
+    <string name="search_source_number">Izvor %1$d</string>
 </resources>

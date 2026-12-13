@@ -115,6 +115,36 @@ class TopNavigationFocusTest {
         assertTrue("Utility focus targets need clearance within glass", bounds.last().bottom < utilities.bottom)
     }
 
+    @Test fun upFromOffCentreContentReturnsToActiveTabWithoutNavigating() {
+        val content = FocusRequester()
+        val current = mutableStateOf(Screen.Sports.route)
+        val activations = mutableListOf<String>()
+        lateinit var input: InputModeManager
+        compose.setContent {
+            input = LocalInputModeManager.current
+            NuvioTheme {
+                val tabs = remember {
+                    listOf(Screen.Home.route, Screen.LiveTv.route, Screen.Sports.route,
+                        Screen.Search.route, Screen.Settings.route).associateWith { FocusRequester() }
+                }
+                Column {
+                    TopNavigationDock(current.value, "Profile", tabs, content, {}, {}, { activations.add(it) })
+                    NavigationTab("Content", false, {}, Modifier.focusRequester(content), tag = "content")
+                }
+            }
+        }
+        compose.runOnIdle { input.requestInputMode(InputMode.Keyboard) }
+        for ((route, tag) in listOf(Screen.Sports.route to "top_nav_sports",
+            Screen.LiveTv.route to "top_nav_live_tv", Screen.Home.route to "top_nav_home")) {
+            compose.runOnIdle { current.value = route }
+            compose.onNodeWithTag("content").performSemanticsAction(SemanticsActions.RequestFocus) { it() }
+            compose.onRoot().performKeyInput { pressKey(Key.DirectionUp) }
+            compose.onNodeWithTag(tag).assertIsFocused()
+            compose.mainClock.advanceTimeBy(200)
+            compose.runOnIdle { assertTrue(activations.isEmpty()) }
+        }
+    }
+
     @Test fun downEntersPageContentDirectlyWithoutRetiredCategoryStop() {
         val contentRequester = FocusRequester()
         var fallbacks = 0

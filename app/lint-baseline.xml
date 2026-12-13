@@ -9430,9 +9430,6 @@
     <issue id="MissingTranslation" message="&quot;cd_unlink&quot; is not translated in &quot;hi&quot; (Hindi), &quot;no&quot; (Norwegian), &quot;lt&quot; (Lithuanian), &quot;ro&quot; (Romanian)">
         <location file="src/main/res/values/strings.xml" line="2597" />
     </issue>
-    <issue id="MissingTranslation" message="&quot;cd_nuvio_logo&quot; is not translated in &quot;hi&quot; (Hindi), &quot;no&quot; (Norwegian), &quot;lt&quot; (Lithuanian), &quot;ro&quot; (Romanian)">
-        <location file="src/main/res/values/strings.xml" line="2598" />
-    </issue>
     <issue id="MissingTranslation" message="&quot;cd_trakt_logo&quot; is not translated in &quot;hi&quot; (Hindi), &quot;no&quot; (Norwegian), &quot;lt&quot; (Lithuanian), &quot;ro&quot; (Romanian)">
         <location file="src/main/res/values/strings.xml" line="2599" />
     </issue>

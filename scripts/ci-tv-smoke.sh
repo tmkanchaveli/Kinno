@@ -41,6 +41,14 @@ done
 tests=(
   com.nuvio.tv.ui.screens.addon.EssentialSourceChoicesTest
   com.nuvio.tv.ui.screens.home.HomeSetupPromptTest
+  com.nuvio.tv.ui.screens.home.HomeFocusLegibilityTest
+  com.nuvio.tv.ui.screens.detail.KinnoDetailPresentationTest
+  com.nuvio.tv.ui.screens.sports.SportsPreferencesEditorTest
+  com.nuvio.tv.ui.screens.sports.SportsHubNavigationTest
+  com.nuvio.tv.ui.screens.livetv.ProgrammeTimelineGuideTest
+  com.nuvio.tv.ui.screens.settings.PlaybackSettingsOrganizationTest
+  com.nuvio.tv.ui.screens.player.PlayerOverlayFocusTest
+  com.nuvio.tv.ui.screens.player.PlayerGlassDockTest
   com.nuvio.tv.ui.screens.settings.AboutLinksTest
   com.nuvio.tv.TopNavigationFocusTest
   com.nuvio.tv.ui.screens.search.DiscoverChoicesTest

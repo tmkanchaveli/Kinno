@@ -21,14 +21,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.inset
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
-import com.nuvio.tv.ui.theme.drawTvSmokedSurface
 import com.nuvio.tv.ui.theme.KinnoPetrol
 import com.nuvio.tv.ui.theme.tvSmokedSurface
 /** Keep the playback buttons anchored and allow expanded actions to scroll independently. */
@@ -84,8 +81,8 @@ internal fun PlayerGlassDock(
         val controlsWidth = if (inlineTimeline) width - railWidth - gap else width
         val roomBelowRail = if (inlineTimeline || !loose.hasBoundedHeight) loose.maxHeight
             else (loose.maxHeight - rail.height).coerceAtLeast(0)
-        // Above the stacked action row, give the caption a line clear of the remaining time.
-        val captionGap = if (!inlineTimeline && timeline != null && utilityFocus != null)
+        // Reserve the line even without a timeline so live channel metadata never collides with a label.
+        val captionGap = if (!inlineTimeline && utilityFocus != null)
             (PlayerUtilityCaptionLineHeight.roundToPx() + 3.dp.roundToPx()).coerceAtMost(roomBelowRail) else 0
         val controlsHeight = if (loose.hasBoundedHeight) roomBelowRail - captionGap else roomBelowRail
         val controls = children[1].measure(loose.copy(minWidth = controlsWidth, maxWidth = controlsWidth, maxHeight = controlsHeight))
@@ -116,29 +113,14 @@ internal fun PlayerGlassCapsule(
     Box(modifier.tvSmokedSurface(cornerRadius), content = content)
 }
 
-/** A steady white transport key and smoked circular utilities over the decoded video. */
-internal fun Modifier.playerGlassKey(primary: Boolean, enabled: Boolean, compact: Boolean, focused: () -> Boolean) = drawWithCache {
+/** The same amber ring follows focus on compact, live and large-text controls. */
+internal fun Modifier.playerGlassKey(primary: Boolean, enabled: Boolean, focused: () -> Boolean) = drawWithCache {
     val center = Offset(size.width / 2f, size.height / 2f)
-    val radius = size.minDimension / 2f - 2.dp.toPx()
+    val radius = (size.minDimension / 2f - 5.dp.toPx()).coerceAtLeast(0f)
     val focusWidth = 2.dp.toPx()
-    val primaryFill = Brush.verticalGradient(listOf(Color.White, Color(0xFFE2E3E4)))
     onDrawBehind {
         val hasFocus = focused() && enabled
-        val alpha = if (enabled) 1f else 0.40f
-        if (compact) {
-            val keyRadius = 19.dp.toPx()
-            if (primary || hasFocus) drawCircle(Color(0xFF131B23), keyRadius, center, alpha)
-            if (hasFocus) drawCircle(KinnoPetrol.Amber, keyRadius, center, style = Stroke(focusWidth))
-        } else {
-            if (primary || hasFocus) drawCircle(primaryFill, radius, center, alpha)
-            else inset(horizontal = center.x - radius, vertical = center.y - radius) {
-                drawTvSmokedSurface(radius, alpha)
-            }
-        }
-        if (!compact && primary && hasFocus) {
-            // The dark gap leaves an identifiable focus edge even over a white video frame.
-            drawCircle(Color(0xFF16191B), radius - focusWidth / 2, center, style = Stroke(focusWidth))
-            drawCircle(Color.White, radius + focusWidth / 2, center, style = Stroke(focusWidth))
-        }
+        if (primary || hasFocus) drawCircle(Color(0xFF131B23), radius, center, if (enabled) 1f else 0.40f)
+        if (hasFocus) drawCircle(KinnoPetrol.Amber, radius, center, style = Stroke(focusWidth))
     }
 }

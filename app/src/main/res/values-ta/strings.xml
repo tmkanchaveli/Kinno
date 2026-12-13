@@ -1751,7 +1751,6 @@
     <string name="cd_preview">முன்னோட்டம்</string>
     <string name="cd_test">சோதனை</string>
     <string name="cd_unlink">இணைப்பை நீக்கு</string>
-    <string name="cd_nuvio_logo">நுவியோடிவி</string>
     <string name="cd_trakt_logo">ட்ராக்ட் லோகோ</string>
     <string name="cd_trakt_qr">ட்ராக்ட் செயல்படுத்தும் க்யூஆர்</string>
     <string name="cd_imdb">ஐஎம்டிபி</string>
@@ -2279,4 +2278,12 @@
     <string name="player_compact_season_episode">S%1$d:E%2$d</string>
     <string name="kinno_about_origin">Tapframe மற்றும் பங்களிப்பாளர்கள் உருவாக்கிய Nuvio TV அடிப்படையிலான தனித்த பதிப்பு.</string>
     <string name="kinno_about_scan">இணைப்பைத் திறக்க அல்லது பகிரத் தொலைபேசியில் ஸ்கேன் செய்யவும்.</string>
+    <string name="sports_connect_live_tv">நேரலை டிவியை இணை</string>
+    <string name="sports_no_live_channels">நேரலை டிவி மூலம் இயக்கப்பட்டுள்ளதா, அதில் சேனல்கள் உள்ளனவா எனச் சரிபார்க்கவும்.</string>
+    <string name="livetv_guide_empty">சேனல்களையும் நிகழ்ச்சி நேரங்களையும் காண ஒரு மூலத்தைச் சேர்க்கவும்.</string>
+    <string name="connect_playback_source">இயக்கத்திற்கான மூலத்தை இணை</string>
+    <string name="playback_addon_link">அட்ஆன் இணைப்பு</string>
+    <string name="playback_source_help">திரைப்படங்களையும் தொடர்களையும் பார்க்க, சேவை வழங்குநரின் இணைப்பை உள்ளிடவும் அல்லது தொலைபேசியிலிருந்து சேர்க்கவும்.</string>
+    <string name="playback_live_playlist">நேரலை டிவி சேனல் பட்டியலைச் சேர்</string>
+    <string name="search_source_number">மூலம் %1$d</string>
 </resources>

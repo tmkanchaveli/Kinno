@@ -22,6 +22,8 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.nuvio.tv.R
+import com.nuvio.tv.core.livetv.LiveTvState
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.io.File
 import org.junit.Assert.*
@@ -142,6 +144,40 @@ class ProgrammeTimelineGuideTest {
         compose.onNodeWithTag("timeline_grid").assertIsFocused()
         backButton().performClick()
         compose.runOnIdle { assertTrue(back) }
+    }
+
+    @Test fun emptyGuideOffersSourceSetupOrClearFiltersAndFocusMovesToTheResult() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        var rows by mutableStateOf(emptyList<GuideRow>())
+        var hasChannels by mutableStateOf(false)
+        var openedSources = 0
+        var cleared = 0
+        lateinit var mode: InputModeManager
+        compose.setContent { NuvioTheme {
+            mode = LocalInputModeManager.current
+            val empty = liveGuideEmptyState(LiveTvState(ready = true), hasChannels, searchPending = false,
+                onSources = { openedSources++ }, onClearFilters = {
+                    cleared++
+                    rows = listOf(GuideRow("local", "Local TV", entries = emptyList()))
+                })
+            ProgrammeTimelineGuideWithAnchor("Guide", rows, start, null, {}, { _, _, _ -> }, emptyState = empty)
+        } }
+        compose.runOnIdle { mode.requestInputMode(InputMode.Keyboard) }
+        val action = compose.onNode(hasClickAction() and hasAnyAncestor(hasTestTag("timeline_recovery")))
+        fun press(key: Key) = compose.onRoot().performKeyInput { pressKey(key) }
+        action.assertTextEquals(context.getString(R.string.livetv_add_source))
+            .performSemanticsAction(SemanticsActions.RequestFocus) { assertTrue(it()) }
+        press(Key.DirectionUp)
+        backButton().assertIsFocused()
+        press(Key.DirectionDown)
+        action.assertIsFocused()
+        press(Key.DirectionCenter)
+        compose.runOnIdle { assertEquals(1, openedSources); assertEquals(0, cleared); hasChannels = true }
+        action.assertTextEquals(context.getString(R.string.kinno_library_clear_filters)).assertIsFocused()
+        press(Key.DirectionCenter)
+        compose.runOnIdle { assertEquals(1, openedSources); assertEquals(1, cleared) }
+        compose.onNodeWithTag("timeline_recovery").assertDoesNotExist()
+        compose.onNodeWithTag("timeline_grid").assertIsFocused()
     }
 
     @Test fun noChannelsProvidesAnAccessibleExitAndAnUnscheduledChannelRetainsItsIdentity() {

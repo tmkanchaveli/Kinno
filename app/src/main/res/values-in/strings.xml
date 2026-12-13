@@ -1940,7 +1940,6 @@
     <string name="cd_preview">Pratinjau</string>
     <string name="cd_test">Tes</string>
     <string name="cd_unlink">Putuskan Tautan</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">QR aktivasi Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2467,4 +2466,12 @@
     <string name="appearance_restore_kinno_colors_summary">Gunakan palet dan latar belakang asli Kinno untuk profil ini</string>
     <string name="kinno_about_origin">Versi independen berbasis Nuvio TV karya Tapframe dan para kontributor.</string>
     <string name="kinno_about_scan">Pindai dengan ponsel untuk membuka atau membagikan tautan ini.</string>
+    <string name="sports_connect_live_tv">Hubungkan TV langsung</string>
+    <string name="sports_no_live_channels">Pastikan sumber TV langsung aktif dan memiliki saluran.</string>
+    <string name="livetv_guide_empty">Tambahkan sumber untuk melihat saluran dan jadwal acara.</string>
+    <string name="connect_playback_source">Hubungkan sumber pemutaran</string>
+    <string name="playback_addon_link">Tautan addon</string>
+    <string name="playback_source_help">Untuk menonton film dan serial, masukkan tautan dari penyedia layanan atau tambahkan lewat ponsel Anda.</string>
+    <string name="playback_live_playlist">Tambahkan daftar putar TV langsung</string>
+    <string name="search_source_number">Sumber %1$d</string>
 </resources>

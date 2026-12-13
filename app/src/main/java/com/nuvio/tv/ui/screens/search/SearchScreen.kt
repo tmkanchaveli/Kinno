@@ -113,6 +113,7 @@ import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.domain.model.stableKey
 import com.nuvio.tv.domain.model.CatalogRow
+import com.nuvio.tv.domain.model.ContentType
 import android.view.inputmethod.CompletionInfo
 import android.view.inputmethod.InputMethodManager
 import androidx.compose.ui.platform.LocalView
@@ -690,18 +691,18 @@ fun SearchScreen(
                                     ?: viewModel.savedFocusItemIndex.coerceIn(0, catalogRow.items.lastIndex)
                             } else null
                             val heading = uiState.shelfHeadings[catalogKey]
+                            val provider = heading?.showProvider == true && uiState.catalogAddonNameEnabled
                             val bestMatch = index == 0 && uiState.resultsQuery == trimmedQuery &&
                                 catalogRow.items.firstOrNull()?.matchesSearchTitle(trimmedQuery) == true
                             CatalogRowSection(
                                 catalogRow = catalogRow,
-                                displayName = heading?.title?.takeIf(String::isNotBlank)
-                                    ?: stringResource(R.string.collections_editor_trakt_search_results),
+                                displayName = catalogRow.searchShelfTitle(heading, provider),
                                 firstItemLabel = if (bestMatch) stringResource(R.string.search_best_match) else null,
                                 posterCardStyle = posterCardStyle,
                                 showSeeAll = hasEnoughForSeeAll,
                                 showPosterLabels = uiState.posterLabelsEnabled,
-                                showAddonName = uiState.catalogAddonNameEnabled && heading?.includesProvider != true,
-                                showCatalogTypeSuffix = uiState.catalogTypeSuffixEnabled,
+                                showAddonName = provider,
+                                showCatalogTypeSuffix = false,
                                 enableRowFocusRestorer = true,
                                 rowFocusRequester = rowFocusRequester,
                                 entryFocusRequester = entryFocusRequester,
@@ -813,6 +814,25 @@ fun SearchScreen(
             onNavigateToDetail(id, type, addonBaseUrl)
         }
     )
+}
+
+@Composable
+internal fun CatalogRow.searchShelfTitle(heading: SearchShelfHeading?, providerVisible: Boolean): String {
+    val typeLabel = when (type) {
+        ContentType.MOVIE -> stringResource(R.string.type_movies)
+        ContentType.SERIES -> stringResource(R.string.type_series)
+        ContentType.CHANNEL -> stringResource(R.string.livetv_channels)
+        ContentType.TV -> stringResource(R.string.livetv_title)
+        ContentType.UNKNOWN -> catalogName.ifBlank { apiType }
+    }
+    return listOfNotNull(
+        typeLabel,
+        catalogName.trim().takeIf {
+            (heading?.showCatalog == true || (heading?.showProvider == true && !providerVisible)) &&
+                it.isNotBlank() && !it.equals(typeLabel, ignoreCase = true)
+        },
+        heading?.sourceOrdinal?.let { stringResource(R.string.search_source_number, it) }
+    ).joinToString(" · ")
 }
 
 @OptIn(ExperimentalTvMaterial3Api::class)

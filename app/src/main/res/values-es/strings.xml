@@ -2580,7 +2580,6 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="cd_trailer_controls">Controles del tráiler</string>
     <string name="cd_seek_bar">Barra de progreso</string>
     <string name="cd_unlink">Desvincular</string>
-    <string name="cd_nuvio_logo">Kinno</string>
     <string name="cd_trakt_logo">Logotipo de Trakt</string>
     <string name="cd_trakt_qr">Código QR de activación de Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -3440,4 +3439,12 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="player_compact_season_episode">T%1$d:E%2$d</string>
     <string name="kinno_about_origin">Versión independiente basada en Nuvio TV, de Tapframe y sus colaboradores.</string>
     <string name="kinno_about_scan">Escanea el código con el móvil para abrir o compartir el enlace.</string>
+    <string name="sports_connect_live_tv">Conectar TV en directo</string>
+    <string name="sports_no_live_channels">Comprueba que la fuente de TV en directo esté activada y tenga canales.</string>
+    <string name="livetv_guide_empty">Añade una fuente para ver los canales y los horarios de emisión.</string>
+    <string name="connect_playback_source">Conectar una fuente de reproducción</string>
+    <string name="playback_addon_link">Enlace del complemento</string>
+    <string name="playback_source_help">Para ver películas y series, introduce el enlace de tu proveedor o añádelo desde el móvil.</string>
+    <string name="playback_live_playlist">Añadir una lista de TV en directo</string>
+    <string name="search_source_number">Fuente %1$d</string>
 </resources>
