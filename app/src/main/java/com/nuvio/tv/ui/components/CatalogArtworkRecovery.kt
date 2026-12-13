@@ -1,8 +1,9 @@
 package com.nuvio.tv.ui.components
 
+import android.graphics.Bitmap
+import android.os.Build
 import android.os.SystemClock
 import android.util.LruCache
-import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -133,7 +134,8 @@ internal fun rememberCatalogArtworkLoad(
 
 private fun SuccessResult.matchesCatalogPlaceholder(): Boolean {
     val bitmap = (image as? BitmapImage)?.bitmap ?: return false
-    if (bitmap.isRecycled || bitmap.config == Bitmap.Config.HARDWARE || bitmap.width < 80 || bitmap.height < 60) return false
+    if (bitmap.isRecycled || bitmap.width < 80 || bitmap.height < 60) return false
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && bitmap.config == Bitmap.Config.HARDWARE) return false
     return isUnillustratedCatalogArtwork(bitmap.width, bitmap.height, bitmap::getPixel)
 }
 
