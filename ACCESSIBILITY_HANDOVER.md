@@ -1,5 +1,7 @@
 # Accessibility handover
 
+These historical engineering notes cover the upstream accessibility branch. See the [Kinno project guide](README.md) for current setup and [contributing guide](CONTRIBUTING.md) for testing changes.
+
 ## Current status
 
 - The `nuviotv-accessibility` branch was fast-forwarded from `1a132cb05` to upstream `dev` at `4a91028b3` (`1.1.0-beta.4`) on 2026-10-04. The dirty accessibility patch reapplied without Git conflicts.

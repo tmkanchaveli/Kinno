@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="450" viewBox="0 0 1600 450" role="img" aria-labelledby="title desc">
+  <title id="title">Kinno for Google TV and Android TV</title>
+  <desc id="desc">The folded amber Kinno mark and ivory wordmark framed by ribbons of warm cinematic light.</desc>
+  <defs>
+    <radialGradient id="night" cx=".52" cy=".16" r=".82">
+      <stop stop-color="#202631"/><stop offset=".66" stop-color="#0e131c"/><stop offset="1" stop-color="#080b10"/>
+    </radialGradient>
+    <linearGradient id="ember" x1=".3" y1=".85" x2="1" y2=".25">
+      <stop stop-color="#451309"/><stop offset=".5" stop-color="#d63a06"/><stop offset=".78" stop-color="#ff7200"/><stop offset="1" stop-color="#ffc22d"/>
+    </linearGradient>
+    <linearGradient id="shade" x1=".1" y1=".2" x2=".7" y2="1">
+      <stop stop-color="#130e12"/><stop offset=".51" stop-color="#481c14"/><stop offset="1" stop-color="#ad3913"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#7a2707"/><stop offset=".46" stop-color="#ffd273"/><stop offset="1" stop-color="#bd410d"/>
+    </linearGradient>
+    <radialGradient id="spill">
+      <stop stop-color="#ff6103" stop-opacity=".28"/><stop offset="1" stop-color="#ff4500" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#night)" d="M0 0h1600v450H0z"/>
+  <ellipse cx="28" cy="46" rx="490" ry="358" fill="url(#spill)"/>
+  <ellipse cx="1588" cy="410" rx="540" ry="384" fill="url(#spill)"/>
+  <!-- The two folds follow the angles of the K. The identity below is the Kinno vector lockup. -->
+  <path d="M0 0H481L0 306Z" fill="url(#shade)" opacity=".62"/>
+  <path d="M0 0H339L0 219Z" fill="url(#ember)"/>
+  <path d="M0 117 180 0H0Z" fill="#ffb700" opacity=".46"/>
+  <path d="M0 219 339 0M0 306 481 0" fill="none" stroke="url(#edge)" stroke-width="2"/>
+  <path d="m0 219 83-54 197 128c42 27 60 60 60 106v51H0Z" fill="url(#shade)"/>
+  <path d="M0 219 259 388c31 20 42 37 42 62H0Z" fill="url(#ember)" opacity=".8"/>
+  <path d="M0 219 259 388c31 20 42 37 42 62" fill="none" stroke="url(#edge)" stroke-width="2"/>
+  <g transform="rotate(180 800 225)">
+    <path d="M0 0H489L0 314Z" fill="url(#shade)" opacity=".6"/>
+    <path d="M0 0H389L0 252Z" fill="url(#ember)"/>
+    <path d="M0 0H198L0 129Z" fill="#2a0b07" opacity=".24"/>
+    <path d="M0 252 389 0M0 314 489 0" fill="none" stroke="url(#edge)" stroke-width="2"/>
+    <path d="m0 252 86-56 180 117c49 32 63 61 63 115v22H0Z" fill="url(#shade)"/>
+    <path d="M0 252 228 400c25 16 35 30 35 50H0Z" fill="url(#ember)" opacity=".5"/>
+    <path d="M0 252 228 400c25 16 35 30 35 50" fill="none" stroke="url(#edge)" stroke-width="2"/>
+  </g>
+  <defs>
+    <linearGradient id="stem" x1="181" y1="180" x2="351" y2="233" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD006"/>
+      <stop offset=".46" stop-color="#FF9F00"/>
+      <stop offset="1" stop-color="#FF6500"/>
+    </linearGradient>
+    <linearGradient id="upper-fold" x1="562" y1="128" x2="556" y2="398" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C72D00"/>
+      <stop offset=".49" stop-color="#FF5900"/>
+      <stop offset="1" stop-color="#FFB900"/>
+    </linearGradient>
+    <linearGradient id="lower-fold" x1="533" y1="437" x2="642" y2="703" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F04A00"/>
+      <stop offset=".45" stop-color="#FF6200"/>
+      <stop offset="1" stop-color="#C62E00"/>
+    </linearGradient>
+    <linearGradient id="play" x1="443" y1="277" x2="443" y2="519" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FAF5EC"/>
+      <stop offset=".55" stop-color="#F9EDDC"/>
+      <stop offset="1" stop-color="#FBD5AC"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(500 115) scale(.28)">
+    <g id="kinno-symbol">
+      <path id="upper-fold-panel" fill="url(#upper-fold)" d="M397 271 685 79C703 66 717 72 717 93V243C717 293 699 325 654 355L568 412 383 298Z"/>
+      <path id="lower-fold-panel" fill="url(#lower-fold)" d="M381 520 568 401 654 453C697 480 717 517 717 569V690C717 713 704 724 686 711Z"/>
+      <path id="folded-stem" fill="url(#stem)" d="M274 88C302 69 329 74 352 86 382 102 398 129 398 163V270L378 306 382 521 274 608C251 627 224 630 202 616 176 600 165 574 165 542V237C165 194 177 163 205 138 225 121 251 103 274 88Z"/>
+      <path id="play-inset" fill="url(#play)" d="M350 293C350 264 376 249 399 263L572 369C589 379 590 398 572 410L402 514C377 531 350 517 350 488Z"/>
+    </g>
+    <g id="kinno-wordmark" fill="#F8F0E0">
+      <path id="letter-k" d="M841 195H875Q894 195 894 215V387L974 305Q986 293 999 293H1050Q1070 293 1058 309L957 412 1073 530Q1086 544 1067 544H1010Q998 544 988 533L894 438V524Q894 544 875 544H841Q822 544 822 524V215Q822 195 841 195Z"/>
+      <path id="letter-i-dot" d="M1133 192C1156 192 1175 211 1175 234S1156 276 1133 276 1091 257 1091 234 1110 192 1133 192Z"/>
+      <path id="letter-i-stem" d="M1117 294H1148Q1168 294 1168 314V524Q1168 544 1148 544H1117Q1098 544 1098 524V314Q1098 294 1117 294Z"/>
+      <path id="letter-n-first" d="M1194 412C1194 339 1246 287 1314 287S1433 338 1433 412V524Q1433 544 1413 544H1384Q1364 544 1364 524V412C1364 375 1345 352 1314 352S1263 375 1263 412V524Q1263 544 1243 544H1214Q1194 544 1194 524Z"/>
+      <path id="letter-n-second" d="M1458 412C1458 339 1510 287 1578 287S1697 338 1697 412V524Q1697 544 1677 544H1648Q1628 544 1628 524V412C1628 375 1609 352 1578 352S1527 375 1527 412V524Q1527 544 1507 544H1478Q1458 544 1458 524Z"/>
+      <path id="letter-o" fill-rule="evenodd" d="M1846 287C1770 287 1715 344 1715 420S1770 554 1846 554 1978 497 1978 420 1922 287 1846 287ZM1846 352C1885 352 1913 380 1913 420S1885 488 1846 488 1779 460 1779 420 1807 352 1846 352Z"/>
+    </g>
+  </g>
+</svg>

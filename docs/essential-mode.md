@@ -1,4 +1,6 @@
-# NuvioTV Essential Mode Documentation
+# Essential mode · upstream design notes
+
+These notes describe the inherited NuvioTV implementation. See the [Kinno setup guide](../README.md#setup-and-playback) for current instructions and [source credits](../THIRD_PARTY.md) for the original project.
 
 ## Purpose
 

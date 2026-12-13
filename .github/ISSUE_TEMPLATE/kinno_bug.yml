@@ -1,0 +1,40 @@
+name: Report a Kinno TV bug
+description: Explain what went wrong and how to reproduce it on your TV.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Remove account details, viewing history, source URLs, credentials, QR codes and pairing codes. Omit raw logs.
+        For a suspected vulnerability, [request a private reporting channel](https://github.com/tmkanchaveli/Kinno/blob/main/SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Kinno version
+      description: Find it in Settings → About. For a local build, include the commit if known.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: TV or streaming device and Android version
+      placeholder: Google TV Streamer, Android TV 14
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start with the screen or layout. Include the remote buttons you pressed and how often the problem happens.
+      placeholder: |
+        1. Open Home in Grid layout.
+        2. Focus the first poster.
+        3. Press Up.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened and what did you expect?
+      description: For navigation issues, mention which item was highlighted. Attach a redacted screenshot if helpful.
+    validations:
+      required: true
