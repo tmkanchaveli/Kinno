@@ -7,16 +7,19 @@
 ## Install with Downloader
 
 1. Open [Downloader by AFTVnews](https://www.aftvnews.com/downloader/) on your TV.
-2. Enter the address below and press **Go**.
+2. Enter **`is.gd/kinnotv`** and press **Go**.
 3. If Android asks for permission, allow Downloader to install apps. Select **Install**, then **Open**. You can turn this permission off again afterward.
 
-```text
-https://github.com/tmkanchaveli/Kinno/releases/latest/download/Kinno.apk
-```
+The shortcut points to the [latest signed APK on GitHub](https://github.com/tmkanchaveli/Kinno/releases/latest/download/Kinno.apk). If the shortcut is unavailable, use that direct link.
 
 The universal APK targets Android 7.0 or later and includes ARMv7, ARM64, x86 and x86-64 libraries. Device codec support varies. Use the same link to update in place. Settings → About also has a release QR code you can scan with a phone. Kinno uses its own app ID and signing certificate. Development builds and the original Nuvio app keep separate data.
 
 ## First run
+
+<p align="center">
+  <img src="assets/brand/choose-setup.png" width="49%" alt="Choose Essential for a ready-made Home screen or Advanced for custom layouts." />
+  <img src="assets/brand/connect-source.png" width="49%" alt="Connect a source by phone or TV, or browse without adding one." />
+</p>
 
 - **Essential** opens a ready-made Home layout. Scan the setup QR code with a phone on the same trusted network or enter an add-on URL with your remote. Confirm phone changes on the TV. You can also go straight to browsing.
 - **Advanced** lets you choose a layout, organize catalogs and adjust player settings.
