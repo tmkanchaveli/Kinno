@@ -3246,4 +3246,9 @@
     <string name="playback_source_help">要观看电影和剧集，请输入服务商提供的链接，或通过手机添加。</string>
     <string name="playback_live_playlist">添加电视直播播放列表</string>
     <string name="search_source_number">来源 %1$d</string>
+    <string name="hero_start_from_episode_one">从第 1 集开始播放</string>
+    <string name="livetv_hint_m3u_url">输入服务商提供的播放列表链接。</string>
+    <string name="livetv_hint_m3u_file">选择保存在电视或 U 盘上的播放列表文件。</string>
+    <string name="livetv_hint_xtream">输入服务器地址、用户名和密码。</string>
+    <string name="livetv_hint_stalker">输入门户地址和已注册的 MAC 地址。</string>
 </resources>

@@ -3422,4 +3422,9 @@
     <string name="playback_source_help">За да гледате филми и сериали, въведете връзката от доставчика си или я добавете от телефона си.</string>
     <string name="playback_live_playlist">Добавяне на списък с канали на живо</string>
     <string name="search_source_number">Източник %1$d</string>
+    <string name="hero_start_from_episode_one">Започни от епизод 1</string>
+    <string name="livetv_hint_m3u_url">Въведете връзката към списъка с канали от доставчика си.</string>
+    <string name="livetv_hint_m3u_file">Изберете файл със списък с канали от телевизора или USB паметта.</string>
+    <string name="livetv_hint_xtream">Използвайте адреса на сървъра, потребителското име и паролата си.</string>
+    <string name="livetv_hint_stalker">Използвайте адреса на портала и регистрирания MAC адрес.</string>
 </resources>

@@ -3244,4 +3244,9 @@
     <string name="playback_source_help">সিনেমা ও সিরিজ দেখতে সেবাদাতার লিংকটি লিখুন বা ফোন থেকে যোগ করুন।</string>
     <string name="playback_live_playlist">লাইভ টিভির প্লেলিস্ট যোগ করুন</string>
     <string name="search_source_number">উৎস %1$d</string>
+    <string name="hero_start_from_episode_one">পর্ব 1 থেকে শুরু করুন</string>
+    <string name="livetv_hint_m3u_url">সেবাদাতার দেওয়া প্লেলিস্টের লিংকটি লিখুন।</string>
+    <string name="livetv_hint_m3u_file">টিভি বা USB ড্রাইভে রাখা প্লেলিস্ট ফাইলটি বেছে নিন।</string>
+    <string name="livetv_hint_xtream">সার্ভারের ঠিকানা, ব্যবহারকারীর নাম ও পাসওয়ার্ড দিন।</string>
+    <string name="livetv_hint_stalker">পোর্টালের ঠিকানা ও নিবন্ধিত MAC ঠিকানা দিন।</string>
 </resources>

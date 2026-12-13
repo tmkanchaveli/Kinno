@@ -3131,4 +3131,9 @@
     <string name="playback_source_help">Чтобы смотреть фильмы и сериалы, введите ссылку от провайдера или добавьте её с телефона.</string>
     <string name="playback_live_playlist">Добавить плейлист телеканалов</string>
     <string name="search_source_number">Источник %1$d</string>
+    <string name="hero_start_from_episode_one">Смотреть с 1-й серии</string>
+    <string name="livetv_hint_m3u_url">Введите ссылку на плейлист от провайдера.</string>
+    <string name="livetv_hint_m3u_file">Выберите файл плейлиста на телевизоре или USB-накопителе.</string>
+    <string name="livetv_hint_xtream">Укажите адрес сервера, имя пользователя и пароль.</string>
+    <string name="livetv_hint_stalker">Укажите адрес портала и зарегистрированный MAC-адрес.</string>
 </resources>

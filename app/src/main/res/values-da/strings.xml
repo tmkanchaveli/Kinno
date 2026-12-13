@@ -2727,4 +2727,9 @@
     <string name="playback_source_help">Indtast linket fra din udbyder, eller tilføj det fra din telefon for at se film og serier.</string>
     <string name="playback_live_playlist">Tilføj en afspilningsliste til live-tv</string>
     <string name="search_source_number">Kilde %1$d</string>
+    <string name="hero_start_from_episode_one">Start fra afsnit 1</string>
+    <string name="livetv_hint_m3u_url">Indtast linket til afspilningslisten fra din udbyder.</string>
+    <string name="livetv_hint_m3u_file">Vælg en afspilningsliste på dit tv eller USB-drev.</string>
+    <string name="livetv_hint_xtream">Brug din serveradresse, dit brugernavn og din adgangskode.</string>
+    <string name="livetv_hint_stalker">Brug portalens adresse og den registrerede MAC-adresse.</string>
 </resources>

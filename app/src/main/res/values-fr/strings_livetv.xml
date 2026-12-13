@@ -69,7 +69,7 @@
     <string name="livetv_file_selected">Fichier de liste de lecture sélectionné</string>
     <string name="livetv_private">Les sources et les identifiants sont stockés en toute sécurité sur cet appareil, séparément pour chaque profil.</string>
     <string name="livetv_epg_help">Utilisez une adresse XMLTV ou XMLTV.gz. Les guides inclus dans une liste de lecture ou un portail sont détectés automatiquement.</string>
-    <string name="livetv_portal_help">Utilisez l’adresse du serveur de votre fournisseur. Stalker exige l’adresse MAC enregistrée auprès du fournisseur. Le nom d’utilisateur et le mot de passe sont facultatifs.</string>
+    <string name="livetv_portal_help">Avec Stalker, le nom d’utilisateur et le mot de passe sont facultatifs.</string>
     <string name="livetv_no_sources">Aucune source ajoutée</string>
     <string name="livetv_source_details">Sélectionnez une source pour modifier ses paramètres ou ajoutez-en une.</string>
     <string name="livetv_preparing">Ouverture de la chaîne…</string>

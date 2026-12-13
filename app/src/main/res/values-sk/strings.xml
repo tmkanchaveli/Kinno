@@ -3470,4 +3470,9 @@
     <string name="playback_source_help">Ak chcete sledovať filmy a seriály, zadajte odkaz od poskytovateľa alebo ho pridajte z telefónu.</string>
     <string name="playback_live_playlist">Pridať zoznam TV kanálov</string>
     <string name="search_source_number">Zdroj %1$d</string>
+    <string name="hero_start_from_episode_one">Začať od 1. epizódy</string>
+    <string name="livetv_hint_m3u_url">Zadajte odkaz na zoznam kanálov od poskytovateľa.</string>
+    <string name="livetv_hint_m3u_file">Vyberte súbor so zoznamom kanálov v TV alebo na USB kľúči.</string>
+    <string name="livetv_hint_xtream">Zadajte adresu servera, používateľské meno a heslo.</string>
+    <string name="livetv_hint_stalker">Zadajte adresu portálu a registrovanú adresu MAC.</string>
 </resources>

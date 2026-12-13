@@ -1156,4 +1156,9 @@
     <string name="playback_source_help">For å se filmer og serier kan du skrive inn en lenke fra leverandøren eller legge den til fra telefonen.</string>
     <string name="playback_live_playlist">Legg til spilleliste for direkte-TV</string>
     <string name="search_source_number">Kilde %1$d</string>
+    <string name="hero_start_from_episode_one">Start fra episode 1</string>
+    <string name="livetv_hint_m3u_url">Skriv inn lenken til spillelisten fra leverandøren din.</string>
+    <string name="livetv_hint_m3u_file">Velg en spillelistefil som er lagret på TV-en eller en USB-minnepinne.</string>
+    <string name="livetv_hint_xtream">Skriv inn serveradresse, brukernavn og passord.</string>
+    <string name="livetv_hint_stalker">Skriv inn portaladressen og den registrerte MAC-adressen.</string>
 </resources>

@@ -3449,4 +3449,9 @@
     <string name="playback_source_help">לצפייה בסרטים ובסדרות יש להזין קישור מהספק או להוסיף אותו מהטלפון.</string>
     <string name="playback_live_playlist">הוספת רשימת ערוצים בשידור חי</string>
     <string name="search_source_number">מקור %1$d</string>
+    <string name="hero_start_from_episode_one">התחלה מפרק 1</string>
+    <string name="livetv_hint_m3u_url">יש להזין את הקישור לרשימת הערוצים שקיבלת מהספק.</string>
+    <string name="livetv_hint_m3u_file">יש לבחור קובץ רשימת ערוצים שנשמר בטלוויזיה או בכונן USB.</string>
+    <string name="livetv_hint_xtream">יש להזין את כתובת השרת, שם המשתמש והסיסמה.</string>
+    <string name="livetv_hint_stalker">יש להזין את כתובת הפורטל ואת כתובת ה־MAC הרשומה.</string>
 </resources>

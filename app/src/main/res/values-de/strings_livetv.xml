@@ -69,7 +69,7 @@
     <string name="livetv_file_selected">Wiedergabelistendatei ausgewählt</string>
     <string name="livetv_private">Quellen und Anmeldedaten werden für jedes Profil getrennt und sicher auf diesem Gerät gespeichert.</string>
     <string name="livetv_epg_help">Gib eine XMLTV- oder XMLTV.gz-Adresse ein. Programmführer aus Wiedergabelisten und Portalen werden automatisch erkannt.</string>
-    <string name="livetv_portal_help">Gib die Serveradresse deines Anbieters ein. Für Stalker ist die beim Anbieter registrierte MAC-Adresse erforderlich. Benutzername und Passwort sind optional.</string>
+    <string name="livetv_portal_help">Bei Stalker sind Benutzername und Passwort optional.</string>
     <string name="livetv_no_sources">Keine Quellen hinzugefügt</string>
     <string name="livetv_source_details">Wähle eine Quelle, um ihre Einstellungen zu bearbeiten, oder füge eine neue hinzu.</string>
     <string name="livetv_preparing">Sender wird geöffnet…</string>

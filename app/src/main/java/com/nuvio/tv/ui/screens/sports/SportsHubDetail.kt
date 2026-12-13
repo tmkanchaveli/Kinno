@@ -269,6 +269,9 @@ internal fun SportsHubFixtureDetail(fixture: SportsFixture, busy: Boolean, focus
         }
         BackHandler(enabled = active, onBack = close)
         LiveChannelTimeline(live.channels, live.programs, now, initialChannelId = null, onBack = close,
+            preferredTimeMillis = fixture.startMillis?.takeIf {
+                fixture.status == SportsFixtureStatus.Scheduled && fixture.timeConfirmed && it > now
+            },
             onWatch = { channel, _ -> if (!busy) onPlay(channel) },
             emptyState = liveGuideEmptyState(live, false, false, onSources, close))
         return

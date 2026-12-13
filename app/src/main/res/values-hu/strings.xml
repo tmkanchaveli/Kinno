@@ -3438,4 +3438,9 @@ Próbálj meg egy másik forrást. [%1$s]</string>
     <string name="playback_source_help">Filmek és sorozatok nézéséhez írd be a szolgáltatótól kapott hivatkozást, vagy add hozzá a telefonodról.</string>
     <string name="playback_live_playlist">Élő TV lejátszási listájának hozzáadása</string>
     <string name="search_source_number">%1$d. forrás</string>
+    <string name="hero_start_from_episode_one">Lejátszás az 1. résztől</string>
+    <string name="livetv_hint_m3u_url">Írd be a szolgáltatótól kapott lejátszási lista linkjét.</string>
+    <string name="livetv_hint_m3u_file">Válaszd ki a tévén vagy USB-meghajtón tárolt lejátszási listát.</string>
+    <string name="livetv_hint_xtream">Add meg a szerver címét, a felhasználónevedet és a jelszavadat.</string>
+    <string name="livetv_hint_stalker">Add meg a portál címét és a regisztrált MAC-címet.</string>
 </resources>

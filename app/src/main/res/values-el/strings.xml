@@ -3361,4 +3361,9 @@
     <string name="playback_source_help">Για να δείτε ταινίες και σειρές, πληκτρολογήστε τον σύνδεσμο του παρόχου σας ή προσθέστε τον από το κινητό σας.</string>
     <string name="playback_live_playlist">Προσθήκη λίστας καναλιών ζωντανής τηλεόρασης</string>
     <string name="search_source_number">Πηγή %1$d</string>
+    <string name="hero_start_from_episode_one">Έναρξη από το επεισόδιο 1</string>
+    <string name="livetv_hint_m3u_url">Εισαγάγετε τον σύνδεσμο της λίστας καναλιών από τον πάροχό σας.</string>
+    <string name="livetv_hint_m3u_file">Επιλέξτε αρχείο λίστας καναλιών από την τηλεόραση ή τη μονάδα USB.</string>
+    <string name="livetv_hint_xtream">Χρησιμοποιήστε τη διεύθυνση διακομιστή, το όνομα χρήστη και τον κωδικό σας.</string>
+    <string name="livetv_hint_stalker">Χρησιμοποιήστε τη διεύθυνση της πύλης και την καταχωρισμένη διεύθυνση MAC.</string>
 </resources>

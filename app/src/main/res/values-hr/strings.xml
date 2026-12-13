@@ -3316,4 +3316,9 @@
     <string name="playback_source_help">Za gledanje filmova i serija unesi poveznicu svojeg pružatelja usluge ili je dodaj s telefona.</string>
     <string name="playback_live_playlist">Dodaj popis kanala za TV uživo</string>
     <string name="search_source_number">Izvor %1$d</string>
+    <string name="hero_start_from_episode_one">Kreni od 1. epizode</string>
+    <string name="livetv_hint_m3u_url">Unesi poveznicu na popis kanala koju ti je dao pružatelj usluge.</string>
+    <string name="livetv_hint_m3u_file">Odaberi popis kanala spremljen na TV-u ili USB memoriji.</string>
+    <string name="livetv_hint_xtream">Unesi adresu poslužitelja, korisničko ime i lozinku.</string>
+    <string name="livetv_hint_stalker">Unesi adresu portala i registriranu MAC adresu.</string>
 </resources>

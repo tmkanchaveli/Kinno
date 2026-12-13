@@ -2286,4 +2286,9 @@
     <string name="playback_source_help">திரைப்படங்களையும் தொடர்களையும் பார்க்க, சேவை வழங்குநரின் இணைப்பை உள்ளிடவும் அல்லது தொலைபேசியிலிருந்து சேர்க்கவும்.</string>
     <string name="playback_live_playlist">நேரலை டிவி சேனல் பட்டியலைச் சேர்</string>
     <string name="search_source_number">மூலம் %1$d</string>
+    <string name="hero_start_from_episode_one">எபிசோடு 1 முதல் பார்</string>
+    <string name="livetv_hint_m3u_url">சேவை வழங்குநர் கொடுத்த சேனல் பட்டியலின் இணைப்பை உள்ளிடவும்.</string>
+    <string name="livetv_hint_m3u_file">டிவி அல்லது USB இயக்ககத்தில் உள்ள சேனல் பட்டியல் கோப்பைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="livetv_hint_xtream">சேவையக முகவரி, பயனர்பெயர் மற்றும் கடவுச்சொல்லை உள்ளிடவும்.</string>
+    <string name="livetv_hint_stalker">போர்டல் முகவரி மற்றும் பதிவு செய்த MAC முகவரியை உள்ளிடவும்.</string>
 </resources>

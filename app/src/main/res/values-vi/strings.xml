@@ -3454,4 +3454,9 @@
     <string name="playback_source_help">Để xem phim lẻ và phim bộ, hãy nhập liên kết của nhà cung cấp hoặc thêm liên kết từ điện thoại.</string>
     <string name="playback_live_playlist">Thêm danh sách kênh truyền hình trực tiếp</string>
     <string name="search_source_number">Nguồn %1$d</string>
+    <string name="hero_start_from_episode_one">Xem từ tập 1</string>
+    <string name="livetv_hint_m3u_url">Nhập liên kết danh sách kênh do nhà cung cấp gửi.</string>
+    <string name="livetv_hint_m3u_file">Chọn tệp danh sách kênh đã lưu trên TV hoặc USB.</string>
+    <string name="livetv_hint_xtream">Nhập địa chỉ máy chủ, tên người dùng và mật khẩu.</string>
+    <string name="livetv_hint_stalker">Nhập địa chỉ cổng dịch vụ và địa chỉ MAC đã đăng ký.</string>
 </resources>

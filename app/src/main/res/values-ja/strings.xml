@@ -3452,4 +3452,9 @@
     <string name="playback_source_help">映画やシリーズを視聴するには、プロバイダーのリンクを入力するか、スマートフォンから追加してください。</string>
     <string name="playback_live_playlist">ライブ TV のプレイリストを追加</string>
     <string name="search_source_number">ソース %1$d</string>
+    <string name="hero_start_from_episode_one">第1話から再生</string>
+    <string name="livetv_hint_m3u_url">プロバイダーから受け取ったプレイリストのリンクを入力してください。</string>
+    <string name="livetv_hint_m3u_file">テレビまたは USB メモリに保存したプレイリストのファイルを選択してください。</string>
+    <string name="livetv_hint_xtream">サーバーアドレス、ユーザー名、パスワードを入力してください。</string>
+    <string name="livetv_hint_stalker">ポータルのアドレスと登録済みの MAC アドレスを入力してください。</string>
 </resources>

@@ -671,21 +671,28 @@ internal fun LiveChannelTimeline(
     onBack: () -> Unit, onWatch: (LiveTvChannel, GuidePosition) -> Unit,
     emptyState: GuideEmptyState,
     restoredPosition: GuidePosition? = null,
+    preferredTimeMillis: Long? = null,
 ) {
     // Large imported playlists are projected once, away from the TV's input/render thread.
-    val projection by produceState<LiveGuideProjection?>(null, channels, schedules) {
+    val projection by produceState<LiveGuideProjection?>(null, channels, schedules, preferredTimeMillis) {
         value = withContext(Dispatchers.Default) {
             val rows = channels.map { channel ->
                 GuideRow(channel.id, channel.name, channel.logoUrl, schedules[channel.id].orEmpty().mapIndexed { index, programme ->
                     GuideEntry(index.toString(), programme.title, programme.startMillis, programme.endMillis, programme.description, programme.imageUrl)
                 })
             }
-            LiveGuideProjection(rows, channels.associateBy { it.id }, schedules)
+            // A future time is useful only if a visible channel has a listing covering it.
+            val coveredChannelId = preferredTimeMillis?.let { time ->
+                channels.firstOrNull { channel -> schedules[channel.id].orEmpty().any { it.isAiringAt(time) } }?.id
+            }
+            LiveGuideProjection(rows, channels.associateBy { it.id }, schedules, coveredChannelId)
         }
     }
     var details by remember { mutableStateOf<Pair<LiveTvChannel, LiveTvProgram>?>(null) }
     projection?.let { snapshot ->
-        ProgrammeTimelineGuideWithAnchor(stringResource(R.string.livetv_guide), snapshot.rows, now, initialChannelId, onBack,
+        ProgrammeTimelineGuideWithAnchor(stringResource(R.string.livetv_guide), snapshot.rows, now,
+            snapshot.coveredChannelId ?: initialChannelId, onBack,
+            initialTimeMillis = preferredTimeMillis?.takeIf { snapshot.coveredChannelId != null } ?: now,
             restoredPosition = restoredPosition, emptyState = emptyState, onActivate = { row, entry, position ->
                 val channel = snapshot.channels[row.id]
                 if (channel != null) {
@@ -699,6 +706,7 @@ internal fun LiveChannelTimeline(
 
 private class LiveGuideProjection(
     val rows: List<GuideRow>, val channels: Map<String, LiveTvChannel>, val schedules: Map<String, List<LiveTvProgram>>,
+    val coveredChannelId: String?,
 )
 
 @Composable

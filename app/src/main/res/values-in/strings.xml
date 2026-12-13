@@ -2474,4 +2474,9 @@
     <string name="playback_source_help">Untuk menonton film dan serial, masukkan tautan dari penyedia layanan atau tambahkan lewat ponsel Anda.</string>
     <string name="playback_live_playlist">Tambahkan daftar putar TV langsung</string>
     <string name="search_source_number">Sumber %1$d</string>
+    <string name="hero_start_from_episode_one">Mulai dari episode 1</string>
+    <string name="livetv_hint_m3u_url">Masukkan tautan daftar putar dari penyedia layanan Anda.</string>
+    <string name="livetv_hint_m3u_file">Pilih file daftar putar yang tersimpan di TV atau drive USB.</string>
+    <string name="livetv_hint_xtream">Masukkan alamat server, nama pengguna, dan kata sandi Anda.</string>
+    <string name="livetv_hint_stalker">Masukkan alamat portal dan alamat MAC yang terdaftar.</string>
 </resources>

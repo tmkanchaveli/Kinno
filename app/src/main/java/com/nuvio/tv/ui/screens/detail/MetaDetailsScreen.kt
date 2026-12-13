@@ -1319,7 +1319,6 @@ private fun MetaDetailsContent(
         val defaultVideoId = meta.behaviorHints?.defaultVideoId
         meta.videos.firstOrNull { it.id == defaultVideoId && it.available != false }
     }
-    val nextEpisode = remember(episodesForSeason) { episodesForSeason.firstOrNull() }
     val heroVideo = remember(meta, nextToWatch, episodesForSeason) {
         resolveHeroPlaybackVideo(
             meta = meta,
@@ -2471,7 +2470,8 @@ private fun MetaDetailsContent(
                 Box(modifier = if (allowNaturalHeroScroll) Modifier else Modifier.bringIntoViewResponder(heroNoScrollResponder)) {
                     HeroContentSection(
                         meta = meta,
-                        nextEpisode = nextEpisode,
+                        nextEpisode = heroVideo,
+                        selectedSeason = selectedSeason,
                         nextToWatch = nextToWatch,
                         onPlayClick = { if (shufflePoolEmpty) showRandomEpisodeOverlay = true else heroPlayClick() },
                         isPlayEnabled = shufflePoolEmpty || isPlayEnabled,

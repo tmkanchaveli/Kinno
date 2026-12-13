@@ -73,7 +73,11 @@
     <string name="livetv_file_selected">Playlist file selected</string>
     <string name="livetv_private">Sources and sign-in details are stored securely on this device, separately for each profile.</string>
     <string name="livetv_epg_help">Use an XMLTV or XMLTV.gz address. Guides included in a playlist or portal are detected automatically.</string>
-    <string name="livetv_portal_help">Use your provider’s server address. Stalker requires the MAC address registered with your provider; username and password are optional.</string>
+    <string name="livetv_hint_m3u_url">Enter the playlist link from your provider.</string>
+    <string name="livetv_hint_m3u_file">Choose a playlist file saved on your TV or USB drive.</string>
+    <string name="livetv_hint_xtream">Use your server address, username and password.</string>
+    <string name="livetv_hint_stalker">Use the portal address and registered MAC address.</string>
+    <string name="livetv_portal_help">Username and password are optional for Stalker.</string>
     <string name="livetv_no_sources">No sources added</string>
     <string name="livetv_source_details">Select a source to edit its settings, or add a new one.</string>
     <string name="livetv_preparing">Opening channel…</string>

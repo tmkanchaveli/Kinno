@@ -27,6 +27,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.KeyboardType
@@ -232,6 +234,12 @@ private fun ColumnScope.SourceEditor(source: LiveTvSource?, busy: Boolean, viewM
             }
         }
     }
+    Text(
+        text = stringResource(type.hintResource()),
+        style = MaterialTheme.typography.bodyMedium,
+        color = NuvioTheme.colors.TextSecondary,
+        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+    )
     LabeledInput(stringResource(R.string.livetv_name), name, { name = it })
     if (type == LiveTvSourceType.M3U_FILE) {
         LiveTvButton(modifier = lastField, onClick = { try { picker.launch(arrayOf("*/*")) } catch (_: Exception) { viewModel.showFileError() } }) {
@@ -246,7 +254,7 @@ private fun ColumnScope.SourceEditor(source: LiveTvSource?, busy: Boolean, viewM
             modifier = if (type == LiveTvSourceType.XTREAM) lastField else Modifier)
     }
     if (type == LiveTvSourceType.STALKER) LabeledInput(stringResource(R.string.livetv_mac), mac, { mac = it }, modifier = lastField)
-    Text(stringResource(if (type == LiveTvSourceType.XTREAM || type == LiveTvSourceType.STALKER) R.string.livetv_portal_help else R.string.livetv_private),
+    Text(stringResource(if (type == LiveTvSourceType.STALKER) R.string.livetv_portal_help else R.string.livetv_private),
         style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         LiveTvButton(modifier = Modifier.focusRequester(save), enabled = canSave, onClick = {
@@ -355,4 +363,11 @@ private fun LiveTvSourceType.labelResource(): Int = when (this) {
     LiveTvSourceType.M3U_FILE -> R.string.livetv_m3u_file
     LiveTvSourceType.XTREAM -> R.string.livetv_xtream
     LiveTvSourceType.STALKER -> R.string.livetv_stalker
+}
+
+private fun LiveTvSourceType.hintResource(): Int = when (this) {
+    LiveTvSourceType.M3U_URL -> R.string.livetv_hint_m3u_url
+    LiveTvSourceType.M3U_FILE -> R.string.livetv_hint_m3u_file
+    LiveTvSourceType.XTREAM -> R.string.livetv_hint_xtream
+    LiveTvSourceType.STALKER -> R.string.livetv_hint_stalker
 }

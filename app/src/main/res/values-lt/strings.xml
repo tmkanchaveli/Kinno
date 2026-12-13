@@ -1035,4 +1035,9 @@ Klaida: Bandomoji simuliuojama klaida — tai nėra tikras gedimas. Šaltinis gr
     <string name="playback_source_help">Jei norite žiūrėti filmus ir serialus, įveskite paslaugų teikėjo nuorodą arba pridėkite ją iš telefono.</string>
     <string name="playback_live_playlist">Pridėti tiesioginės TV grojaraštį</string>
     <string name="search_source_number">Šaltinis %1$d</string>
+    <string name="hero_start_from_episode_one">Leisti nuo 1 serijos</string>
+    <string name="livetv_hint_m3u_url">Įveskite paslaugų teikėjo pateiktą grojaraščio nuorodą.</string>
+    <string name="livetv_hint_m3u_file">Pasirinkite televizoriuje arba USB atmintinėje įrašytą grojaraščio failą.</string>
+    <string name="livetv_hint_xtream">Įveskite serverio adresą, naudotojo vardą ir slaptažodį.</string>
+    <string name="livetv_hint_stalker">Įveskite portalo adresą ir užregistruotą MAC adresą.</string>
 </resources>

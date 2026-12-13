@@ -3062,4 +3062,9 @@
     <string name="playback_source_help">لمشاهدة الأفلام والمسلسلات، أدخل رابط مزوّد الخدمة أو أضفه من هاتفك.</string>
     <string name="playback_live_playlist">إضافة قائمة قنوات للبث المباشر</string>
     <string name="search_source_number">المصدر %1$d</string>
+    <string name="hero_start_from_episode_one">البدء من الحلقة 1</string>
+    <string name="livetv_hint_m3u_url">أدخل رابط قائمة القنوات من مزوّد الخدمة.</string>
+    <string name="livetv_hint_m3u_file">اختر ملف قائمة القنوات من التلفزيون أو وحدة USB.</string>
+    <string name="livetv_hint_xtream">استخدم عنوان الخادم واسم المستخدم وكلمة المرور.</string>
+    <string name="livetv_hint_stalker">استخدم عنوان البوابة وعنوان MAC المسجّل.</string>
 </resources>

@@ -1031,4 +1031,9 @@
     <string name="playback_source_help">फ़िल्में और सीरीज़ देखने के लिए अपने सेवा प्रदाता का लिंक डालें या फ़ोन से जोड़ें।</string>
     <string name="playback_live_playlist">लाइव टीवी की प्लेलिस्ट जोड़ें</string>
     <string name="search_source_number">स्रोत %1$d</string>
+    <string name="hero_start_from_episode_one">एपिसोड 1 से शुरू करें</string>
+    <string name="livetv_hint_m3u_url">अपने सेवा प्रदाता की प्लेलिस्ट का लिंक डालें।</string>
+    <string name="livetv_hint_m3u_file">टीवी या USB ड्राइव पर सेव की गई प्लेलिस्ट फ़ाइल चुनें।</string>
+    <string name="livetv_hint_xtream">सर्वर का पता, यूज़रनेम और पासवर्ड डालें।</string>
+    <string name="livetv_hint_stalker">पोर्टल का पता और रजिस्टर किया गया MAC पता डालें।</string>
 </resources>

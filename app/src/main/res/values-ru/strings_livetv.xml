@@ -69,7 +69,7 @@
     <string name="livetv_file_selected">Файл плейлиста выбран</string>
     <string name="livetv_private">Источники и данные для входа хранятся на устройстве в защищённом виде отдельно для каждого профиля.</string>
     <string name="livetv_epg_help">Укажите адрес XMLTV или XMLTV.gz. Телепрограммы из плейлистов и порталов определяются автоматически.</string>
-    <string name="livetv_portal_help">Укажите адрес сервера провайдера. Для Stalker нужен MAC-адрес, зарегистрированный у провайдера. Имя пользователя и пароль необязательны.</string>
+    <string name="livetv_portal_help">Для Stalker имя пользователя и пароль необязательны.</string>
     <string name="livetv_no_sources">Нет добавленных источников</string>
     <string name="livetv_source_details">Выберите источник для изменения настроек или добавьте новый.</string>
     <string name="livetv_preparing">Открытие канала…</string>

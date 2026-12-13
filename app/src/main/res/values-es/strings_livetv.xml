@@ -69,7 +69,7 @@
     <string name="livetv_file_selected">Archivo de lista seleccionado</string>
     <string name="livetv_private">Las fuentes y los datos de acceso se guardan de forma segura en este dispositivo, por separado para cada perfil.</string>
     <string name="livetv_epg_help">Usa una dirección XMLTV o XMLTV.gz. Las guías incluidas en una lista o un portal se detectan automáticamente.</string>
-    <string name="livetv_portal_help">Usa la dirección del servidor de tu proveedor. Stalker requiere la dirección MAC registrada con el proveedor. El usuario y la contraseña son opcionales.</string>
+    <string name="livetv_portal_help">En Stalker, el usuario y la contraseña son opcionales.</string>
     <string name="livetv_no_sources">No se han añadido fuentes</string>
     <string name="livetv_source_details">Selecciona una fuente para editar su configuración o añade una nueva.</string>
     <string name="livetv_preparing">Abriendo canal…</string>

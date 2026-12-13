@@ -249,6 +249,46 @@ class SportsHubNavigationTest {
         assertTrue(fixture.plays.isEmpty())
     }
 
+    @Test fun unmatchedFixtureOpensAtCoveredKickoffWithoutTreatingTheFutureAsLive() {
+        val fixture = launch()
+        val kickoff = DAY.atTime(18, 15).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val source = LiveTvSource("source", "Fixture", LiveTvSourceType.M3U_URL, "https://example.invalid/playlist")
+        val other = CHANNEL.copy(id = "second", name = "Second channel")
+        val current = LiveTvProgram("Afternoon show", kickoff - 4 * 3_600_000L, kickoff)
+        val future = LiveTvProgram("Evening update", kickoff - 5 * 60_000L, kickoff + 55 * 60_000L)
+        compose.runOnIdle {
+            fixture.updateHub { it.copy(fixtures = listOf(MATCH_ONE.copy(startMillis = kickoff, timeConfirmed = true))) }
+            fixture.state.value = fixture.state.value.copy(guideTimeMillis = kickoff - 3 * 3_600_000L,
+                live = LiveTvState(ready = true, settings = LiveTvSettings(sources = listOf(source)),
+                    channels = listOf(CHANNEL, other), programs = mapOf(CHANNEL.id to listOf(current))))
+        }
+        val match = compose.onNodeWithTag("sports_fixture_${MATCH_ONE.id}")
+        focus(fixture, match)
+        match.performKeyInput { pressKey(Key.DirectionCenter) }
+        val back = compose.onNodeWithTag("sports_fixture_back")
+        waitFocused(back)
+        back.performKeyInput { pressKey(Key.DirectionDown) }
+        val guide = compose.onNodeWithTag("sports_fixture_guide")
+        val grid = compose.onNodeWithTag("timeline_grid")
+        waitFocused(guide)
+        guide.performKeyInput { pressKey(Key.DirectionCenter) }
+        waitFocused(grid)
+        // The first channel's coverage ends exactly at kickoff. Stay at the real clock until data arrives.
+        grid.assertContentDescriptionContains(current.title, substring = true)
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        waitFocused(guide)
+        compose.runOnIdle {
+            val live = fixture.state.value.live
+            fixture.state.value = fixture.state.value.copy(live = live.copy(programs = live.programs + (other.id to listOf(future))))
+        }
+        guide.performKeyInput { pressKey(Key.DirectionCenter) }
+        waitFocused(grid)
+        grid.assertContentDescriptionContains(future.title, substring = true)
+        grid.performKeyInput { pressKey(Key.DirectionCenter) }
+        compose.onNodeWithTag("livetv_programme_dialog").assertIsDisplayed()
+        assertTrue(fixture.plays.isEmpty())
+    }
+
     @Test fun competitionOnlyOptionIsLabelledAndOpensOnlyItsLoadedChannel() {
         val fixture = launch()
         compose.runOnIdle { fixture.updateHub { hub ->

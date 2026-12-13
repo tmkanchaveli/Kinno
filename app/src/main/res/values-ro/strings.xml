@@ -863,4 +863,9 @@
     <string name="playback_source_help">Pentru a viziona filme și seriale, introdu un link de la furnizor sau adaugă-l de pe telefon.</string>
     <string name="playback_live_playlist">Adaugă o listă de redare TV în direct</string>
     <string name="search_source_number">Sursa %1$d</string>
+    <string name="hero_start_from_episode_one">Începe cu episodul 1</string>
+    <string name="livetv_hint_m3u_url">Introdu linkul listei de redare primit de la furnizor.</string>
+    <string name="livetv_hint_m3u_file">Alege fișierul listei de redare de pe TV sau de pe un stick USB.</string>
+    <string name="livetv_hint_xtream">Folosește adresa serverului, numele de utilizator și parola.</string>
+    <string name="livetv_hint_stalker">Folosește adresa portalului și adresa MAC înregistrată.</string>
 </resources>

@@ -2912,4 +2912,9 @@
     <string name="playback_source_help">Për të parë filma dhe seriale, fut lidhjen nga ofruesi ose shtoje nga telefoni.</string>
     <string name="playback_live_playlist">Shto një listë kanalesh televizive</string>
     <string name="search_source_number">Burimi %1$d</string>
+    <string name="hero_start_from_episode_one">Fillo nga episodi 1</string>
+    <string name="livetv_hint_m3u_url">Fut lidhjen e listës së kanaleve që të dha ofruesi.</string>
+    <string name="livetv_hint_m3u_file">Zgjidh skedarin e listës së kanaleve nga televizori ose pajisja USB.</string>
+    <string name="livetv_hint_xtream">Përdor adresën e serverit, emrin e përdoruesit dhe fjalëkalimin.</string>
+    <string name="livetv_hint_stalker">Përdor adresën e portalit dhe adresën MAC të regjistruar.</string>
 </resources>

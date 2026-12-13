@@ -3157,4 +3157,9 @@
     <string name="playback_source_help">Voer de link van je aanbieder in of voeg deze via je telefoon toe om films en series te kijken.</string>
     <string name="playback_live_playlist">Afspeellijst voor live-tv toevoegen</string>
     <string name="search_source_number">Bron %1$d</string>
+    <string name="hero_start_from_episode_one">Start bij aflevering 1</string>
+    <string name="livetv_hint_m3u_url">Voer de link naar de afspeellijst van je aanbieder in.</string>
+    <string name="livetv_hint_m3u_file">Kies een afspeellijstbestand op je tv of USB-stick.</string>
+    <string name="livetv_hint_xtream">Voer je serveradres, gebruikersnaam en wachtwoord in.</string>
+    <string name="livetv_hint_stalker">Voer het portaaladres en het geregistreerde MAC-adres in.</string>
 </resources>

@@ -3447,4 +3447,9 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="playback_source_help">Para ver películas y series, introduce el enlace de tu proveedor o añádelo desde el móvil.</string>
     <string name="playback_live_playlist">Añadir una lista de TV en directo</string>
     <string name="search_source_number">Fuente %1$d</string>
+    <string name="hero_start_from_episode_one">Empezar desde el episodio 1</string>
+    <string name="livetv_hint_m3u_url">Introduce el enlace de la lista de canales de tu proveedor.</string>
+    <string name="livetv_hint_m3u_file">Elige una lista de canales guardada en tu televisor o memoria USB.</string>
+    <string name="livetv_hint_xtream">Usa la dirección del servidor, tu usuario y contraseña.</string>
+    <string name="livetv_hint_stalker">Usa la dirección del portal y la dirección MAC registrada.</string>
 </resources>

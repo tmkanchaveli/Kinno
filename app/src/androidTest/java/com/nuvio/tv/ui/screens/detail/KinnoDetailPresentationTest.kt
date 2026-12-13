@@ -179,6 +179,36 @@ class KinnoDetailPresentationTest {
     @Test fun seriesHeroAndActionsAdaptToLargerText() = heroFits(1.3f, ContentType.SERIES)
     @Test fun maximumTextUsesNaturalHeightInsteadOfClippingActions() = heroFits(2f, ContentType.SERIES)
 
+    @Test fun seriesStartIsDistinctFromSetupResumeAndOtherSeasons() {
+        val first = Video("show:1:1", "Pilot", null, null, season = 1, episode = 1, overview = null)
+        val start = NextToWatch(null, false, first.id, 1, 1, "Play S1 E1")
+        val next = androidx.compose.runtime.mutableStateOf(start)
+        val season = androidx.compose.runtime.mutableIntStateOf(1)
+        val ready = androidx.compose.runtime.mutableStateOf(false)
+        val shuffle = androidx.compose.runtime.mutableStateOf(false)
+        compose.setContent { NuvioTheme {
+            HeroContentSection(
+                meta = meta(ContentType.SERIES), nextEpisode = first, nextToWatch = next.value,
+                selectedSeason = season.intValue, isPlayEnabled = ready.value, onPlaybackSetup = {},
+                episodeShuffle = EpisodeShuffleSettings(enabled = shuffle.value),
+                onPlayClick = {}, isInLibrary = false, onToggleLibrary = {}, onLibraryLongPress = {},
+                isMovieWatched = false, isMovieWatchedPending = false, onToggleMovieWatched = {}
+            )
+        } }
+        compose.onNodeWithText("Set up playback").assertIsDisplayed()
+        compose.runOnIdle { ready.value = true }
+        compose.onNodeWithText("Start from episode 1").assertIsDisplayed()
+        compose.runOnIdle { season.intValue = 2 }
+        compose.onNodeWithText("Play S1 E1").assertIsDisplayed()
+        compose.runOnIdle { season.intValue = 1; shuffle.value = true }
+        compose.onNodeWithText("Play S1 E1").assertIsDisplayed()
+        compose.runOnIdle {
+            shuffle.value = false
+            next.value = start.copy(isResume = true, displayText = "Resume S1 E1")
+        }
+        compose.onNodeWithText("Resume S1 E1").assertIsDisplayed()
+    }
+
     @Test fun movieAndSeriesSynopsisInkHasContrastWithoutShadingTheEmptyPartOfTheLine() {
         val direction = androidx.compose.runtime.mutableStateOf(LayoutDirection.Ltr)
         val background = androidx.compose.runtime.mutableStateOf(androidx.compose.ui.graphics.Color.White)
@@ -250,13 +280,17 @@ class KinnoDetailPresentationTest {
     private fun heroFits(scale: Float, type: ContentType) {
         var plays = 0
         val playFocus = FocusRequester()
+        val episode = if (type == ContentType.SERIES)
+            Video("tt26598805:1:1", "Pilot", null, null, season = 1, episode = 1, overview = null)
+        else null
+        val label = if (episode == null) "Play" else "Start from episode 1"
         compose.setContent { NuvioTheme {
             val density = LocalDensity.current.density
             LocalInputModeManager.current.requestInputMode(InputMode.Keyboard)
             CompositionLocalProvider(LocalDensity provides Density(density, scale)) {
                 LazyColumn(Modifier.fillMaxSize()) { item {
-                    HeroContentSection(meta = meta(type), nextEpisode = null, nextToWatch = NextToWatch(
-                        null, false, "tt26598805:1:1", 1, 1, "Play S1E1"),
+                    HeroContentSection(meta = meta(type), nextEpisode = episode, nextToWatch = NextToWatch(
+                        null, false, episode?.id, episode?.season, episode?.episode, if (episode == null) "Play" else "Play S1 E1"),
                         onPlayClick = { plays++ }, isInLibrary = false, onToggleLibrary = {},
                         onLibraryLongPress = {}, isMovieWatched = false, isMovieWatchedPending = false,
                         onToggleMovieWatched = {}, trailerAvailable = true, playButtonFocusRequester = playFocus)
@@ -264,10 +298,10 @@ class KinnoDetailPresentationTest {
             }
         } }
         compose.runOnIdle { playFocus.requestFocus() }
-        compose.onNodeWithText("Play S1E1").assertIsDisplayed().performClick()
+        compose.onNodeWithText(label).assertIsDisplayed().performClick()
         compose.runOnIdle { assertEquals(1, plays) }
         val hero = compose.onNodeWithTag("detail_hero").getUnclippedBoundsInRoot()
-        val button = compose.onNodeWithText("Play S1E1").getUnclippedBoundsInRoot()
+        val button = compose.onNodeWithText(label).getUnclippedBoundsInRoot()
         val library = compose.onNodeWithContentDescription("Add to library").getUnclippedBoundsInRoot()
         assertEquals("Primary and circular hero actions keep matching heights with larger text",
             (button.bottom - button.top).value, (library.bottom - library.top).value, .6f)

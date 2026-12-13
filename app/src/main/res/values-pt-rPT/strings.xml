@@ -2606,4 +2606,9 @@
     <string name="playback_source_help">Para veres filmes e séries, introduz a ligação do teu fornecedor ou adiciona-a pelo telemóvel.</string>
     <string name="playback_live_playlist">Adicionar lista de reprodução de TV em direto</string>
     <string name="search_source_number">Fonte %1$d</string>
+    <string name="hero_start_from_episode_one">Começar pelo episódio 1</string>
+    <string name="livetv_hint_m3u_url">Introduz a ligação para a lista de reprodução enviada pelo teu fornecedor.</string>
+    <string name="livetv_hint_m3u_file">Escolhe o ficheiro da lista de reprodução guardado na TV ou numa pen USB.</string>
+    <string name="livetv_hint_xtream">Introduz o endereço do servidor, o nome de utilizador e a palavra-passe.</string>
+    <string name="livetv_hint_stalker">Introduz o endereço do portal e o endereço MAC registado.</string>
 </resources>

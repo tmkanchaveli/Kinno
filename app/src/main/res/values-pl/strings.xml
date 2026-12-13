@@ -3538,4 +3538,9 @@
     <string name="playback_source_help">Aby oglądać filmy i seriale, wpisz link od dostawcy lub dodaj go z telefonu.</string>
     <string name="playback_live_playlist">Dodaj listę kanałów telewizji na żywo</string>
     <string name="search_source_number">Źródło %1$d</string>
+    <string name="hero_start_from_episode_one">Zacznij od odcinka 1</string>
+    <string name="livetv_hint_m3u_url">Wpisz otrzymany od dostawcy link do listy kanałów.</string>
+    <string name="livetv_hint_m3u_file">Wybierz plik listy kanałów zapisany na telewizorze lub nośniku USB.</string>
+    <string name="livetv_hint_xtream">Wpisz adres serwera, nazwę użytkownika i hasło.</string>
+    <string name="livetv_hint_stalker">Wpisz adres portalu i zarejestrowany adres MAC.</string>
 </resources>

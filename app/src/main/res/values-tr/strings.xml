@@ -3468,4 +3468,9 @@
     <string name="playback_source_help">Film ve dizi izlemek için sağlayıcınızın verdiği bağlantıyı girin veya telefonunuzdan ekleyin.</string>
     <string name="playback_live_playlist">Canlı TV oynatma listesi ekle</string>
     <string name="search_source_number">Kaynak %1$d</string>
+    <string name="hero_start_from_episode_one">1. bölümden başla</string>
+    <string name="livetv_hint_m3u_url">Sağlayıcınızın verdiği oynatma listesi bağlantısını girin.</string>
+    <string name="livetv_hint_m3u_file">TV veya USB bellekteki oynatma listesi dosyasını seçin.</string>
+    <string name="livetv_hint_xtream">Sunucu adresinizi, kullanıcı adınızı ve parolanızı girin.</string>
+    <string name="livetv_hint_stalker">Portal adresini ve kayıtlı MAC adresini girin.</string>
 </resources>

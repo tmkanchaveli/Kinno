@@ -2201,4 +2201,9 @@
     <string name="playback_source_help">Za ogled filmov in serij vnesite povezavo ponudnika ali jo dodajte s telefona.</string>
     <string name="playback_live_playlist">Dodaj seznam TV-kanalov</string>
     <string name="search_source_number">Vir %1$d</string>
+    <string name="hero_start_from_episode_one">Začni s 1. epizodo</string>
+    <string name="livetv_hint_m3u_url">Vnesite povezavo do seznama kanalov, ki ste jo prejeli od ponudnika.</string>
+    <string name="livetv_hint_m3u_file">Izberite datoteko s seznamom kanalov na TV-ju ali ključku USB.</string>
+    <string name="livetv_hint_xtream">Vnesite naslov strežnika, uporabniško ime in geslo.</string>
+    <string name="livetv_hint_stalker">Vnesite naslov portala in registrirani naslov MAC.</string>
 </resources>

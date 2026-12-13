@@ -1524,4 +1524,9 @@
     <string name="playback_source_help">Za gledanje filmova i serija unesite link koji ste dobili od pružaoca usluge ili ga dodajte s telefona.</string>
     <string name="playback_live_playlist">Dodaj listu kanala za TV uživo</string>
     <string name="search_source_number">Izvor %1$d</string>
+    <string name="hero_start_from_episode_one">Počni od 1. epizode</string>
+    <string name="livetv_hint_m3u_url">Unesite link za listu kanala koji ste dobili od pružaoca usluge.</string>
+    <string name="livetv_hint_m3u_file">Odaberite datoteku s listom kanala na TV-u ili USB uređaju.</string>
+    <string name="livetv_hint_xtream">Koristite adresu servera, korisničko ime i lozinku.</string>
+    <string name="livetv_hint_stalker">Koristite adresu portala i registrovanu MAC adresu.</string>
 </resources>

@@ -2298,4 +2298,9 @@
     <string name="playback_source_help">Um Filme und Serien anzusehen, geben Sie den Link Ihres Anbieters ein oder fügen Sie ihn per Smartphone hinzu.</string>
     <string name="playback_live_playlist">Live-TV-Playlist hinzufügen</string>
     <string name="search_source_number">Quelle %1$d</string>
+    <string name="hero_start_from_episode_one">Ab Folge 1 starten</string>
+    <string name="livetv_hint_m3u_url">Geben Sie den Playlist-Link Ihres Anbieters ein.</string>
+    <string name="livetv_hint_m3u_file">Wählen Sie eine Playlist-Datei vom Fernseher oder USB-Stick.</string>
+    <string name="livetv_hint_xtream">Verwenden Sie Serveradresse, Benutzername und Passwort.</string>
+    <string name="livetv_hint_stalker">Verwenden Sie die Portaladresse und die registrierte MAC-Adresse.</string>
 </resources>

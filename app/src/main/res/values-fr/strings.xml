@@ -3453,4 +3453,9 @@
     <string name="playback_source_help">Pour regarder des films et des séries, saisissez le lien de votre fournisseur ou ajoutez-le depuis votre téléphone.</string>
     <string name="playback_live_playlist">Ajouter une liste de chaînes en direct</string>
     <string name="search_source_number">Source %1$d</string>
+    <string name="hero_start_from_episode_one">Commencer à l’épisode 1</string>
+    <string name="livetv_hint_m3u_url">Saisissez le lien de la liste de chaînes de votre fournisseur.</string>
+    <string name="livetv_hint_m3u_file">Choisissez un fichier de liste de chaînes sur le téléviseur ou une clé USB.</string>
+    <string name="livetv_hint_xtream">Utilisez l’adresse du serveur, votre identifiant et votre mot de passe.</string>
+    <string name="livetv_hint_stalker">Utilisez l’adresse du portail et l’adresse MAC enregistrée.</string>
 </resources>

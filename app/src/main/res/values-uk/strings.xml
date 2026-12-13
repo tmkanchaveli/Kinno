@@ -2759,4 +2759,9 @@
     <string name="playback_source_help">Щоб дивитися фільми й серіали, введіть посилання від провайдера або додайте його з телефона.</string>
     <string name="playback_live_playlist">Додати плейлист телеканалів</string>
     <string name="search_source_number">Джерело %1$d</string>
+    <string name="hero_start_from_episode_one">Дивитися з 1-ї серії</string>
+    <string name="livetv_hint_m3u_url">Введіть посилання на плейлист від провайдера.</string>
+    <string name="livetv_hint_m3u_file">Виберіть файл плейлиста на телевізорі або USB-накопичувачі.</string>
+    <string name="livetv_hint_xtream">Введіть адресу сервера, ім’я користувача та пароль.</string>
+    <string name="livetv_hint_stalker">Введіть адресу порталу й зареєстровану MAC-адресу.</string>
 </resources>

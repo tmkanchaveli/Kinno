@@ -3449,4 +3449,9 @@
     <string name="playback_source_help">Para assistir a filmes e séries, insira o link do seu provedor ou adicione o link pelo celular.</string>
     <string name="playback_live_playlist">Adicionar lista de reprodução de TV ao vivo</string>
     <string name="search_source_number">Fonte %1$d</string>
+    <string name="hero_start_from_episode_one">Começar pelo episódio 1</string>
+    <string name="livetv_hint_m3u_url">Insira o link da lista de reprodução enviado pelo seu provedor.</string>
+    <string name="livetv_hint_m3u_file">Escolha o arquivo da lista de reprodução salvo na TV ou no pen drive.</string>
+    <string name="livetv_hint_xtream">Insira o endereço do servidor, o nome de usuário e a senha.</string>
+    <string name="livetv_hint_stalker">Insira o endereço do portal e o endereço MAC cadastrado.</string>
 </resources>

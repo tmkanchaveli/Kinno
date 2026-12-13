@@ -3381,4 +3381,9 @@
     <string name="playback_source_help">Per guardare film e serie, inserisci il link del tuo fornitore o aggiungilo dal telefono.</string>
     <string name="playback_live_playlist">Aggiungi una playlist TV in diretta</string>
     <string name="search_source_number">Sorgente %1$d</string>
+    <string name="hero_start_from_episode_one">Inizia dall’episodio 1</string>
+    <string name="livetv_hint_m3u_url">Inserisci il link alla playlist fornito dal tuo operatore.</string>
+    <string name="livetv_hint_m3u_file">Scegli il file della playlist salvato sulla TV o su una chiavetta USB.</string>
+    <string name="livetv_hint_xtream">Inserisci l’indirizzo del server, il nome utente e la password.</string>
+    <string name="livetv_hint_stalker">Inserisci l’indirizzo del portale e l’indirizzo MAC registrato.</string>
 </resources>

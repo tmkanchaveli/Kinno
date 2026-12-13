@@ -116,6 +116,7 @@ fun HeroContentSection(
     nextEpisode: Video?,
     nextToWatch: NextToWatch?,
     onPlayClick: () -> Unit,
+    selectedSeason: Int? = nextEpisode?.season,
     isPlayEnabled: Boolean = true,
     onPlaybackSetup: (() -> Unit)? = null,
     unavailablePlaybackLabel: String? = null,
@@ -153,6 +154,10 @@ fun HeroContentSection(
     val isSeriesApi = remember(meta.apiType) {
         meta.apiType.equals("series", ignoreCase = true) || meta.apiType.equals("tv", ignoreCase = true)
     }
+    // Keep the season number explicit when the visible episode row belongs to a different season.
+    val startsSeries = isSeriesApi && !episodeShuffle.enabled && selectedSeason == 1 &&
+        nextEpisode?.season == 1 && nextEpisode.episode == 1 &&
+        nextToWatch?.isResume == false && nextToWatch.nextVideoId == nextEpisode.id
     val shouldShowTitle = !isTrailerPlaying || (!hideLogoDuringTrailer && !meta.logo.isNullOrBlank())
     var focusedAction by remember(meta.id) { mutableStateOf<HeroSecondaryAction?>(null) }
     fun updateActionFocus(action: HeroSecondaryAction, focused: Boolean) {
@@ -238,6 +243,7 @@ fun HeroContentSection(
                     ) {
                         PlayButton(
                             text = when {
+                                isPlayEnabled && startsSeries -> stringResource(R.string.hero_start_from_episode_one)
                                 isPlayEnabled -> nextToWatch?.displayText
                                 onPlaybackSetup != null -> stringResource(R.string.set_up_playback)
                                 else -> unavailablePlaybackLabel ?: stringResource(R.string.playback_unavailable)
