@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The 154 × 55 wordmark fits completely inside the 192dp Android 12 splash mask. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="288dp" android:height="288dp" android:drawable="@android:color/transparent" />
+    <item android:width="@dimen/kinno_startup_wordmark_width"
+        android:height="@dimen/kinno_startup_wordmark_height" android:gravity="center"
+        android:drawable="@drawable/kinno_wordmark_vector" />
+</layer-list>

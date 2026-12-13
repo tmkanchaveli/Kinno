@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">বিকল্প উৎস চেষ্টা করা হচ্ছে…</string>
+    <string name="player_source_waiting">এই উৎস থেকে চালু হতে স্বাভাবিকের চেয়ে বেশি সময় লাগছে।</string>
+    <string name="player_keep_waiting">আরও অপেক্ষা করুন</string>
+    <string name="player_try_another_source">অন্য উৎস চেষ্টা করুন</string>
+    <string name="stream_backups_title">বিকল্প উৎস</string>
+    <string name="stream_hold_ok_for_backups">OK চেপে ধরে রাখুন</string>
+    <string name="stream_play_backup">বিকল্প উৎস থেকে চালান</string>
+    <string name="stream_play_numbered_backup">বিকল্প উৎস %1$d থেকে চালান</string>
+    <string name="nav_show_live_tv">লাইভ টিভি ট্যাব দেখান</string>
+    <string name="nav_show_live_tv_subtitle">এই প্রোফাইলের নেভিগেশনে লাইভ টিভি যোগ করুন।</string>
+    <string name="nav_show_sports">খেলার ট্যাব দেখান</string>
+    <string name="nav_show_sports_subtitle">এই প্রোফাইলের নেভিগেশনে খেলা যোগ করুন।</string>
+    <string name="kinno_choose_source">উৎস বেছে নিন</string>
+    <string name="kinno_discover_in_search">সার্চ থেকে আবিষ্কার করুন</string>
+    <string name="kinno_discover_in_search_hint">সার্চ স্ক্রিন থেকে ক্যাটালগ ঘুরে দেখুন।</string>
+    <string name="kinno_more_settings">আরও সেটিংস</string>
+    <string name="kinno_more_settings_hint">কোন সেটিংস দেখানো হবে বেছে নিন।</string>
+    <string name="kinno_all_settings_sections">সেটিংসের সব বিভাগ দেখান</string>
+    <string name="kinno_all_settings_sections_hint">উপলভ্য থাকলে লেআউট, প্রোফাইল, একসঙ্গে দেখা, ট্র্যাকিং ও অ্যাপের তথ্য দেখান।</string>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%dটি বিকল্প উৎস</item>
+        <item quantity="other">%dটি বিকল্প উৎস</item>
+    </plurals>
+    <string name="kinno_library_filters">ফিল্টার</string>
+    <string name="kinno_library_filters_active">ফিল্টার (%1$d)</string>
+    <string name="kinno_library_clear_filters">ফিল্টার মুছুন</string>
+    <string name="kinno_library_no_filter_matches">এই ফিল্টার অনুযায়ী কোনো শিরোনাম পাওয়া যায়নি।</string>
+    <string name="search_best_match">সেরা মিল</string>
+</resources>

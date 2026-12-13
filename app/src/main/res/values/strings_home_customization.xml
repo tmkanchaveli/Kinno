@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_customize_title">Customize Home</string>
+    <string name="home_customize_subtitle">Choose the rows and tabs shown for this profile. Continue Watching stays first; add-on catalogs keep their existing settings.</string>
+    <string name="home_customize_entry_subtitle">Show, hide and reorder Kinno catalogs, networks and genres</string>
+    <string name="home_customize_rows">Home rows</string>
+    <string name="home_customize_networks">Networks</string>
+    <string name="home_customize_genres">Genres</string>
+    <string name="home_customize_reset">Restore all defaults</string>
+    <string name="home_customize_hide">Hide</string>
+    <string name="home_customize_show">Show</string>
+    <string name="home_customize_save_failed">Could not save these choices. Please try again in the current profile.</string>
+    <string name="home_customize_empty">No Home rows are shown. Choose rows in Settings → Layout → Customize Home.</string>
+</resources>

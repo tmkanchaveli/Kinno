@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">மாற்று மூலத்தை முயற்சிக்கிறது…</string>
+    <string name="player_source_waiting">இந்த மூலத்தைத் தொடங்க அதிக நேரம் ஆகிறது.</string>
+    <string name="player_keep_waiting">தொடர்ந்து காத்திரு</string>
+    <string name="player_try_another_source">வேறொரு மூலத்தை முயற்சி செய்</string>
+    <string name="stream_backups_title">மாற்று மூலங்கள்</string>
+    <string name="stream_hold_ok_for_backups">OK பொத்தானை அழுத்திப் பிடிக்கவும்</string>
+    <string name="stream_play_backup">மாற்று மூலத்தை இயக்கு</string>
+    <string name="stream_play_numbered_backup">மாற்று மூலம் %1$d-ஐ இயக்கு</string>
+    <string name="nav_show_live_tv">நேரலை டிவி தாவலைக் காட்டு</string>
+    <string name="nav_show_live_tv_subtitle">இந்தச் சுயவிவரத்தின் வழிசெலுத்தலில் நேரலை டிவியைச் சேர்.</string>
+    <string name="nav_show_sports">விளையாட்டுத் தாவலைக் காட்டு</string>
+    <string name="nav_show_sports_subtitle">இந்தச் சுயவிவரத்தின் வழிசெலுத்தலில் விளையாட்டைச் சேர்.</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d மாற்று மூலம்</item>
+        <item quantity="other">%d மாற்று மூலங்கள்</item>
+    </plurals>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <string name="kinno_choose_source">மூலத்தைத் தேர்ந்தெடு</string>
+    <string name="kinno_discover_in_search">தேடலில் கண்டறி</string>
+    <string name="kinno_discover_in_search_hint">தேடல் திரையில் பட்டியல்களை உலாவவும்.</string>
+    <string name="kinno_more_settings">கூடுதல் அமைப்புகள்</string>
+    <string name="kinno_more_settings_hint">எந்த அமைப்புகளைக் காட்ட வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="kinno_all_settings_sections">அனைத்து அமைப்புப் பிரிவுகளையும் காட்டு</string>
+    <string name="kinno_all_settings_sections_hint">இருந்தால், தளவமைப்பு, சுயவிவரங்கள், குழுவாகப் பார்த்தல், பார்வைப் பதிவு மற்றும் செயலித் தகவல் ஆகியவற்றைக் காட்டும்.</string>
+    <string name="kinno_library_filters">வடிப்பான்கள்</string>
+    <string name="kinno_library_filters_active">வடிப்பான்கள் (%1$d)</string>
+    <string name="kinno_library_clear_filters">வடிப்பான்களை நீக்கு</string>
+    <string name="kinno_library_no_filter_matches">இந்த வடிப்பான்களுக்குப் பொருந்தும் தலைப்புகள் எதுவும் இல்லை.</string>
+    <string name="search_best_match">மிகவும் பொருத்தமான முடிவு</string>
+    <string name="home_empty_no_sources_title">உள்ளடக்க மூலங்கள் எதுவும் இல்லை</string>
+    <string name="player_switch_to_mpv">வேறொரு பிளேயரை (MPV) முயற்சிக்கவும்</string>
+</resources>

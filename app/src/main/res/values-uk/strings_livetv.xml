@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Усі ваші канали в одному місці</string>
+    <string name="livetv_empty_body">Додайте список відтворення або підключіть свого телепровайдера, щоб почати перегляд. Телепрограма з’явиться, якщо джерело містить дані про розклад.</string>
+    <string name="livetv_add_source">Додати джерело</string>
+    <string name="livetv_skipped_entries">Записи без адреси для відтворення · %1$d</string>
+    <string name="livetv_partial_playlist">Деякі записи списку не мають адреси для відтворення. Відкрийте джерела, щоб переглянути подробиці.</string>
+</resources>

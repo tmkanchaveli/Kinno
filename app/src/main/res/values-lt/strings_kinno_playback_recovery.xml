@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Bandomas atsarginis šaltinis…</string>
+    <string name="player_source_waiting">Paleidimas iš šio šaltinio užtrunka ilgiau nei įprastai.</string>
+    <string name="player_keep_waiting">Palaukti ilgiau</string>
+    <string name="player_try_another_source">Bandyti kitą šaltinį</string>
+    <string name="stream_backups_title">Atsarginiai šaltiniai</string>
+    <string name="stream_hold_ok_for_backups">Palaikykite nuspaudę OK</string>
+    <string name="stream_play_backup">Leisti iš atsarginio šaltinio</string>
+    <string name="stream_play_numbered_backup">Leisti iš atsarginio šaltinio Nr. %1$d</string>
+    <string name="nav_show_live_tv">Rodyti tiesioginės TV kortelę</string>
+    <string name="nav_show_live_tv_subtitle">Įtraukti tiesioginę TV į šio profilio naršymo juostą.</string>
+    <string name="nav_show_sports">Rodyti sporto kortelę</string>
+    <string name="nav_show_sports_subtitle">Įtraukti sportą į šio profilio naršymo juostą.</string>
+    <string name="kinno_choose_source">Pasirinkti šaltinį</string>
+    <string name="kinno_discover_in_search">Atraskite paieškoje</string>
+    <string name="kinno_discover_in_search_hint">Naršykite katalogus paieškos ekrane.</string>
+    <string name="kinno_more_settings">Daugiau nustatymų</string>
+    <string name="kinno_more_settings_hint">Pasirinkite, kuriuos nustatymus rodyti.</string>
+    <string name="kinno_all_settings_sections">Rodyti visas nustatymų skiltis</string>
+    <string name="kinno_all_settings_sections_hint">Jei yra, įtraukti išdėstymą, profilius, bendrą žiūrėjimą, peržiūrų sekimą ir informaciją apie programą.</string>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d atsarginis šaltinis</item>
+        <item quantity="few">%d atsarginiai šaltiniai</item>
+        <item quantity="many">%d atsarginio šaltinio</item>
+        <item quantity="other">%d atsarginių šaltinių</item>
+    </plurals>
+    <string name="kinno_library_filters">Filtrai</string>
+    <string name="kinno_library_filters_active">Filtrai (%1$d)</string>
+    <string name="kinno_library_clear_filters">Išvalyti filtrus</string>
+    <string name="kinno_library_no_filter_matches">Nė vienas kūrinys neatitinka šių filtrų.</string>
+    <string name="search_best_match">Geriausia atitiktis</string>
+    <string name="home_empty_no_sources_title">Nėra turinio šaltinių</string>
+    <string name="web_manage_addons_title">Tvarkyti papildinius</string>
+    <string name="player_switch_to_mpv">Išbandyti kitą leistuvą (MPV)</string>
+    <string name="stream_info_filename">Failo pavadinimas</string>
+    <string name="cd_stream_info">Srauto informacija</string>
+    <string name="player_error_unsupported_format">Jūsų įrenginys gali nepalaikyti šio srauto formato. Išbandykite kitą šaltinį. [%1$s]</string>
+</resources>

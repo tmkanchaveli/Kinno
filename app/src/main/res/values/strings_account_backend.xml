@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_backend_unavailable_title">Account sign-in unavailable</string>
+    <string name="account_backend_unavailable_body">You can continue with local profiles, add-ons and your library. Account sign-in and cloud sync need a configured server.</string>
+    <string name="account_backend_server_hint">To connect your server, open the server menu in the upper corner.</string>
+</resources>

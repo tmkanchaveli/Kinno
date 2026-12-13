@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">כל הערוצים שלך במקום אחד</string>
+    <string name="livetv_empty_body">כדי להתחיל לצפות, אפשר להוסיף רשימת השמעה או לחבר ספק טלוויזיה. מדריך התוכניות יוצג אם המקור כולל נתוני שידורים.</string>
+    <string name="livetv_add_source">הוספת מקור</string>
+    <string name="livetv_skipped_entries">פריטים ללא כתובת לניגון · %1$d</string>
+    <string name="livetv_partial_playlist">לחלק מהפריטים ברשימה אין כתובת לניגון. לפרטים נוספים אפשר לפתוח את רשימת המקורות.</string>
+</resources>

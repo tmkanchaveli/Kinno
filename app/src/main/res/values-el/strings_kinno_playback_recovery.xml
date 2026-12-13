@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Δοκιμή εφεδρικής πηγής…</string>
+    <string name="player_source_waiting">Αυτή η πηγή αργεί να ξεκινήσει.</string>
+    <string name="player_keep_waiting">Συνέχιση αναμονής</string>
+    <string name="player_try_another_source">Δοκιμή άλλης πηγής</string>
+    <string name="stream_backups_title">Εφεδρικές πηγές</string>
+    <string name="stream_hold_ok_for_backups">Κρατήστε πατημένο το OK</string>
+    <string name="stream_play_backup">Αναπαραγωγή από εφεδρική πηγή</string>
+    <string name="stream_play_numbered_backup">Αναπαραγωγή από την εφεδρική πηγή %1$d</string>
+    <string name="nav_show_live_tv">Εμφάνιση καρτέλας ζωντανής τηλεόρασης</string>
+    <string name="nav_show_live_tv_subtitle">Προσθέτει τη ζωντανή τηλεόραση στην πλοήγηση αυτού του προφίλ.</string>
+    <string name="nav_show_sports">Εμφάνιση καρτέλας αθλητικών</string>
+    <string name="nav_show_sports_subtitle">Προσθέτει τα αθλητικά στην πλοήγηση αυτού του προφίλ.</string>
+    <string name="kinno_choose_source">Επιλογή πηγής</string>
+    <string name="kinno_discover_in_search">Ανακάλυψη στην Αναζήτηση</string>
+    <string name="kinno_discover_in_search_hint">Περιηγηθείτε στους καταλόγους από την οθόνη αναζήτησης.</string>
+    <string name="kinno_more_settings">Περισσότερες ρυθμίσεις</string>
+    <string name="kinno_more_settings_hint">Επιλέξτε ποιες ρυθμίσεις θα εμφανίζονται.</string>
+    <string name="kinno_all_settings_sections">Εμφάνιση όλων των ενοτήτων ρυθμίσεων</string>
+    <string name="kinno_all_settings_sections_hint">Συμπεριλαμβάνονται η διάταξη, τα προφίλ, η ομαδική προβολή, η καταγραφή προβολών και οι πληροφορίες εφαρμογής, όταν είναι διαθέσιμα.</string>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d εφεδρική πηγή</item>
+        <item quantity="other">%d εφεδρικές πηγές</item>
+    </plurals>
+    <string name="kinno_library_filters">Φίλτρα</string>
+    <string name="kinno_library_filters_active">Φίλτρα (%1$d)</string>
+    <string name="kinno_library_clear_filters">Εκκαθάριση φίλτρων</string>
+    <string name="kinno_library_no_filter_matches">Κανένας τίτλος δεν αντιστοιχεί σε αυτά τα φίλτρα.</string>
+    <string name="search_best_match">Καλύτερη αντιστοίχιση</string>
+</resources>

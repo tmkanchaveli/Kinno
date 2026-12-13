@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Изпробване на резервен източник…</string>
+    <string name="player_source_waiting">Стартирането на този източник отнема повече време от обикновено.</string>
+    <string name="player_keep_waiting">Продължи да чакаш</string>
+    <string name="player_try_another_source">Опитай друг източник</string>
+    <string name="stream_backups_title">Резервни източници</string>
+    <string name="stream_hold_ok_for_backups">Задръж OK</string>
+    <string name="stream_play_backup">Пусни резервен източник</string>
+    <string name="stream_play_numbered_backup">Пусни резервен източник %1$d</string>
+    <string name="nav_show_live_tv">Показване на раздела „Телевизия на живо“</string>
+    <string name="nav_show_live_tv_subtitle">Включва телевизията на живо в навигацията на този профил.</string>
+    <string name="nav_show_sports">Показване на раздела „Спорт“</string>
+    <string name="nav_show_sports_subtitle">Включва спорта в навигацията на този профил.</string>
+    <string name="kinno_choose_source">Избор на източник</string>
+    <string name="kinno_discover_in_search">Откриване чрез търсенето</string>
+    <string name="kinno_discover_in_search_hint">Разглеждайте каталозите от екрана за търсене.</string>
+    <string name="kinno_more_settings">Още настройки</string>
+    <string name="kinno_more_settings_hint">Изберете кои настройки да се показват.</string>
+    <string name="kinno_all_settings_sections">Показване на всички раздели с настройки</string>
+    <string name="kinno_all_settings_sections_hint">Включва оформлението, профилите, груповото гледане, проследяването и информацията за приложението, когато са налични.</string>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d резервен източник</item>
+        <item quantity="other">%d резервни източника</item>
+    </plurals>
+    <string name="kinno_library_filters">Филтри</string>
+    <string name="kinno_library_filters_active">Филтри (%1$d)</string>
+    <string name="kinno_library_clear_filters">Изчисти филтрите</string>
+    <string name="kinno_library_no_filter_matches">Няма заглавия, които отговарят на тези филтри.</string>
+    <string name="search_best_match">Най-добро съвпадение</string>
+    <string name="home_empty_no_sources_title">Няма източници на съдържание</string>
+</resources>

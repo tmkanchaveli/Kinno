@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_customize_title">Настроить главную</string>
+    <string name="home_customize_subtitle">Выберите ряды и вкладки для этого профиля. Первым всегда будет ряд «Продолжить просмотр». Настройки каталогов дополнений сохранятся.</string>
+    <string name="home_customize_entry_subtitle">Показ, скрытие и порядок каталогов Kinno, телеканалов и жанров</string>
+    <string name="home_customize_rows">Ряды на главной</string>
+    <string name="home_customize_networks">Телеканалы</string>
+    <string name="home_customize_genres">Жанры</string>
+    <string name="home_customize_reset">Восстановить настройки по умолчанию</string>
+    <string name="home_customize_hide">Скрыть</string>
+    <string name="home_customize_show">Показать</string>
+    <string name="home_customize_save_failed">Не удалось сохранить выбор. Повторите попытку в текущем профиле.</string>
+    <string name="home_customize_empty">На главной нет рядов. Выберите их в разделе «Настройки → Интерфейс → Настроить главную».</string>
+</resources>

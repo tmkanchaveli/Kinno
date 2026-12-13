@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Vaši kanali na jednom mjestu</string>
+    <string name="livetv_empty_body">Dodajte listu za reprodukciju ili povežite svog TV operatera da biste gledali kanale. Programski vodič prikazuje se ako ga izvor sadrži.</string>
+    <string name="livetv_add_source">Dodaj izvor</string>
+    <string name="livetv_skipped_entries">Stavke bez adrese za reprodukciju · %1$d</string>
+    <string name="livetv_partial_playlist">Neke stavke liste nemaju adresu za reprodukciju. Otvorite izvore za detalje.</string>
+</resources>

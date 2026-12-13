@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">आपके सभी चैनल एक जगह</string>
+    <string name="livetv_empty_body">देखना शुरू करने के लिए प्लेलिस्ट जोड़ें या अपनी टीवी सेवा कनेक्ट करें। अगर स्रोत में कार्यक्रमों की जानकारी है, तो कार्यक्रम गाइड भी दिखेगी।</string>
+    <string name="livetv_add_source">स्रोत जोड़ें</string>
+    <string name="livetv_skipped_entries">चलाने योग्य पता न होने वाली प्रविष्टियाँ · %1$d</string>
+    <string name="livetv_partial_playlist">प्लेलिस्ट की कुछ प्रविष्टियों में चलाने योग्य पता नहीं है। विवरण के लिए स्रोत खोलें।</string>
+</resources>

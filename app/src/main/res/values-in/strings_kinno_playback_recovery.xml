@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Mencoba sumber cadangan…</string>
+    <string name="player_source_waiting">Sumber ini memerlukan waktu lebih lama untuk mulai diputar.</string>
+    <string name="player_keep_waiting">Terus tunggu</string>
+    <string name="player_try_another_source">Coba sumber lain</string>
+    <string name="stream_backups_title">Sumber cadangan</string>
+    <string name="stream_hold_ok_for_backups">Tekan lama OK</string>
+    <string name="stream_play_backup">Putar dari sumber cadangan</string>
+    <string name="stream_play_numbered_backup">Putar dari sumber cadangan %1$d</string>
+    <string name="nav_show_live_tv">Tampilkan tab TV Langsung</string>
+    <string name="nav_show_live_tv_subtitle">Sertakan TV Langsung di navigasi profil ini.</string>
+    <string name="nav_show_sports">Tampilkan tab Olahraga</string>
+    <string name="nav_show_sports_subtitle">Sertakan Olahraga di navigasi profil ini.</string>
+    <string name="kinno_choose_source">Pilih sumber</string>
+    <string name="kinno_discover_in_search">Jelajahi lewat Pencarian</string>
+    <string name="kinno_discover_in_search_hint">Jelajahi katalog dari layar pencarian.</string>
+    <string name="kinno_more_settings">Setelan lainnya</string>
+    <string name="kinno_more_settings_hint">Pilih setelan yang ingin ditampilkan.</string>
+    <string name="kinno_all_settings_sections">Tampilkan semua bagian setelan</string>
+    <string name="kinno_all_settings_sections_hint">Sertakan tata letak, profil, nonton bareng, pelacakan, dan informasi aplikasi jika tersedia.</string>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <plurals name="stream_backups">
+        <item quantity="other">%d sumber cadangan</item>
+    </plurals>
+    <string name="kinno_library_filters">Filter</string>
+    <string name="kinno_library_filters_active">Filter (%1$d)</string>
+    <string name="kinno_library_clear_filters">Hapus filter</string>
+    <string name="kinno_library_no_filter_matches">Tidak ada judul yang cocok dengan filter ini.</string>
+    <string name="search_best_match">Hasil paling relevan</string>
+    <string name="home_empty_no_sources_title">Tidak ada sumber konten</string>
+    <string name="player_switch_to_mpv">Coba pemutar lain (MPV)</string>
+</resources>

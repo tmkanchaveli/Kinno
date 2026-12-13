@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Összes csatornája egy helyen</string>
+    <string name="livetv_empty_body">A tévézéshez adjon hozzá egy lejátszási listát, vagy csatlakoztassa tévészolgáltatóját. A műsorújság akkor jelenik meg, ha a forrás tartalmaz műsoradatokat.</string>
+    <string name="livetv_add_source">Forrás hozzáadása</string>
+    <string name="livetv_skipped_entries">Lejátszási cím nélküli bejegyzések · %1$d</string>
+    <string name="livetv_partial_playlist">A lista egyes bejegyzéseihez nincs lejátszási cím. A részletek a forrásoknál találhatók.</string>
+</resources>

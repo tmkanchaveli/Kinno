@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kinno vector reconstruction v1. Source: sibling SVG; see VECTOR-PROVENANCE.md. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="182.4dp" android:height="65dp" android:viewportWidth="1824" android:viewportHeight="650">
+  <group android:translateX="-160" android:translateY="-68">
+    <path android:name="upper-fold-panel" android:pathData="M397 271 685 79C703 66 717 72 717 93V243C717 293 699 325 654 355L568 412 383 298Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear" android:startX="562" android:startY="128" android:endX="556" android:endY="398">
+          <item android:offset="0" android:color="#C72D00" />
+          <item android:offset=".49" android:color="#FF5900" />
+          <item android:offset="1" android:color="#FFB900" />
+        </gradient>
+      </aapt:attr>
+    </path>
+    <path android:name="lower-fold-panel" android:pathData="M381 520 568 401 654 453C697 480 717 517 717 569V690C717 713 704 724 686 711Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear" android:startX="533" android:startY="437" android:endX="642" android:endY="703">
+          <item android:offset="0" android:color="#F04A00" />
+          <item android:offset=".45" android:color="#FF6200" />
+          <item android:offset="1" android:color="#C62E00" />
+        </gradient>
+      </aapt:attr>
+    </path>
+    <path android:name="folded-stem" android:pathData="M274 88C302 69 329 74 352 86 382 102 398 129 398 163V270L378 306 382 521 274 608C251 627 224 630 202 616 176 600 165 574 165 542V237C165 194 177 163 205 138 225 121 251 103 274 88Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear" android:startX="181" android:startY="180" android:endX="351" android:endY="233">
+          <item android:offset="0" android:color="#FFD006" />
+          <item android:offset=".46" android:color="#FF9F00" />
+          <item android:offset="1" android:color="#FF6500" />
+        </gradient>
+      </aapt:attr>
+    </path>
+    <path android:name="play-inset" android:pathData="M350 293C350 264 376 249 399 263L572 369C589 379 590 398 572 410L402 514C377 531 350 517 350 488Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear" android:startX="443" android:startY="277" android:endX="443" android:endY="519">
+          <item android:offset="0" android:color="#FAF5EC" />
+          <item android:offset=".55" android:color="#F9EDDC" />
+          <item android:offset="1" android:color="#FBD5AC" />
+        </gradient>
+      </aapt:attr>
+    </path>
+    <path android:name="letter-k" android:fillColor="#F8F0E0" android:pathData="M841 195H875Q894 195 894 215V387L974 305Q986 293 999 293H1050Q1070 293 1058 309L957 412 1073 530Q1086 544 1067 544H1010Q998 544 988 533L894 438V524Q894 544 875 544H841Q822 544 822 524V215Q822 195 841 195Z" />
+    <path android:name="letter-i-dot" android:fillColor="#F8F0E0" android:pathData="M1133 192C1156 192 1175 211 1175 234S1156 276 1133 276 1091 257 1091 234 1110 192 1133 192Z" />
+    <path android:name="letter-i-stem" android:fillColor="#F8F0E0" android:pathData="M1117 294H1148Q1168 294 1168 314V524Q1168 544 1148 544H1117Q1098 544 1098 524V314Q1098 294 1117 294Z" />
+    <path android:name="letter-n-first" android:fillColor="#F8F0E0" android:pathData="M1194 412C1194 339 1246 287 1314 287S1433 338 1433 412V524Q1433 544 1413 544H1384Q1364 544 1364 524V412C1364 375 1345 352 1314 352S1263 375 1263 412V524Q1263 544 1243 544H1214Q1194 544 1194 524Z" />
+    <path android:name="letter-n-second" android:fillColor="#F8F0E0" android:pathData="M1458 412C1458 339 1510 287 1578 287S1697 338 1697 412V524Q1697 544 1677 544H1648Q1628 544 1628 524V412C1628 375 1609 352 1578 352S1527 375 1527 412V524Q1527 544 1507 544H1478Q1458 544 1458 524Z" />
+    <path android:name="letter-o" android:fillColor="#F8F0E0" android:pathData="M1846 287C1770 287 1715 344 1715 420S1770 554 1846 554 1978 497 1978 420 1922 287 1846 287ZM1846 352C1885 352 1913 380 1913 420S1885 488 1846 488 1779 460 1779 420 1807 352 1846 352Z" android:fillType="evenOdd" />
+  </group>
+</vector>

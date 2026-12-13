@@ -1,0 +1,25 @@
+<!-- Source: https://upload.wikimedia.org/wikipedia/commons/3/34/AMC_logo_2019.svg
+     Original SHA-256: cce77d3e5921b0a73647beeb616d4b09710b8dc5991bb68edd3e2a7966921b1a
+     Monochrome mark adapted to #FFFFFF for the dark TV surface; geometry unchanged. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="313.34dp"
+    android:height="176.04dp"
+    android:viewportWidth="313.34"
+    android:viewportHeight="176.04">
+  <path
+      android:pathData="m72.15,48.35c-25.29,0 -33.04,15.96 -33.04,24.79l17.45,0c0.59,-4.67 4.94,-10.03 16.18,-10.03 11.45,0 15.93,7.2 15.93,16.3l-8.51,0c-28.42,0 -44.46,7.88 -44.46,25.36 0,12.49 12.3,23.6 28.27,23.6 10.06,0 20.91,-4.79 24.64,-7.84l0.26,5.82l16.9,0l0,-42.99c0,-21.65 -8.64,-35.02 -33.63,-35.02zM82.72,93.04l5.64,0l0,4.3c0,8.97 -8.27,15.62 -20.84,15.62 -7.67,0 -13.58,-2.28 -13.58,-7.67 0,-7.43 5.33,-12.25 28.77,-12.25z"
+      android:fillColor="#FFFFFF"
+      android:strokeColor="#00000000"/>
+  <path
+      android:pathData="M115.7,126.36L115.7,49.99l27.28,0l14.12,55.48 14.13,-55.48l27.26,0L198.49,126.36L180.69,126.36L180.69,71.35l-15.53,55.01l-16.39,0l-15.39,-54.89l0,54.89z"
+      android:fillColor="#FFFFFF"
+      android:strokeColor="#00000000"/>
+  <path
+      android:pathData="m262.06,97.71l17.36,0c-2.57,14.44 -15.51,30.7 -35.86,30.7 -25.64,0 -36.9,-22.43 -36.9,-39.84 0,-23.6 14.74,-40.16 36.76,-40.16 19.34,0 32.92,14.19 35.77,30.61l-17.05,0c-1.99,-6.32 -8.1,-14.85 -18.72,-14.85 -11.97,0 -20.12,12.04 -20.12,24.03 0,14.4 9.71,24.35 20.08,24.35 9.48,0 16.41,-7.43 18.68,-14.85z"
+      android:fillColor="#FFFFFF"
+      android:strokeColor="#00000000"/>
+  <path
+      android:pathData="m0,0l0,1.33 0,174.72L313.34,176.04L313.34,0ZM2.65,2.65L310.69,2.65L310.69,173.39L2.65,173.39Z"
+      android:fillColor="#FFFFFF"
+      android:strokeColor="#00000000"/>
+</vector>

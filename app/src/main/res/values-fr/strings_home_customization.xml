@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_customize_title">Personnaliser l’accueil</string>
+    <string name="home_customize_subtitle">Choisissez les rangées et les onglets de ce profil. « Continuer à regarder » reste en tête. Les catalogues des extensions conservent leurs réglages.</string>
+    <string name="home_customize_entry_subtitle">Affichez, masquez ou réorganisez les catalogues, chaînes et genres de Kinno</string>
+    <string name="home_customize_rows">Rangées de l’accueil</string>
+    <string name="home_customize_networks">Chaînes</string>
+    <string name="home_customize_genres">Genres</string>
+    <string name="home_customize_reset">Rétablir les réglages par défaut</string>
+    <string name="home_customize_hide">Masquer</string>
+    <string name="home_customize_show">Afficher</string>
+    <string name="home_customize_save_failed">Impossible d’enregistrer ces choix. Réessayez dans le profil actuel.</string>
+    <string name="home_customize_empty">Aucune rangée n’est affichée. Choisissez-en dans Paramètres → Disposition → Personnaliser l’accueil.</string>
+</resources>

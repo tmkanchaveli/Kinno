@@ -1,0 +1,106 @@
+name: Kinno TV release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Sign and publish this version as the latest release for Downloader
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kinno-tv-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Read stable version
+        id: version
+        shell: bash
+        run: |
+          version=$(sed -nE 's/^[[:space:]]*versionName[[:space:]]*=[[:space:]]*"([^"]+)".*$/\1/p' app/build.gradle.kts)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Expected one stable versionName"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Test and build the public release
+        run: ./gradlew -PkinnoPublic=true :app:testFullDebugUnitTest :app:lintFullDebug :app:assembleFullRelease
+      - name: Test navigation and player focus on Android TV
+        timeout-minutes: 25
+        env:
+          ORG_GRADLE_PROJECT_kinnoPublic: 'true'
+        run: bash scripts/ci-tv-smoke.sh
+      - uses: actions/upload-artifact@v7
+        if: inputs.publish
+        with:
+          name: unsigned-kinno
+          path: app/build/outputs/apk/full/release/app-full-universal-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    if: inputs.publish && github.repository == 'tmkanchaveli/Kinno' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      # No checkout or Gradle invocation on the signing runner.
+      - uses: actions/download-artifact@v8
+        with:
+          name: unsigned-kinno
+      - name: Check release tag and package
+        shell: bash
+        run: |
+          existing=$(git ls-remote --tags --refs "https://github.com/$GITHUB_REPOSITORY.git" "refs/tags/v$VERSION")
+          [[ -z "$existing" ]] || { echo "Tag v$VERSION already exists"; exit 1; }
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;36.0.0'
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          "$tools/aapt" dump badging app-full-universal-release-unsigned.apk > badging.txt
+          grep -F "package: name='app.nuviofork.tv'" badging.txt | grep -F "versionName='$VERSION'"
+          if grep -q '^application-debuggable' badging.txt; then exit 1; fi
+          "$tools/zipalign" -c 4 app-full-universal-release-unsigned.apk
+      - name: Sign the universal APK
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.NUVIO_RELEASE_KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.NUVIO_RELEASE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.NUVIO_RELEASE_KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.NUVIO_RELEASE_STORE_PASSWORD }}
+        run: |
+          : "${KEYSTORE_BASE64:?}" "${KEY_ALIAS:?}" "${KEY_PASSWORD:?}" "${STORE_PASSWORD:?}"
+          umask 077
+          keystore=$(mktemp "$RUNNER_TEMP/kinno.XXXXXX")
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks "$keystore" \
+            --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --out Kinno.apk app-full-universal-release-unsigned.apk
+      - name: Verify signature and calculate checksum
+        shell: bash
+        run: |
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs Kinno.apk | tee signature.txt
+          if grep -qi 'CN=Android Debug' signature.txt; then exit 1; fi
+          sha256sum Kinno.apk > Kinno.apk.sha256
+      - name: Publish the stable Downloader link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" Kinno.apk Kinno.apk.sha256 \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+            --title "Kinno TV $VERSION" \
+            --notes "Downloader: https://github.com/$GITHUB_REPOSITORY/releases/latest/download/Kinno.apk"

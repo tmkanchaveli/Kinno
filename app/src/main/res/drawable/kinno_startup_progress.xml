@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="304dp" android:height="14dp" android:viewportWidth="304" android:viewportHeight="14">
+            <path android:pathData="M7,0.52 H297 A6.48,6.48 0,0 1,297,13.48 H7 A6.48,6.48 0,0 1,7,0.52 Z"
+                android:fillColor="#11FFFFFF" android:strokeColor="#26FFFFFF" android:strokeWidth="1.05"/>
+            <group android:name="fill" android:pivotX="3.36" android:scaleX="0.63">
+                <path android:pathData="M7,-6.72 H297 A13.72,13.72 0,0 1,297,20.72 H7 A13.72,13.72 0,0 1,7,-6.72 Z" android:fillColor="#09FFAF6B"/>
+                <path android:pathData="M7,-3.36 H297 A10.36,10.36 0,0 1,297,17.36 H7 A10.36,10.36 0,0 1,7,-3.36 Z" android:fillColor="#09FFAF6B"/>
+                <path android:pathData="M7,0 H297 A7,7 0,0 1,297,14 H7 A7,7 0,0 1,7,0 Z" android:fillColor="#09FFAF6B"/>
+                <path android:pathData="M7,3.36 H297 A3.64,3.64 0,0 1,297,10.64 H7 A3.64,3.64 0,0 1,7,3.36 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="347" android:endY="0"
+                            android:startColor="#FFFFF9EF" android:endColor="#FFFFE3BA"/>
+                    </aapt:attr>
+                </path>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="fill">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="3200" android:repeatCount="infinite" android:interpolator="@android:interpolator/linear">
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0.63"/>
+                    <keyframe android:fraction="0.25" android:value="0.81" android:interpolator="@android:interpolator/decelerate_quad"/>
+                    <keyframe android:fraction="0.5" android:value="0.63" android:interpolator="@android:interpolator/accelerate_quad"/>
+                    <keyframe android:fraction="0.75" android:value="0.45" android:interpolator="@android:interpolator/decelerate_quad"/>
+                    <keyframe android:fraction="1" android:value="0.63" android:interpolator="@android:interpolator/accelerate_quad"/>
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+</animated-vector>

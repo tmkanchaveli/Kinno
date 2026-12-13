@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Vaši kanali na enem mestu</string>
+    <string name="livetv_empty_body">Za začetek gledanja dodajte seznam predvajanja ali povežite ponudnika televizije. Programski vodič se prikaže, če vir vsebuje podatke o sporedu.</string>
+    <string name="livetv_add_source">Dodaj vir</string>
+    <string name="livetv_skipped_entries">Vnosi brez naslova za predvajanje · %1$d</string>
+    <string name="livetv_partial_playlist">Nekateri vnosi na seznamu nimajo naslova za predvajanje. Za podrobnosti odprite vire.</string>
+</resources>

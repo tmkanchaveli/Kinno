@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Twoje kanały w jednym miejscu</string>
+    <string name="livetv_empty_body">Aby zacząć oglądać, dodaj listę odtwarzania lub połącz się ze swoim dostawcą telewizji. Przewodnik po programach pojawi się, jeśli źródło zawiera dane o ramówce.</string>
+    <string name="livetv_add_source">Dodaj źródło</string>
+    <string name="livetv_skipped_entries">Pozycje bez adresu odtwarzania · %1$d</string>
+    <string name="livetv_partial_playlist">Niektóre pozycje listy nie mają adresu odtwarzania. Szczegóły znajdziesz w źródłach.</string>
+</resources>

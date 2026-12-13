@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_customize_title">Personalizar Inicio</string>
+    <string name="home_customize_subtitle">Elige las filas y pestañas de este perfil. «Seguir viendo» permanece en primer lugar. Los catálogos de complementos conservan su configuración.</string>
+    <string name="home_customize_entry_subtitle">Muestra, oculta y reordena los catálogos, cadenas y géneros de Kinno</string>
+    <string name="home_customize_rows">Filas de Inicio</string>
+    <string name="home_customize_networks">Cadenas</string>
+    <string name="home_customize_genres">Géneros</string>
+    <string name="home_customize_reset">Restaurar los valores predeterminados</string>
+    <string name="home_customize_hide">Ocultar</string>
+    <string name="home_customize_show">Mostrar</string>
+    <string name="home_customize_save_failed">No se ha podido guardar la selección. Vuelve a intentarlo en el perfil actual.</string>
+    <string name="home_customize_empty">No se muestra ninguna fila en Inicio. Elige las filas en Configuración → Diseño → Personalizar Inicio.</string>
+</resources>

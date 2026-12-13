@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Localized Now label, followed by a clock time in the viewer's locale. -->
+    <string name="programme_timeline_now_time" translatable="false">%1$s %2$s</string>
+</resources>

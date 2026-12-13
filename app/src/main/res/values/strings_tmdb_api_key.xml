@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tmdb_api_key_title">TMDB API key</string>
+    <string name="tmdb_api_key_subtitle">Browse networks and use your TMDB metadata on this device.</string>
+    <string name="tmdb_api_key_loading">Loading…</string>
+    <string name="tmdb_api_key_needs_attention">Needs attention</string>
+    <string name="tmdb_api_key_saved">Saved</string>
+    <string name="tmdb_api_key_app_configured">App configured</string>
+    <string name="tmdb_api_key_not_set">Not set</string>
+    <string name="tmdb_api_key_storage_error">The saved key could not be read. Replace or remove it to try again.</string>
+    <string name="tmdb_api_key_help">Enter the API key from your TMDB account settings. It is stored securely on this device.</string>
+    <string name="tmdb_api_key_replace_help">A key is saved. Enter a new API key to replace it, or remove the saved key.</string>
+    <string name="tmdb_api_key_placeholder">API key</string>
+    <string name="tmdb_api_key_invalid">Enter the 32-character API key, rather than the longer read-access token.</string>
+    <string name="tmdb_api_key_save_failed">The key could not be saved. Try again.</string>
+    <string name="tmdb_api_key_clear">Remove key</string>
+    <string name="tmdb_api_key_saving">Saving…</string>
+    <string name="tmdb_api_key_save">Save key</string>
+</resources>

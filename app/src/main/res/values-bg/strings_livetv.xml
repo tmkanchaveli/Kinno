@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Вашите канали на едно място</string>
+    <string name="livetv_empty_body">Добавете плейлист или свържете своя телевизионен оператор, за да започнете да гледате. Програмният справочник се показва, ако източникът съдържа данни за него.</string>
+    <string name="livetv_add_source">Добавяне на източник</string>
+    <string name="livetv_skipped_entries">Записи без адрес за възпроизвеждане · %1$d</string>
+    <string name="livetv_partial_playlist">Някои записи в плейлиста нямат адрес за възпроизвеждане. Отворете източниците за подробности.</string>
+</resources>

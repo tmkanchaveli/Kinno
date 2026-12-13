@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Skúša sa náhradný zdroj…</string>
+    <string name="player_source_waiting">Spustenie tohto zdroja trvá dlhšie.</string>
+    <string name="player_keep_waiting">Počkať ďalej</string>
+    <string name="player_try_another_source">Skúsiť iný zdroj</string>
+    <string name="stream_backups_title">Náhradné zdroje</string>
+    <string name="stream_hold_ok_for_backups">Podržte OK</string>
+    <string name="stream_play_backup">Prehrať náhradný zdroj</string>
+    <string name="stream_play_numbered_backup">Prehrať náhradný zdroj %1$d</string>
+    <string name="nav_show_live_tv">Zobraziť kartu Živé TV</string>
+    <string name="nav_show_live_tv_subtitle">Zahrnúť živé televízne vysielanie do navigácie tohto profilu.</string>
+    <string name="nav_show_sports">Zobraziť kartu Šport</string>
+    <string name="nav_show_sports_subtitle">Zahrnúť šport do navigácie tohto profilu.</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d náhradný zdroj</item>
+        <item quantity="few">%d náhradné zdroje</item>
+        <item quantity="many">%d náhradného zdroja</item>
+        <item quantity="other">%d náhradných zdrojov</item>
+    </plurals>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <string name="kinno_choose_source">Vybrať zdroj</string>
+    <string name="kinno_discover_in_search">Objavovať vo vyhľadávaní</string>
+    <string name="kinno_discover_in_search_hint">Prehliadajte katalógy na obrazovke vyhľadávania.</string>
+    <string name="kinno_more_settings">Ďalšie nastavenia</string>
+    <string name="kinno_more_settings_hint">Vyberte, ktoré nastavenia sa majú zobraziť.</string>
+    <string name="kinno_all_settings_sections">Zobraziť všetky sekcie nastavení</string>
+    <string name="kinno_all_settings_sections_hint">Ak sú k dispozícii, zahrnú sa rozloženie, profily, spoločné sledovanie, evidencia sledovania a informácie o aplikácii.</string>
+    <string name="kinno_library_filters">Filtre</string>
+    <string name="kinno_library_filters_active">Filtre (%1$d)</string>
+    <string name="kinno_library_clear_filters">Vymazať filtre</string>
+    <string name="kinno_library_no_filter_matches">Týmto filtrom nezodpovedá žiadny titul.</string>
+    <string name="search_best_match">Najlepšia zhoda</string>
+</resources>

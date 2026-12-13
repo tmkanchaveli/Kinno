@@ -1,0 +1,49 @@
+name: PR Full Debug Build
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-full-debug-build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  full-debug-build:
+    name: Build fullDebug APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Test and build fullDebug APK
+        run: ./gradlew -PkinnoPublic=true :app:testFullDebugUnitTest :app:lintFullDebug :app:assembleFullDebug --stacktrace
+
+      - name: Test navigation and player focus on Android TV
+        timeout-minutes: 25
+        env:
+          ORG_GRADLE_PROJECT_kinnoPublic: 'true'
+        run: bash scripts/ci-tv-smoke.sh
+
+      - name: Upload fullDebug APK
+        uses: actions/upload-artifact@v7
+        with:
+          path: app/build/outputs/apk/full/debug/app-full-universal-debug.apk
+          archive: false
+          if-no-files-found: error
+          retention-days: 7

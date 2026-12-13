@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Isprobavanje pričuvnog izvora…</string>
+    <string name="player_source_waiting">Pokretanje ovog izvora traje dulje nego inače.</string>
+    <string name="player_keep_waiting">Nastavi čekati</string>
+    <string name="player_try_another_source">Isprobaj drugi izvor</string>
+    <string name="stream_backups_title">Pričuvni izvori</string>
+    <string name="stream_hold_ok_for_backups">Držite tipku OK</string>
+    <string name="stream_play_backup">Pokreni pričuvni izvor</string>
+    <string name="stream_play_numbered_backup">Pokreni pričuvni izvor %1$d</string>
+    <string name="nav_show_live_tv">Prikaži karticu TV uživo</string>
+    <string name="nav_show_live_tv_subtitle">Uključi TV uživo u navigaciju ovog profila.</string>
+    <string name="nav_show_sports">Prikaži karticu Sport</string>
+    <string name="nav_show_sports_subtitle">Uključi sport u navigaciju ovog profila.</string>
+    <string name="kinno_choose_source">Odaberi izvor</string>
+    <string name="kinno_discover_in_search">Istraživanje putem pretraživanja</string>
+    <string name="kinno_discover_in_search_hint">Pregledajte kataloge na zaslonu za pretraživanje.</string>
+    <string name="kinno_more_settings">Dodatne postavke</string>
+    <string name="kinno_more_settings_hint">Odaberite postavke koje želite prikazati.</string>
+    <string name="kinno_all_settings_sections">Prikaži sve odjeljke postavki</string>
+    <string name="kinno_all_settings_sections_hint">Uključi raspored, profile, zajedničko gledanje, praćenje i informacije o aplikaciji ako su dostupni.</string>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d pričuvni izvor</item>
+        <item quantity="few">%d pričuvna izvora</item>
+        <item quantity="other">%d pričuvnih izvora</item>
+    </plurals>
+    <string name="kinno_library_filters">Filtri</string>
+    <string name="kinno_library_filters_active">Filtri (%1$d)</string>
+    <string name="kinno_library_clear_filters">Ukloni filtre</string>
+    <string name="kinno_library_no_filter_matches">Nijedan naslov ne odgovara ovim filtrima.</string>
+    <string name="search_best_match">Najbolje podudaranje</string>
+    <string name="home_empty_no_sources_title">Nema izvora sadržaja</string>
+</resources>

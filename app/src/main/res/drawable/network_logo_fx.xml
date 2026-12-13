@@ -1,0 +1,12 @@
+<!-- Source: https://upload.wikimedia.org/wikipedia/commons/4/4d/FX_International_logo.svg
+     Original SHA-256: ce978e0cd3b18ec4e8c4191f8e22d137b32acc5c60155a6c9843f3281245fbbb
+     Monochrome mark adapted to #FFFFFF for the dark TV surface; geometry unchanged. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="1000dp"
+    android:height="596.8dp"
+    android:viewportWidth="1000"
+    android:viewportHeight="596.8">
+  <path
+      android:pathData="M762.8,0l-72.8,133.1l-74.6,-133.1l-235.8,0l0.1,0.1l-379.7,0l0,596.7l207.8,0l0,-194.1l202.4,0l0,-162.6l-202.4,0l0,-72l285.1,0l79.1,117.4l-191.5,311.2l234.8,0l74.6,-141l73.7,141l235.4,0l-189.6,-311.6l190.6,-285.1z"
+      android:fillColor="#FFFFFF"/>
+</vector>

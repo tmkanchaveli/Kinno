@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Essai d’une source de secours…</string>
+    <string name="player_source_waiting">Cette source met plus de temps à démarrer.</string>
+    <string name="player_keep_waiting">Continuer à attendre</string>
+    <string name="player_try_another_source">Essayer une autre source</string>
+    <string name="stream_backups_title">Sources de secours</string>
+    <string name="stream_hold_ok_for_backups">Maintenir OK</string>
+    <string name="stream_play_backup">Lire la source de secours</string>
+    <string name="stream_play_numbered_backup">Lire la source de secours %1$d</string>
+    <string name="nav_show_live_tv">Afficher l’onglet TV en direct</string>
+    <string name="nav_show_live_tv_subtitle">Inclut la TV en direct dans la navigation de ce profil.</string>
+    <string name="nav_show_sports">Afficher l’onglet Sports</string>
+    <string name="nav_show_sports_subtitle">Inclut les sports dans la navigation de ce profil.</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d source de secours</item>
+        <item quantity="many">%d sources de secours</item>
+        <item quantity="other">%d sources de secours</item>
+    </plurals>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <string name="kinno_choose_source">Choisir une source</string>
+    <string name="kinno_discover_in_search">Découvrir dans la recherche</string>
+    <string name="kinno_discover_in_search_hint">Parcourez les catalogues depuis l’écran de recherche.</string>
+    <string name="kinno_more_settings">Plus de réglages</string>
+    <string name="kinno_more_settings_hint">Choisissez les réglages à afficher.</string>
+    <string name="kinno_all_settings_sections">Afficher toutes les rubriques des réglages</string>
+    <string name="kinno_all_settings_sections_hint">Inclut la disposition, les profils, les séances de visionnage en groupe, le suivi et les informations sur l’application, selon leur disponibilité.</string>
+    <string name="kinno_library_filters">Filtres</string>
+    <string name="kinno_library_filters_active">Filtres (%1$d)</string>
+    <string name="kinno_library_clear_filters">Effacer les filtres</string>
+    <string name="kinno_library_no_filter_matches">Aucun titre ne correspond à ces filtres.</string>
+    <string name="search_best_match">Meilleur résultat</string>
+</resources>

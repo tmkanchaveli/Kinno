@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_sports">Спорт</string>
+    <string name="home_browse_all">Все</string>
+    <string name="home_browse_movies">Фильмы</string>
+    <string name="home_browse_series">Сериалы</string>
+    <string name="home_category_empty">В этой категории пока нет фильмов и сериалов</string>
+</resources>

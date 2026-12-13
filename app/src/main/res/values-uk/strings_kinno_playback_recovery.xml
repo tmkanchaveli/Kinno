@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Спроба відкрити резервне джерело…</string>
+    <string name="player_source_waiting">Запуск цього джерела триває довше.</string>
+    <string name="player_keep_waiting">Чекати далі</string>
+    <string name="player_try_another_source">Спробувати інше джерело</string>
+    <string name="stream_backups_title">Резервні джерела</string>
+    <string name="stream_hold_ok_for_backups">Утримуйте OK</string>
+    <string name="stream_play_backup">Відтворити з резервного джерела</string>
+    <string name="stream_play_numbered_backup">Відтворити з резервного джерела %1$d</string>
+    <string name="nav_show_live_tv">Показувати вкладку «Прямий ефір»</string>
+    <string name="nav_show_live_tv_subtitle">Додати прямий ефір до навігації цього профілю.</string>
+    <string name="nav_show_sports">Показувати вкладку «Спорт»</string>
+    <string name="nav_show_sports_subtitle">Додати спорт до навігації цього профілю.</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d резервне джерело</item>
+        <item quantity="few">%d резервні джерела</item>
+        <item quantity="many">%d резервних джерел</item>
+        <item quantity="other">%d резервного джерела</item>
+    </plurals>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <string name="kinno_choose_source">Вибрати джерело</string>
+    <string name="kinno_discover_in_search">Огляд у пошуку</string>
+    <string name="kinno_discover_in_search_hint">Переглядайте каталоги на екрані пошуку.</string>
+    <string name="kinno_more_settings">Додаткові налаштування</string>
+    <string name="kinno_more_settings_hint">Виберіть, які налаштування показувати.</string>
+    <string name="kinno_all_settings_sections">Показувати всі розділи налаштувань</string>
+    <string name="kinno_all_settings_sections_hint">Показувати доступні розділи оформлення, профілів, спільного перегляду, обліку переглядів та інформації про застосунок.</string>
+    <string name="kinno_library_filters">Фільтри</string>
+    <string name="kinno_library_filters_active">Фільтри (%1$d)</string>
+    <string name="kinno_library_clear_filters">Очистити фільтри</string>
+    <string name="kinno_library_no_filter_matches">Жодна назва не відповідає цим фільтрам.</string>
+    <string name="search_best_match">Найкращий збіг</string>
+    <string name="home_empty_no_sources_title">Немає джерел контенту</string>
+    <string name="player_switch_to_mpv">Спробувати інший програвач (MPV)</string>
+</resources>

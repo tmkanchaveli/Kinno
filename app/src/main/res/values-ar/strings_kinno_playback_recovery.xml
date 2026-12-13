@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">جارٍ تجربة مصدر بديل…</string>
+    <string name="player_source_waiting">يستغرق بدء التشغيل من هذا المصدر وقتًا أطول من المعتاد.</string>
+    <string name="player_keep_waiting">متابعة الانتظار</string>
+    <string name="player_try_another_source">تجربة مصدر آخر</string>
+    <string name="stream_backups_title">المصادر البديلة</string>
+    <string name="stream_hold_ok_for_backups">اضغط مطولًا على OK</string>
+    <string name="stream_play_backup">تشغيل المصدر البديل</string>
+    <string name="stream_play_numbered_backup">تشغيل المصدر البديل %1$d</string>
+    <string name="nav_show_live_tv">إظهار علامة تبويب البث المباشر</string>
+    <string name="nav_show_live_tv_subtitle">أضف البث المباشر إلى شريط التنقل في هذا الملف الشخصي.</string>
+    <string name="nav_show_sports">إظهار علامة تبويب الرياضة</string>
+    <string name="nav_show_sports_subtitle">أضف الرياضة إلى شريط التنقل في هذا الملف الشخصي.</string>
+    <string name="kinno_choose_source">اختيار المصدر</string>
+    <string name="kinno_discover_in_search">الاستكشاف من البحث</string>
+    <string name="kinno_discover_in_search_hint">تصفّح الكتالوجات من شاشة البحث.</string>
+    <string name="kinno_more_settings">إعدادات إضافية</string>
+    <string name="kinno_more_settings_hint">اختر الإعدادات التي تريد إظهارها.</string>
+    <string name="kinno_all_settings_sections">إظهار جميع أقسام الإعدادات</string>
+    <string name="kinno_all_settings_sections_hint">يشمل التخطيط والملفات الشخصية والمشاهدة الجماعية والتتبّع ومعلومات التطبيق عند توفّرها.</string>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <plurals name="stream_backups">
+        <item quantity="zero">المصادر البديلة: %d</item>
+        <item quantity="one">المصادر البديلة: %d</item>
+        <item quantity="two">المصادر البديلة: %d</item>
+        <item quantity="few">%d مصادر بديلة</item>
+        <item quantity="many">%d مصدرًا بديلًا</item>
+        <item quantity="other">المصادر البديلة: %d</item>
+    </plurals>
+    <string name="kinno_library_filters">عوامل التصفية</string>
+    <string name="kinno_library_filters_active">عوامل التصفية (%1$d)</string>
+    <string name="kinno_library_clear_filters">مسح عوامل التصفية</string>
+    <string name="kinno_library_no_filter_matches">لا توجد عناوين تطابق عوامل التصفية هذه.</string>
+    <string name="search_best_match">أفضل تطابق</string>
+    <string name="home_empty_no_sources_title">لا توجد مصادر للمحتوى</string>
+    <string name="player_switch_to_mpv">تجربة مشغّل آخر (MPV)</string>
+</resources>

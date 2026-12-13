@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <string name="kinno_choose_source">Choose source</string>
+    <string name="kinno_discover_in_search">Discover in Search</string>
+    <string name="kinno_discover_in_search_hint">Browse catalogs from the Search screen.</string>
+    <string name="kinno_more_settings">More settings</string>
+    <string name="kinno_more_settings_hint">Choose which settings to show.</string>
+    <string name="kinno_all_settings_sections">Show all settings sections</string>
+    <string name="kinno_all_settings_sections_hint">Include layout, profiles, watch party, tracking, and app information when available.</string>
+    <string name="kinno_library_filters">Filters</string>
+    <string name="kinno_library_filters_active">Filters (%1$d)</string>
+    <string name="kinno_library_clear_filters">Clear filters</string>
+    <string name="kinno_library_no_filter_matches">No titles match these filters</string>
+</resources>

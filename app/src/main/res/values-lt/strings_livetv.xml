@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Visi jūsų kanalai vienoje vietoje</string>
+    <string name="livetv_empty_body">Norėdami žiūrėti, pridėkite grojaraštį arba prijunkite savo televizijos tiekėją. Programų gidas bus rodomas, jei šaltinyje yra programų duomenų.</string>
+    <string name="livetv_add_source">Pridėti šaltinį</string>
+    <string name="livetv_skipped_entries">Įrašai be atkūrimo adreso · %1$d</string>
+    <string name="livetv_partial_playlist">Kai kurie grojaraščio įrašai neturi atkūrimo adreso. Išsamiau žr. šaltinių skiltyje.</string>
+</resources>

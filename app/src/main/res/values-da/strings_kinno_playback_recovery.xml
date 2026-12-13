@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Prøver en reservekilde…</string>
+    <string name="player_source_waiting">Denne kilde tager længere tid end normalt om at starte.</string>
+    <string name="player_keep_waiting">Vent lidt længere</string>
+    <string name="player_try_another_source">Prøv en anden kilde</string>
+    <string name="stream_backups_title">Reservekilder</string>
+    <string name="stream_hold_ok_for_backups">Hold OK nede</string>
+    <string name="stream_play_backup">Afspil fra reservekilde</string>
+    <string name="stream_play_numbered_backup">Afspil fra reservekilde %1$d</string>
+    <string name="nav_show_live_tv">Vis fanen Live-tv</string>
+    <string name="nav_show_live_tv_subtitle">Føj live-tv til navigationen for denne profil.</string>
+    <string name="nav_show_sports">Vis fanen Sport</string>
+    <string name="nav_show_sports_subtitle">Føj sport til navigationen for denne profil.</string>
+    <string name="kinno_choose_source">Vælg kilde</string>
+    <string name="kinno_discover_in_search">Gå på opdagelse i Søg</string>
+    <string name="kinno_discover_in_search_hint">Gennemse kataloger fra søgeskærmen.</string>
+    <string name="kinno_more_settings">Flere indstillinger</string>
+    <string name="kinno_more_settings_hint">Vælg, hvilke indstillinger der skal vises.</string>
+    <string name="kinno_all_settings_sections">Vis alle indstillingskategorier</string>
+    <string name="kinno_all_settings_sections_hint">Medtag layout, profiler, fælles visning, sporing og appoplysninger, når de er tilgængelige.</string>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d reservekilde</item>
+        <item quantity="other">%d reservekilder</item>
+    </plurals>
+    <string name="kinno_library_filters">Filtre</string>
+    <string name="kinno_library_filters_active">Filtre (%1$d)</string>
+    <string name="kinno_library_clear_filters">Ryd filtre</string>
+    <string name="kinno_library_no_filter_matches">Ingen titler matcher disse filtre.</string>
+    <string name="search_best_match">Bedste match</string>
+    <string name="home_empty_no_sources_title">Ingen indholdskilder</string>
+    <string name="player_switch_to_mpv">Prøv en anden afspiller (MPV)</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Preizkušanje nadomestnega vira…</string>
+    <string name="player_source_waiting">Zagon tega vira traja dlje.</string>
+    <string name="player_keep_waiting">Še počakaj</string>
+    <string name="player_try_another_source">Poskusi drug vir</string>
+    <string name="stream_backups_title">Nadomestni viri</string>
+    <string name="stream_hold_ok_for_backups">Pridrži OK</string>
+    <string name="stream_play_backup">Predvajaj nadomestni vir</string>
+    <string name="stream_play_numbered_backup">Predvajaj nadomestni vir %1$d</string>
+    <string name="nav_show_live_tv">Pokaži zavihek TV v živo</string>
+    <string name="nav_show_live_tv_subtitle">Vključi TV v živo v navigacijo tega profila.</string>
+    <string name="nav_show_sports">Pokaži zavihek Šport</string>
+    <string name="nav_show_sports_subtitle">Vključi šport v navigacijo tega profila.</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d nadomestni vir</item>
+        <item quantity="two">%d nadomestna vira</item>
+        <item quantity="few">%d nadomestni viri</item>
+        <item quantity="other">%d nadomestnih virov</item>
+    </plurals>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <string name="kinno_choose_source">Izberi vir</string>
+    <string name="kinno_discover_in_search">Raziskuj v iskanju</string>
+    <string name="kinno_discover_in_search_hint">Brskaj po katalogih na zaslonu za iskanje.</string>
+    <string name="kinno_more_settings">Več nastavitev</string>
+    <string name="kinno_more_settings_hint">Izberi nastavitve, ki naj bodo prikazane.</string>
+    <string name="kinno_all_settings_sections">Pokaži vse razdelke nastavitev</string>
+    <string name="kinno_all_settings_sections_hint">Vključi postavitev, profile, skupinski ogled, beleženje ogledov in informacije o aplikaciji, kadar so na voljo.</string>
+    <string name="kinno_library_filters">Filtri</string>
+    <string name="kinno_library_filters_active">Filtri (%1$d)</string>
+    <string name="kinno_library_clear_filters">Počisti filtre</string>
+    <string name="kinno_library_no_filter_matches">Noben naslov se ne ujema s temi filtri.</string>
+    <string name="search_best_match">Najboljše ujemanje</string>
+    <string name="home_empty_no_sources_title">Ni virov vsebine</string>
+    <string name="player_switch_to_mpv">Poskusi z drugim predvajalnikom (MPV)</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">在這裡查看所有頻道</string>
+    <string name="livetv_empty_body">新增播放清單或連接電視服務業者，即可開始觀看。如果來源提供節目資料，也會顯示節目表。</string>
+    <string name="livetv_add_source">新增來源</string>
+    <string name="livetv_skipped_entries">沒有可播放位址的項目 · %1$d</string>
+    <string name="livetv_partial_playlist">播放清單中的部分項目沒有可播放的位址。請開啟來源查看詳情。</string>
+</resources>

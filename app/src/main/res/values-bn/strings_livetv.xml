@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">আপনার সব চ্যানেল এক জায়গায়</string>
+    <string name="livetv_empty_body">দেখা শুরু করতে একটি প্লেলিস্ট যোগ করুন বা আপনার টিভি পরিষেবা সংযুক্ত করুন। উৎসে অনুষ্ঠানসূচির তথ্য থাকলে তা এখানে দেখা যাবে।</string>
+    <string name="livetv_add_source">উৎস যোগ করুন</string>
+    <string name="livetv_skipped_entries">চালানোর উপযোগী ঠিকানা নেই এমন এন্ট্রি · %1$d</string>
+    <string name="livetv_partial_playlist">প্লেলিস্টের কিছু এন্ট্রিতে চালানোর উপযোগী ঠিকানা নেই। বিস্তারিত জানতে উৎসগুলি খুলুন।</string>
+</resources>

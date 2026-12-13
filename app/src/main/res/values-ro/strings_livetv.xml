@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Canalele tale într-un singur loc</string>
+    <string name="livetv_empty_body">Adaugă o listă de redare sau conectează furnizorul TV pentru a începe vizionarea. Ghidul de programe apare dacă sursa include date despre emisiuni.</string>
+    <string name="livetv_add_source">Adaugă sursă</string>
+    <string name="livetv_skipped_entries">Intrări fără adresă de redare · %1$d</string>
+    <string name="livetv_partial_playlist">Unele intrări din listă nu au adresă de redare. Deschide sursele pentru detalii.</string>
+</resources>

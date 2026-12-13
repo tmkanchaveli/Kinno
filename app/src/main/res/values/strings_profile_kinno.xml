@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kinno_profile_brand">Kinno</string>
+    <string name="kinno_profile_done">Done</string>
+    <string name="kinno_profile_primary">Primary</string>
+    <string name="kinno_profile_current">Current</string>
+    <string name="kinno_profile_protected">PIN protected</string>
+    <string name="kinno_profile_manage_single">Manage profile</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_sports">Deportes</string>
+    <string name="home_browse_all">Todo</string>
+    <string name="home_browse_movies">Películas</string>
+    <string name="home_browse_series">Series</string>
+    <string name="home_category_empty">Todavía no hay títulos en esta categoría</string>
+</resources>

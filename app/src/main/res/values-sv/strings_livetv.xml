@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Alla dina kanaler på ett ställe</string>
+    <string name="livetv_empty_body">Lägg till en spellista eller anslut din tv-leverantör för att börja titta. Programguiden visas om källan innehåller programdata.</string>
+    <string name="livetv_add_source">Lägg till källa</string>
+    <string name="livetv_skipped_entries">Poster utan uppspelningsadress · %1$d</string>
+    <string name="livetv_partial_playlist">Vissa poster i spellistan saknar uppspelningsadress. Öppna Källor för mer information.</string>
+</resources>

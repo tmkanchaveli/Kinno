@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">वैकल्पिक स्रोत आज़माया जा रहा है…</string>
+    <string name="player_source_waiting">यह स्रोत शुरू होने में सामान्य से अधिक समय ले रहा है।</string>
+    <string name="player_keep_waiting">और इंतज़ार करें</string>
+    <string name="player_try_another_source">दूसरा स्रोत आज़माएँ</string>
+    <string name="stream_backups_title">वैकल्पिक स्रोत</string>
+    <string name="stream_hold_ok_for_backups">OK दबाकर रखें</string>
+    <string name="stream_play_backup">वैकल्पिक स्रोत से चलाएँ</string>
+    <string name="stream_play_numbered_backup">वैकल्पिक स्रोत %1$d से चलाएँ</string>
+    <string name="nav_show_live_tv">लाइव टीवी टैब दिखाएँ</string>
+    <string name="nav_show_live_tv_subtitle">इस प्रोफ़ाइल के नेविगेशन में लाइव टीवी जोड़ें।</string>
+    <string name="nav_show_sports">खेल टैब दिखाएँ</string>
+    <string name="nav_show_sports_subtitle">इस प्रोफ़ाइल के नेविगेशन में खेल जोड़ें।</string>
+    <string name="kinno_choose_source">स्रोत चुनें</string>
+    <string name="kinno_discover_in_search">खोज में डिस्कवर</string>
+    <string name="kinno_discover_in_search_hint">खोज स्क्रीन से कैटलॉग ब्राउज़ करें।</string>
+    <string name="kinno_more_settings">और सेटिंग्स</string>
+    <string name="kinno_more_settings_hint">चुनें कि कौन सी सेटिंग्स दिखानी हैं।</string>
+    <string name="kinno_all_settings_sections">सेटिंग्स के सभी अनुभाग दिखाएँ</string>
+    <string name="kinno_all_settings_sections_hint">उपलब्ध होने पर लेआउट, प्रोफ़ाइल, वॉच पार्टी, ट्रैकिंग और ऐप की जानकारी शामिल करें।</string>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d वैकल्पिक स्रोत</item>
+        <item quantity="other">%d वैकल्पिक स्रोत</item>
+    </plurals>
+    <string name="kinno_library_filters">फ़िल्टर</string>
+    <string name="kinno_library_filters_active">फ़िल्टर (%1$d)</string>
+    <string name="kinno_library_clear_filters">फ़िल्टर हटाएँ</string>
+    <string name="kinno_library_no_filter_matches">इन फ़िल्टर से मेल खाता कोई शीर्षक नहीं मिला।</string>
+    <string name="search_best_match">सबसे सटीक नतीजा</string>
+    <string name="home_empty_no_sources_title">सामग्री के लिए कोई स्रोत नहीं है</string>
+    <string name="web_manage_addons_title">ऐड-ऑन प्रबंधित करें</string>
+    <string name="player_switch_to_mpv">दूसरा प्लेयर (MPV) आज़माएँ</string>
+    <string name="stream_info_filename">फ़ाइल का नाम</string>
+    <string name="cd_stream_info">स्ट्रीम की जानकारी</string>
+    <string name="player_error_unsupported_format">हो सकता है कि आपका डिवाइस इस स्ट्रीम के फ़ॉर्मैट को सपोर्ट न करे। कोई दूसरा स्रोत आज़माएँ। [%1$s]</string>
+</resources>

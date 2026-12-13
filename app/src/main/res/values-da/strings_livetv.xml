@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Dine kanaler samlet ét sted</string>
+    <string name="livetv_empty_body">Tilføj en afspilningsliste, eller tilslut din tv-udbyder for at se tv. Programguiden vises, hvis din kilde indeholder programdata.</string>
+    <string name="livetv_add_source">Tilføj kilde</string>
+    <string name="livetv_skipped_entries">Poster uden en afspilningsadresse · %1$d</string>
+    <string name="livetv_partial_playlist">Nogle poster på listen mangler en afspilningsadresse. Åbn Kilder for at se detaljer.</string>
+</resources>

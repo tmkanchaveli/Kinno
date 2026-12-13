@@ -1,0 +1,58 @@
+// Frozen incumbent shader from optimized SHA59991, before the interior fast path.
+uniform shader backdrop;
+
+uniform float2 resolution;
+uniform float density;
+uniform float outset;
+uniform float cornerRadius;
+layout(color) uniform half4 glassTint;
+
+float roundedDistance(float2 p) {
+    float2 halfSize = max((resolution * 0.5 - outset) / density, float2(0.5));
+    float radius = min(cornerRadius / density, min(halfSize.x, halfSize.y));
+    float2 q = abs(p - resolution * 0.5 / density) - halfSize + radius;
+    return length(max(q, float2(0.0))) + min(max(q.x, q.y), 0.0) - radius;
+}
+
+float lensHeight(float2 p) {
+    float width = min((resolution.y - 2.0 * outset) / density * 0.36, 18.0);
+    float t = clamp(-roundedDistance(p) / max(width, 1.0), 0.0, 1.0);
+    return sqrt(max(1.0 - (1.0 - t) * (1.0 - t), 0.0)) * 2.4;
+}
+
+half4 main(float2 position) {
+    float2 p = position / density;
+    float distance = roundedDistance(p);
+    float coverage = 1.0 - smoothstep(-0.6 / density, 0.6 / density, distance);
+    if (coverage <= 0.0) return half4(0.0);
+
+    float h = lensHeight(p);
+    float3 normal = normalize(float3(
+        h - lensHeight(p + float2(1.0, 0.0)),
+        h - lensHeight(p + float2(0.0, 1.0)), 1.0));
+    // A stationary optical lens: actual scene coordinates bend inward at its curved edge.
+    float2 bend = -normal.xy * (7.0 + h) * density;
+    float2 sampleAt = clamp(position + bend, float2(0.5), resolution - 0.5);
+    half4 scene = backdrop.eval(sampleAt);
+    float fresnel = clamp((1.0 - normal.z) * 4.0, 0.0, 1.0);
+    float2 separation = normal.xy * 0.55 * density;
+    half red = backdrop.eval(clamp(sampleAt + separation, float2(0.5), resolution - 0.5)).r;
+    half blue = backdrop.eval(clamp(sampleAt - separation, float2(0.5), resolution - 0.5)).b;
+    half3 refracted = half3(red, scene.g, blue);
+
+    float3 view = float3(0.0, 0.0, 1.0);
+    float keyLight = pow(max(dot(reflect(-normalize(float3(-0.45, -0.8, 0.85)), normal), view), 0.0), 70.0);
+    float lowerLight = pow(max(dot(reflect(-normalize(float3(0.6, 0.75, 0.7)), normal), view), 0.0), 22.0) * 0.3;
+    float rim = 1.0 - smoothstep(0.0, 1.25, -distance);
+    float curvedBand = 1.0 - smoothstep(5.0, 9.0, -distance);
+    float directionalBevel = max(dot(normal.xy, normalize(float2(-0.45, -0.8))), 0.0);
+    float reflection = clamp((keyLight * 0.85 + lowerLight * 0.65) * curvedBand
+        + rim * (0.12 + fresnel * 0.24 + directionalBevel * 0.30), 0.0, 0.68);
+    // Preserve scene hue/detail but compress bright captures behind small ivory labels.
+    // White becomes ~0.385 before tint; the bright optical reflection stays at the rim.
+    half peak = max(refracted.r, max(refracted.g, refracted.b));
+    half3 transmitted = refracted / (half(1.0) + peak * half(1.6));
+    half3 material = mix(transmitted, glassTint.rgb, glassTint.a);
+    material = mix(material, half3(1.0, 0.97, 0.91), half(reflection));
+    return half4(material * half(coverage), half(coverage));
+}

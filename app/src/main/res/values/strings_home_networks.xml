@@ -1,0 +1,10 @@
+<resources>
+    <string name="home_networks_title">On your networks</string>
+    <string name="home_networks_view_all">Browse Networks</string>
+    <string name="home_networks_setup">Add your TMDB API key to browse shows by network.</string>
+    <string name="home_networks_settings">Set up TMDB</string>
+    <string name="home_networks_loading">Loading shows…</string>
+    <string name="home_networks_empty">No shows are available for this network right now.</string>
+    <string name="home_networks_error">Couldn’t load shows. Try again or check your TMDB key.</string>
+    <string name="home_networks_retry">Try again</string>
+</resources>

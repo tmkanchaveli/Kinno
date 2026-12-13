@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">قنواتك في مكان واحد</string>
+    <string name="livetv_empty_body">أضف قائمة تشغيل أو اربط حسابك لدى مزوّد التلفزيون لبدء المشاهدة. سيظهر دليل البرامج إذا كان المصدر يتضمن بيانات الدليل.</string>
+    <string name="livetv_add_source">إضافة مصدر</string>
+    <string name="livetv_skipped_entries">إدخالات بلا عنوان صالح للتشغيل · %1$d</string>
+    <string name="livetv_partial_playlist">تعذّر تشغيل بعض إدخالات القائمة لعدم وجود عنوان صالح. افتح المصادر للاطّلاع على التفاصيل.</string>
+</resources>

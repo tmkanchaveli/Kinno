@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Të gjitha kanalet në një vend</string>
+    <string name="livetv_empty_body">Shtoni një listë luajtjeje ose lidhni ofruesin tuaj televiziv për të filluar shikimin. Udhëzuesi i programeve shfaqet nëse burimi përmban të dhëna për orarin.</string>
+    <string name="livetv_add_source">Shto burim</string>
+    <string name="livetv_skipped_entries">Zëra pa adresë për luajtje · %1$d</string>
+    <string name="livetv_partial_playlist">Disa zëra të listës nuk kanë adresë për luajtje. Hapni burimet për hollësi.</string>
+</resources>

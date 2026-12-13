@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Semua saluran Anda di satu tempat</string>
+    <string name="livetv_empty_body">Tambahkan daftar putar atau hubungkan penyedia TV Anda untuk mulai menonton. Panduan acara muncul jika sumber Anda menyertakan data jadwal.</string>
+    <string name="livetv_add_source">Tambahkan sumber</string>
+    <string name="livetv_skipped_entries">Entri tanpa alamat pemutaran · %1$d</string>
+    <string name="livetv_partial_playlist">Beberapa entri daftar putar tidak memiliki alamat pemutaran. Buka Sumber untuk melihat detail.</string>
+</resources>

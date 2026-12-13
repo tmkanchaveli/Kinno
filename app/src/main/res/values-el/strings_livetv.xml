@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Όλα τα κανάλια σας σε ένα μέρος</string>
+    <string name="livetv_empty_body">Προσθέστε μια λίστα αναπαραγωγής ή συνδέστε τον πάροχο τηλεόρασής σας για να αρχίσετε να παρακολουθείτε. Ο οδηγός προγράμματος εμφανίζεται αν η πηγή περιλαμβάνει τα σχετικά δεδομένα.</string>
+    <string name="livetv_add_source">Προσθήκη πηγής</string>
+    <string name="livetv_skipped_entries">Καταχωρίσεις χωρίς διεύθυνση αναπαραγωγής · %1$d</string>
+    <string name="livetv_partial_playlist">Ορισμένες καταχωρίσεις της λίστας δεν έχουν διεύθυνση αναπαραγωγής. Ανοίξτε τις πηγές για λεπτομέρειες.</string>
+</resources>

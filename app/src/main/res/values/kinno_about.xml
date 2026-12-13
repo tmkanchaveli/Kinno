@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kinno_about_origin">An independent fork of Nuvio TV by Tapframe and contributors.</string>
+    <string name="kinno_about_scan">Scan with your phone to open or share this link.</string>
+</resources>

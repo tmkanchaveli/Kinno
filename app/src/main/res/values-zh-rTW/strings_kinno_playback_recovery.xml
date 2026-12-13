@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">正在嘗試備用播放來源…</string>
+    <string name="player_source_waiting">這個播放來源需要較久的時間才能開始播放。</string>
+    <string name="player_keep_waiting">繼續等待</string>
+    <string name="player_try_another_source">嘗試其他播放來源</string>
+    <string name="stream_backups_title">備用播放來源</string>
+    <string name="stream_hold_ok_for_backups">長按確定鍵</string>
+    <string name="stream_play_backup">播放備用來源</string>
+    <string name="stream_play_numbered_backup">播放備用來源 %1$d</string>
+    <string name="nav_show_live_tv">顯示電視直播分頁</string>
+    <string name="nav_show_live_tv_subtitle">在這個個人檔案的導覽列中顯示電視直播。</string>
+    <string name="nav_show_sports">顯示體育分頁</string>
+    <string name="nav_show_sports_subtitle">在這個個人檔案的導覽列中顯示體育。</string>
+    <plurals name="stream_backups">
+        <item quantity="other">%d 個備用來源</item>
+    </plurals>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <string name="kinno_choose_source">選擇播放來源</string>
+    <string name="kinno_discover_in_search">在搜尋中探索</string>
+    <string name="kinno_discover_in_search_hint">從搜尋畫面瀏覽內容目錄。</string>
+    <string name="kinno_more_settings">更多設定</string>
+    <string name="kinno_more_settings_hint">選擇要顯示的設定。</string>
+    <string name="kinno_all_settings_sections">顯示所有設定類別</string>
+    <string name="kinno_all_settings_sections_hint">顯示可用的版面配置、個人檔案、一起觀看、觀看紀錄及應用程式資訊等類別。</string>
+    <string name="kinno_library_filters">篩選</string>
+    <string name="kinno_library_filters_active">篩選 (%1$d)</string>
+    <string name="kinno_library_clear_filters">清除篩選條件</string>
+    <string name="kinno_library_no_filter_matches">沒有符合這些篩選條件的影片。</string>
+    <string name="search_best_match">最佳相符結果</string>
+    <string name="home_empty_no_sources_title">沒有內容來源</string>
+</resources>

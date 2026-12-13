@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Seus canais em um só lugar</string>
+    <string name="livetv_empty_body">Adicione uma playlist ou conecte sua operadora de TV para começar a assistir. O guia de programação aparece quando a fonte inclui os dados da programação.</string>
+    <string name="livetv_add_source">Adicionar fonte</string>
+    <string name="livetv_skipped_entries">Itens sem endereço de reprodução · %1$d</string>
+    <string name="livetv_partial_playlist">Alguns itens da playlist não têm um endereço de reprodução. Abra as fontes para ver os detalhes.</string>
+</resources>

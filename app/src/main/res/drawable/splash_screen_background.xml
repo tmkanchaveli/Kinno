@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/splash_background" />
+    <item android:width="@dimen/kinno_startup_wordmark_width"
+        android:height="@dimen/kinno_startup_wordmark_height" android:gravity="center"
+        android:drawable="@drawable/kinno_wordmark_vector" />
+</layer-list>

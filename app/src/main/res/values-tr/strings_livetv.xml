@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Tüm kanallarınız bir arada</string>
+    <string name="livetv_empty_body">İzlemeye başlamak için bir oynatma listesi ekleyin veya TV sağlayıcınızı bağlayın. Kaynak yayın akışı bilgilerini içeriyorsa program rehberi görünür.</string>
+    <string name="livetv_add_source">Kaynak ekle</string>
+    <string name="livetv_skipped_entries">Oynatma adresi olmayan kayıtlar · %1$d</string>
+    <string name="livetv_partial_playlist">Listedeki bazı kayıtların oynatma adresi yok. Ayrıntılar için kaynakları açın.</string>
+</resources>

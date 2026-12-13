@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_genres_title">Browse by genre</string>
+    <string name="home_genres_browse">Browse Genres</string>
+    <string name="home_genres_loading">Loading titles…</string>
+    <string name="home_genres_empty">No titles are available in this genre right now.</string>
+    <string name="home_genres_error">Couldn’t load all titles. Try again.</string>
+    <string name="home_curated_empty">No titles are available in this collection right now.</string>
+    <string name="home_curated_error">Couldn’t load this collection.</string>
+</resources>

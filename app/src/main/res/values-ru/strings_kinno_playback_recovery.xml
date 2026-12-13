@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Пробуем резервный источник…</string>
+    <string name="player_source_waiting">Для запуска этого источника требуется больше времени.</string>
+    <string name="player_keep_waiting">Подождать ещё</string>
+    <string name="player_try_another_source">Попробовать другой источник</string>
+    <string name="stream_backups_title">Резервные источники</string>
+    <string name="stream_hold_ok_for_backups">Удерживайте OK</string>
+    <string name="stream_play_backup">Открыть резервный источник</string>
+    <string name="stream_play_numbered_backup">Открыть резервный источник %1$d</string>
+    <string name="nav_show_live_tv">Показывать вкладку «Эфир»</string>
+    <string name="nav_show_live_tv_subtitle">Добавить «Эфир» в навигацию этого профиля.</string>
+    <string name="nav_show_sports">Показывать вкладку «Спорт»</string>
+    <string name="nav_show_sports_subtitle">Добавить «Спорт» в навигацию этого профиля.</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d резервный источник</item>
+        <item quantity="few">%d резервных источника</item>
+        <item quantity="many">%d резервных источников</item>
+        <item quantity="other">%d резервного источника</item>
+    </plurals>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <string name="kinno_choose_source">Выбрать источник</string>
+    <string name="kinno_discover_in_search">Обзор в поиске</string>
+    <string name="kinno_discover_in_search_hint">Просматривайте каталоги на экране поиска.</string>
+    <string name="kinno_more_settings">Дополнительные настройки</string>
+    <string name="kinno_more_settings_hint">Выберите, какие настройки показывать.</string>
+    <string name="kinno_all_settings_sections">Показывать все разделы настроек</string>
+    <string name="kinno_all_settings_sections_hint">Показывать доступные разделы интерфейса, профилей, совместного просмотра, учёта просмотров и сведений о приложении.</string>
+    <string name="kinno_library_filters">Фильтры</string>
+    <string name="kinno_library_filters_active">Фильтры (%1$d)</string>
+    <string name="kinno_library_clear_filters">Очистить фильтры</string>
+    <string name="kinno_library_no_filter_matches">Нет фильмов или сериалов, соответствующих этим фильтрам.</string>
+    <string name="search_best_match">Лучшее совпадение</string>
+    <string name="home_empty_no_sources_title">Нет источников контента</string>
+    <string name="player_switch_to_mpv">Попробовать другой плеер (MPV)</string>
+</resources>

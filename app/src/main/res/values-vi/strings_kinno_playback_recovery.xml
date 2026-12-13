@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Đang thử nguồn dự phòng…</string>
+    <string name="player_source_waiting">Nguồn này mất nhiều thời gian hơn để bắt đầu phát.</string>
+    <string name="player_keep_waiting">Tiếp tục chờ</string>
+    <string name="player_try_another_source">Thử nguồn khác</string>
+    <string name="stream_backups_title">Nguồn dự phòng</string>
+    <string name="stream_hold_ok_for_backups">Nhấn giữ OK</string>
+    <string name="stream_play_backup">Phát nguồn dự phòng</string>
+    <string name="stream_play_numbered_backup">Phát nguồn dự phòng %1$d</string>
+    <string name="nav_show_live_tv">Hiện thẻ TV trực tiếp</string>
+    <string name="nav_show_live_tv_subtitle">Thêm TV trực tiếp vào thanh điều hướng của hồ sơ này.</string>
+    <string name="nav_show_sports">Hiện thẻ Thể thao</string>
+    <string name="nav_show_sports_subtitle">Thêm Thể thao vào thanh điều hướng của hồ sơ này.</string>
+    <plurals name="stream_backups">
+        <item quantity="other">%d nguồn dự phòng</item>
+    </plurals>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <string name="kinno_choose_source">Chọn nguồn</string>
+    <string name="kinno_discover_in_search">Khám phá trong mục Tìm kiếm</string>
+    <string name="kinno_discover_in_search_hint">Duyệt danh mục từ màn hình tìm kiếm.</string>
+    <string name="kinno_more_settings">Cài đặt khác</string>
+    <string name="kinno_more_settings_hint">Chọn các cài đặt cần hiển thị.</string>
+    <string name="kinno_all_settings_sections">Hiện tất cả các mục cài đặt</string>
+    <string name="kinno_all_settings_sections_hint">Bao gồm bố cục, hồ sơ, xem chung, theo dõi nội dung đã xem và thông tin ứng dụng nếu có.</string>
+    <string name="kinno_library_filters">Bộ lọc</string>
+    <string name="kinno_library_filters_active">Bộ lọc (%1$d)</string>
+    <string name="kinno_library_clear_filters">Xóa bộ lọc</string>
+    <string name="kinno_library_no_filter_matches">Không có tựa phim nào khớp với các bộ lọc này.</string>
+    <string name="search_best_match">Kết quả phù hợp nhất</string>
+</resources>

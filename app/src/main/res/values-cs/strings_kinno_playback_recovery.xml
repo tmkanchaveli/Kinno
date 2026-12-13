@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Zkouší se záložní zdroj…</string>
+    <string name="player_source_waiting">Spuštění tohoto zdroje trvá déle než obvykle.</string>
+    <string name="player_keep_waiting">Počkat déle</string>
+    <string name="player_try_another_source">Zkusit jiný zdroj</string>
+    <string name="stream_backups_title">Záložní zdroje</string>
+    <string name="stream_hold_ok_for_backups">Podržte OK</string>
+    <string name="stream_play_backup">Přehrát ze záložního zdroje</string>
+    <string name="stream_play_numbered_backup">Přehrát ze záložního zdroje %1$d</string>
+    <string name="nav_show_live_tv">Zobrazit kartu Živé vysílání</string>
+    <string name="nav_show_live_tv_subtitle">Přidá živé vysílání do navigace tohoto profilu.</string>
+    <string name="nav_show_sports">Zobrazit kartu Sport</string>
+    <string name="nav_show_sports_subtitle">Přidá sport do navigace tohoto profilu.</string>
+    <string name="kinno_choose_source">Vybrat zdroj</string>
+    <string name="kinno_discover_in_search">Objevování ve vyhledávání</string>
+    <string name="kinno_discover_in_search_hint">Procházejte katalogy na obrazovce vyhledávání.</string>
+    <string name="kinno_more_settings">Další nastavení</string>
+    <string name="kinno_more_settings_hint">Vyberte, která nastavení zobrazit.</string>
+    <string name="kinno_all_settings_sections">Zobrazit všechny části nastavení</string>
+    <string name="kinno_all_settings_sections_hint">Zahrne rozvržení, profily, společné sledování, evidenci zhlédnutí a informace o aplikaci, pokud jsou dostupné.</string>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d záložní zdroj</item>
+        <item quantity="few">%d záložní zdroje</item>
+        <item quantity="many">%d záložního zdroje</item>
+        <item quantity="other">%d záložních zdrojů</item>
+    </plurals>
+    <string name="kinno_library_filters">Filtry</string>
+    <string name="kinno_library_filters_active">Filtry (%1$d)</string>
+    <string name="kinno_library_clear_filters">Vymazat filtry</string>
+    <string name="kinno_library_no_filter_matches">Těmto filtrům neodpovídají žádné tituly.</string>
+    <string name="search_best_match">Nejlepší shoda</string>
+    <string name="home_empty_no_sources_title">Žádné zdroje obsahu</string>
+    <string name="player_switch_to_mpv">Zkusit jiný přehrávač (MPV)</string>
+</resources>

@@ -1,0 +1,27 @@
+<resources>
+    <string name="sports_explore_without_interests">Browse all sports</string>
+    <string name="sports_following">Following</string>
+    <string name="sports_your_matchday">Your matchday</string>
+    <string name="sports_coming_up">Coming up</string>
+    <string name="sports_choose">Choose your sports</string>
+    <string name="sports_choose_hint">Follow Soccer, Formula 1 or UFC. Your choices are saved for this profile.</string>
+    <string name="sports_continue">Continue</string>
+    <string name="sports_edit">Edit interests</string>
+    <string name="sports_leagues">Soccer leagues</string>
+    <string name="sports_teams">Soccer teams</string>
+    <string name="sports_favorites_hint">Optional. Follow any selected league or team, or leave both empty for all recognised soccer.</string>
+    <string name="sports_team_search">Find a team</string>
+    <string name="sports_no_team">No team in the supported list matches that search.</string>
+    <string name="sports_loading">Loading your sports…</string>
+    <string name="sports_preferences_failed">Your sports choices could not be loaded.</string>
+    <string name="sports_save_failed">Your choices could not be saved. Try again.</string>
+    <string name="sports_sources_needed">Add a Live TV source with a programme guide to find upcoming sports.</string>
+    <string name="sports_from_guide">From your guide · next 48 hours</string>
+    <string name="sports_no_events">No matching events in the next 48 hours. Update your guide or edit your interests.</string>
+    <string name="sports_more_guide">More matches may be available in your full programme guide.</string>
+    <string name="sports_channels_to_check">Channels to check</string>
+    <string name="sports_channel_hint">These channels may carry your sports. The guide has not identified an event.</string>
+    <string name="sports_on_now">On now</string>
+    <string name="sports_upcoming">Upcoming</string>
+    <string name="sports_open_channel">Open channel</string>
+</resources>

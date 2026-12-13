@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Al je zenders op één plek</string>
+    <string name="livetv_empty_body">Voeg een afspeellijst toe of verbind je tv-aanbieder om te beginnen met kijken. De programmagids verschijnt als de bron programmagegevens bevat.</string>
+    <string name="livetv_add_source">Bron toevoegen</string>
+    <string name="livetv_skipped_entries">Items zonder afspeeladres · %1$d</string>
+    <string name="livetv_partial_playlist">Sommige items in de afspeellijst hebben geen afspeeladres. Open Bronnen voor meer informatie.</string>
+</resources>

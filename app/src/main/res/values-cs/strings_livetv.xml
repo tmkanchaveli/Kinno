@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Vaše kanály na jednom místě</string>
+    <string name="livetv_empty_body">Přidejte seznam kanálů nebo připojte svého poskytovatele televize a začněte sledovat. Programový průvodce se zobrazí, pokud zdroj obsahuje jeho data.</string>
+    <string name="livetv_add_source">Přidat zdroj</string>
+    <string name="livetv_skipped_entries">Položky bez adresy pro přehrávání · %1$d</string>
+    <string name="livetv_partial_playlist">Některé položky seznamu nemají adresu pro přehrávání. Podrobnosti najdete ve zdrojích.</string>
+</resources>

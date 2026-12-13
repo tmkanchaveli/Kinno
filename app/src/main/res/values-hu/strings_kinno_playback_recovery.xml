@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Tartalék forrás kipróbálása…</string>
+    <string name="player_source_waiting">A forrás lejátszása a szokásosnál lassabban indul.</string>
+    <string name="player_keep_waiting">Várakozás</string>
+    <string name="player_try_another_source">Másik forrás kipróbálása</string>
+    <string name="stream_backups_title">Tartalék források</string>
+    <string name="stream_hold_ok_for_backups">Tartsa nyomva az OK gombot</string>
+    <string name="stream_play_backup">Lejátszás tartalék forrásból</string>
+    <string name="stream_play_numbered_backup">Lejátszás a(z) %1$d. tartalék forrásból</string>
+    <string name="nav_show_live_tv">Az Élő TV lap megjelenítése</string>
+    <string name="nav_show_live_tv_subtitle">Az élő TV megjelenik a profil navigációs sávjában.</string>
+    <string name="nav_show_sports">A Sport lap megjelenítése</string>
+    <string name="nav_show_sports_subtitle">A sport megjelenik a profil navigációs sávjában.</string>
+    <string name="kinno_choose_source">Forrás kiválasztása</string>
+    <string name="kinno_discover_in_search">Felfedezés a Keresésben</string>
+    <string name="kinno_discover_in_search_hint">Böngéssze a katalógusokat a keresési képernyőn.</string>
+    <string name="kinno_more_settings">További beállítások</string>
+    <string name="kinno_more_settings_hint">Válassza ki a megjelenítendő beállításokat.</string>
+    <string name="kinno_all_settings_sections">Az összes beállítási kategória megjelenítése</string>
+    <string name="kinno_all_settings_sections_hint">Megjeleníti az elrendezést, a profilokat, a közös filmnézést, a követést és az alkalmazás adatait, ha elérhetők.</string>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d tartalék forrás</item>
+        <item quantity="other">%d tartalék forrás</item>
+    </plurals>
+    <string name="kinno_library_filters">Szűrők</string>
+    <string name="kinno_library_filters_active">Szűrők (%1$d)</string>
+    <string name="kinno_library_clear_filters">Szűrők törlése</string>
+    <string name="kinno_library_no_filter_matches">Nincs a szűrőknek megfelelő cím.</string>
+    <string name="search_best_match">Legjobb találat</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">מתבצע ניסיון להפעיל מקור חלופי…</string>
+    <string name="player_source_waiting">ההפעלה מהמקור הזה נמשכת זמן רב מהרגיל.</string>
+    <string name="player_keep_waiting">להמשיך להמתין</string>
+    <string name="player_try_another_source">לנסות מקור אחר</string>
+    <string name="stream_backups_title">מקורות חלופיים</string>
+    <string name="stream_hold_ok_for_backups">לחיצה ממושכת על OK</string>
+    <string name="stream_play_backup">הפעלה ממקור חלופי</string>
+    <string name="stream_play_numbered_backup">הפעלה ממקור חלופי %1$d</string>
+    <string name="nav_show_live_tv">הצגת הלשונית טלוויזיה בשידור חי</string>
+    <string name="nav_show_live_tv_subtitle">הוספת שידורי טלוויזיה חיים לניווט בפרופיל הזה.</string>
+    <string name="nav_show_sports">הצגת הלשונית ספורט</string>
+    <string name="nav_show_sports_subtitle">הוספת ספורט לניווט בפרופיל הזה.</string>
+    <string name="kinno_choose_source">בחירת מקור</string>
+    <string name="kinno_discover_in_search">גילוי דרך החיפוש</string>
+    <string name="kinno_discover_in_search_hint">אפשר לעיין בקטלוגים ממסך החיפוש.</string>
+    <string name="kinno_more_settings">הגדרות נוספות</string>
+    <string name="kinno_more_settings_hint">אפשר לבחור אילו הגדרות יוצגו.</string>
+    <string name="kinno_all_settings_sections">הצגת כל קטגוריות ההגדרות</string>
+    <string name="kinno_all_settings_sections_hint">כולל פריסה, פרופילים, צפייה משותפת, מעקב ומידע על האפליקציה, כשהם זמינים.</string>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d מקור חלופי</item>
+        <item quantity="two">%d מקורות חלופיים</item>
+        <item quantity="many">%d מקורות חלופיים</item>
+        <item quantity="other">%d מקורות חלופיים</item>
+    </plurals>
+    <string name="kinno_library_filters">מסננים</string>
+    <string name="kinno_library_filters_active">מסננים (%1$d)</string>
+    <string name="kinno_library_clear_filters">ניקוי המסננים</string>
+    <string name="kinno_library_no_filter_matches">אין כותרים שתואמים למסננים האלה.</string>
+    <string name="search_best_match">ההתאמה הטובה ביותר</string>
+</resources>

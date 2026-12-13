@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Provar reservkälla…</string>
+    <string name="player_source_waiting">Det tar längre tid att starta den här källan.</string>
+    <string name="player_keep_waiting">Fortsätt vänta</string>
+    <string name="player_try_another_source">Prova en annan källa</string>
+    <string name="stream_backups_title">Reservkällor</string>
+    <string name="stream_hold_ok_for_backups">Håll ned OK</string>
+    <string name="stream_play_backup">Spela upp reservkälla</string>
+    <string name="stream_play_numbered_backup">Spela upp reservkälla %1$d</string>
+    <string name="nav_show_live_tv">Visa fliken Live-TV</string>
+    <string name="nav_show_live_tv_subtitle">Visa Live-TV i profilens navigering.</string>
+    <string name="nav_show_sports">Visa fliken Sport</string>
+    <string name="nav_show_sports_subtitle">Visa Sport i profilens navigering.</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d reservkälla</item>
+        <item quantity="other">%d reservkällor</item>
+    </plurals>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <string name="kinno_choose_source">Välj källa</string>
+    <string name="kinno_discover_in_search">Upptäck i Sök</string>
+    <string name="kinno_discover_in_search_hint">Bläddra bland katalogerna på sökskärmen.</string>
+    <string name="kinno_more_settings">Fler inställningar</string>
+    <string name="kinno_more_settings_hint">Välj vilka inställningar som ska visas.</string>
+    <string name="kinno_all_settings_sections">Visa alla inställningsavsnitt</string>
+    <string name="kinno_all_settings_sections_hint">Visar även layout, profiler, gemensam visning, visningshistorik och appinformation när de är tillgängliga.</string>
+    <string name="kinno_library_filters">Filter</string>
+    <string name="kinno_library_filters_active">Filter (%1$d)</string>
+    <string name="kinno_library_clear_filters">Rensa filter</string>
+    <string name="kinno_library_no_filter_matches">Inga titlar matchar de här filtren.</string>
+    <string name="search_best_match">Bästa träff</string>
+    <string name="home_empty_no_sources_title">Inga innehållskällor</string>
+    <string name="player_switch_to_mpv">Prova en annan spelare (MPV)</string>
+    <string name="player_error_unsupported_format">Din enhet kanske inte stöder formatet som den här strömmen använder. Prova en annan källa. [%1$s]</string>
+</resources>

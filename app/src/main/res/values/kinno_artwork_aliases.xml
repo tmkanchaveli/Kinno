@@ -1,0 +1,20 @@
+<resources>
+    <!-- Older installations can have any one of the original launcher components enabled. -->
+    <item name="ic_launcher_arctic_blue" type="mipmap">@mipmap/ic_launcher</item>
+    <item name="ic_launcher_copper" type="mipmap">@mipmap/ic_launcher</item>
+    <item name="ic_launcher_emerald" type="mipmap">@mipmap/ic_launcher</item>
+    <item name="ic_launcher_graphite" type="mipmap">@mipmap/ic_launcher</item>
+    <item name="ic_launcher_rose_gold" type="mipmap">@mipmap/ic_launcher</item>
+
+    <item name="banner_arctic_blue" type="mipmap">@mipmap/banner</item>
+    <item name="banner_copper" type="mipmap">@mipmap/banner</item>
+    <item name="banner_emerald" type="mipmap">@mipmap/banner</item>
+    <item name="banner_graphite" type="mipmap">@mipmap/banner</item>
+    <item name="banner_rose_gold" type="mipmap">@mipmap/banner</item>
+
+    <item name="app_logo_wordmark_arctic_blue" type="drawable">@drawable/app_logo_wordmark</item>
+    <item name="app_logo_wordmark_gold" type="drawable">@drawable/app_logo_wordmark</item>
+    <item name="app_logo_wordmark_graphite" type="drawable">@drawable/app_logo_wordmark</item>
+    <item name="app_logo_wordmark_jade" type="drawable">@drawable/app_logo_wordmark</item>
+    <item name="app_logo_wordmark_rose_gold" type="drawable">@drawable/app_logo_wordmark</item>
+</resources>

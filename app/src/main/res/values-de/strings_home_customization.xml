@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_customize_title">Startseite anpassen</string>
+    <string name="home_customize_subtitle">Wähle die Reihen und Tabs für dieses Profil. „Weiterschauen“ bleibt an erster Stelle. Für Add-on-Kataloge gelten weiterhin die bisherigen Einstellungen.</string>
+    <string name="home_customize_entry_subtitle">Kinno-Kataloge, TV-Anbieter und Genres einblenden, ausblenden und umsortieren</string>
+    <string name="home_customize_rows">Reihen auf der Startseite</string>
+    <string name="home_customize_networks">TV-Anbieter</string>
+    <string name="home_customize_genres">Genres</string>
+    <string name="home_customize_reset">Standardeinstellungen wiederherstellen</string>
+    <string name="home_customize_hide">Ausblenden</string>
+    <string name="home_customize_show">Einblenden</string>
+    <string name="home_customize_save_failed">Die Auswahl konnte nicht gespeichert werden. Versuche es im aktuellen Profil erneut.</string>
+    <string name="home_customize_empty">Auf der Startseite sind keine Reihen eingeblendet. Wähle Reihen unter Optionen → Layout → Startseite anpassen.</string>
+</resources>

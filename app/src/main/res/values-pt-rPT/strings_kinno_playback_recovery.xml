@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">A tentar uma fonte alternativa…</string>
+    <string name="player_source_waiting">Esta fonte está a demorar mais a iniciar.</string>
+    <string name="player_keep_waiting">Continuar a aguardar</string>
+    <string name="player_try_another_source">Tentar outra fonte</string>
+    <string name="stream_backups_title">Fontes alternativas</string>
+    <string name="stream_hold_ok_for_backups">Mantenha OK premido</string>
+    <string name="stream_play_backup">Reproduzir fonte alternativa</string>
+    <string name="stream_play_numbered_backup">Reproduzir fonte alternativa %1$d</string>
+    <string name="nav_show_live_tv">Mostrar separador TV em direto</string>
+    <string name="nav_show_live_tv_subtitle">Inclui a TV em direto na navegação deste perfil.</string>
+    <string name="nav_show_sports">Mostrar separador Desporto</string>
+    <string name="nav_show_sports_subtitle">Inclui o Desporto na navegação deste perfil.</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d fonte alternativa</item>
+        <item quantity="many">%d fontes alternativas</item>
+        <item quantity="other">%d fontes alternativas</item>
+    </plurals>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <string name="kinno_choose_source">Escolher fonte</string>
+    <string name="kinno_discover_in_search">Explorar na pesquisa</string>
+    <string name="kinno_discover_in_search_hint">Explore os catálogos no ecrã de pesquisa.</string>
+    <string name="kinno_more_settings">Mais definições</string>
+    <string name="kinno_more_settings_hint">Escolha as definições a mostrar.</string>
+    <string name="kinno_all_settings_sections">Mostrar todas as secções das definições</string>
+    <string name="kinno_all_settings_sections_hint">Inclui disposição, perfis, sessões em grupo, acompanhamento e informações da aplicação, quando disponíveis.</string>
+    <string name="kinno_library_filters">Filtros</string>
+    <string name="kinno_library_filters_active">Filtros (%1$d)</string>
+    <string name="kinno_library_clear_filters">Limpar filtros</string>
+    <string name="kinno_library_no_filter_matches">Nenhum título corresponde a estes filtros.</string>
+    <string name="search_best_match">Melhor correspondência</string>
+    <string name="home_empty_no_sources_title">Sem fontes de conteúdo</string>
+    <string name="player_switch_to_mpv">Experimentar outro leitor (MPV)</string>
+</resources>

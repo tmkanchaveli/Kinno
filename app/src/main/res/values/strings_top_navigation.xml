@@ -1,0 +1,11 @@
+<resources>
+    <string name="nav_sports">Sports</string>
+    <string name="nav_show_live_tv">Show Live TV tab</string>
+    <string name="nav_show_live_tv_subtitle">Include Live TV in this profile’s navigation.</string>
+    <string name="nav_show_sports">Show Sports tab</string>
+    <string name="nav_show_sports_subtitle">Include Sports in this profile’s navigation.</string>
+    <string name="home_browse_all">All</string>
+    <string name="home_browse_movies">Movies</string>
+    <string name="home_browse_series">TV Shows</string>
+    <string name="home_category_empty">No titles in this category yet</string>
+</resources>

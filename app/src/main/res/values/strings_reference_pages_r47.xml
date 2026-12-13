@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kinno_livetv_options">Options</string>
+    <string name="kinno_livetv_details">Details</string>
+    <string name="kinno_livetv_now_on_tv">Now on TV</string>
+    <string name="kinno_livetv_next_on_tv">Next on TV</string>
+    <string name="kinno_livetv_all_day">All day</string>
+    <string name="kinno_livetv_no_description">No programme description is available.</string>
+    <string name="kinno_livetv_later">Later</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Se încearcă o sursă de rezervă…</string>
+    <string name="player_source_waiting">Pornirea acestei surse durează mai mult.</string>
+    <string name="player_keep_waiting">Continuă să aștepți</string>
+    <string name="player_try_another_source">Încearcă altă sursă</string>
+    <string name="stream_backups_title">Surse de rezervă</string>
+    <string name="stream_hold_ok_for_backups">Ține apăsat OK</string>
+    <string name="stream_play_backup">Redă sursa de rezervă</string>
+    <string name="stream_play_numbered_backup">Redă sursa de rezervă %1$d</string>
+    <string name="nav_show_live_tv">Afișează fila TV în direct</string>
+    <string name="nav_show_live_tv_subtitle">Include TV în direct în navigarea acestui profil.</string>
+    <string name="nav_show_sports">Afișează fila Sport</string>
+    <string name="nav_show_sports_subtitle">Include Sport în navigarea acestui profil.</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d sursă de rezervă</item>
+        <item quantity="few">%d surse de rezervă</item>
+        <item quantity="other">%d de surse de rezervă</item>
+    </plurals>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <string name="kinno_choose_source">Alege sursa</string>
+    <string name="kinno_discover_in_search">Descoperă în Căutare</string>
+    <string name="kinno_discover_in_search_hint">Răsfoiește cataloagele din ecranul de căutare.</string>
+    <string name="kinno_more_settings">Mai multe setări</string>
+    <string name="kinno_more_settings_hint">Alege setările afișate.</string>
+    <string name="kinno_all_settings_sections">Afișează toate secțiunile de setări</string>
+    <string name="kinno_all_settings_sections_hint">Include aspectul, profilurile, vizionarea în grup, urmărirea vizionărilor și informațiile despre aplicație, când sunt disponibile.</string>
+    <string name="kinno_library_filters">Filtre</string>
+    <string name="kinno_library_filters_active">Filtre (%1$d)</string>
+    <string name="kinno_library_clear_filters">Șterge filtrele</string>
+    <string name="kinno_library_no_filter_matches">Niciun titlu nu corespunde acestor filtre.</string>
+    <string name="search_best_match">Cea mai bună potrivire</string>
+    <string name="home_empty_no_sources_title">Nu există surse de conținut</string>
+    <string name="web_manage_addons_title">Gestionează extensiile</string>
+    <string name="player_switch_to_mpv">Încearcă alt player (MPV)</string>
+    <string name="stream_info_filename">Numele fișierului</string>
+    <string name="cd_stream_info">Informații despre flux</string>
+    <string name="action_close">Închide</string>
+    <string name="player_error_unsupported_format">Este posibil ca dispozitivul tău să nu accepte formatul acestui flux. Încearcă altă sursă. [%1$s]</string>
+</resources>

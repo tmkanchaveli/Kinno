@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Reservebron proberen…</string>
+    <string name="player_source_waiting">Het starten van deze bron duurt langer dan normaal.</string>
+    <string name="player_keep_waiting">Blijf wachten</string>
+    <string name="player_try_another_source">Probeer een andere bron</string>
+    <string name="stream_backups_title">Reservebronnen</string>
+    <string name="stream_hold_ok_for_backups">Houd OK ingedrukt</string>
+    <string name="stream_play_backup">Afspelen via reservebron</string>
+    <string name="stream_play_numbered_backup">Afspelen via reservebron %1$d</string>
+    <string name="nav_show_live_tv">Tabblad Live-tv tonen</string>
+    <string name="nav_show_live_tv_subtitle">Toon live-tv in de navigatie van dit profiel.</string>
+    <string name="nav_show_sports">Tabblad Sport tonen</string>
+    <string name="nav_show_sports_subtitle">Toon sport in de navigatie van dit profiel.</string>
+    <string name="kinno_choose_source">Bron kiezen</string>
+    <string name="kinno_discover_in_search">Ontdekken via Zoeken</string>
+    <string name="kinno_discover_in_search_hint">Blader door catalogi op het zoekscherm.</string>
+    <string name="kinno_more_settings">Meer instellingen</string>
+    <string name="kinno_more_settings_hint">Kies welke instellingen worden getoond.</string>
+    <string name="kinno_all_settings_sections">Alle instellingenrubrieken tonen</string>
+    <string name="kinno_all_settings_sections_hint">Toon indien beschikbaar de indeling, profielen, samen kijken, kijkregistratie en app-informatie.</string>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d reservebron</item>
+        <item quantity="other">%d reservebronnen</item>
+    </plurals>
+    <string name="kinno_library_filters">Filters</string>
+    <string name="kinno_library_filters_active">Filters (%1$d)</string>
+    <string name="kinno_library_clear_filters">Filters wissen</string>
+    <string name="kinno_library_no_filter_matches">Geen titels komen overeen met deze filters.</string>
+    <string name="search_best_match">Beste overeenkomst</string>
+    <string name="home_empty_no_sources_title">Geen inhoudsbronnen</string>
+    <string name="player_switch_to_mpv">Andere speler proberen (MPV)</string>
+</resources>

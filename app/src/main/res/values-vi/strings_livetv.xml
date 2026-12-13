@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">Tất cả các kênh ở một nơi</string>
+    <string name="livetv_empty_body">Thêm danh sách phát hoặc kết nối với nhà cung cấp truyền hình để bắt đầu xem. Lịch chương trình sẽ hiển thị nếu nguồn có dữ liệu lịch phát sóng.</string>
+    <string name="livetv_add_source">Thêm nguồn</string>
+    <string name="livetv_skipped_entries">Mục không có địa chỉ phát · %1$d</string>
+    <string name="livetv_partial_playlist">Một số mục trong danh sách không có địa chỉ phát. Mở phần nguồn để xem chi tiết.</string>
+</resources>

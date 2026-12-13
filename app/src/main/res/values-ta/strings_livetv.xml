@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="livetv_empty_title">உங்கள் சேனல்கள் ஒரே இடத்தில்</string>
+    <string name="livetv_empty_body">பார்க்கத் தொடங்க ஒரு பிளேலிஸ்ட்டைச் சேர்க்கவும் அல்லது உங்கள் டிவி சேவையை இணைக்கவும். உங்கள் மூலத்தில் நிகழ்ச்சி நிரல் தகவல் இருந்தால் நிகழ்ச்சி வழிகாட்டி தோன்றும்.</string>
+    <string name="livetv_add_source">மூலத்தைச் சேர்</string>
+    <string name="livetv_skipped_entries">இயக்கக்கூடிய முகவரி இல்லாத பதிவுகள் · %1$d</string>
+    <string name="livetv_partial_playlist">பிளேலிஸ்ட்டில் சில பதிவுகளுக்கு இயக்கக்கூடிய முகவரி இல்லை. விவரங்களுக்கு மூலங்களைத் திறக்கவும்.</string>
+</resources>

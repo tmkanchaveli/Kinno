@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading_trying_backup">Po provohet një burim rezervë…</string>
+    <string name="player_source_waiting">Ky burim po vonon të hapet.</string>
+    <string name="player_keep_waiting">Vazhdo të presësh</string>
+    <string name="player_try_another_source">Provo një burim tjetër</string>
+    <string name="stream_backups_title">Burime rezervë</string>
+    <string name="stream_hold_ok_for_backups">Mbaj shtypur OK</string>
+    <string name="stream_play_backup">Luaj burimin rezervë</string>
+    <string name="stream_play_numbered_backup">Luaj burimin rezervë %1$d</string>
+    <string name="nav_show_live_tv">Shfaq skedën TV drejtpërdrejt</string>
+    <string name="nav_show_live_tv_subtitle">Përfshi TV drejtpërdrejt në menynë e këtij profili.</string>
+    <string name="nav_show_sports">Shfaq skedën Sport</string>
+    <string name="nav_show_sports_subtitle">Përfshi sportin në menynë e këtij profili.</string>
+    <plurals name="stream_backups">
+        <item quantity="one">%d burim rezervë</item>
+        <item quantity="other">%d burime rezervë</item>
+    </plurals>
+    <string name="kinno_theme_petrol">Kinno Petrol</string>
+    <string name="kinno_choose_source">Zgjidh burimin</string>
+    <string name="kinno_discover_in_search">Zbulo te Kërkimi</string>
+    <string name="kinno_discover_in_search_hint">Shfleto katalogët nga ekrani i kërkimit.</string>
+    <string name="kinno_more_settings">Më shumë cilësime</string>
+    <string name="kinno_more_settings_hint">Zgjidh cilat cilësime të shfaqen.</string>
+    <string name="kinno_all_settings_sections">Shfaq të gjitha seksionet e cilësimeve</string>
+    <string name="kinno_all_settings_sections_hint">Përfshin paraqitjen, profilet, shikimin në grup, gjurmimin e shikimeve dhe informacionin e aplikacionit kur janë në dispozicion.</string>
+    <string name="kinno_library_filters">Filtra</string>
+    <string name="kinno_library_filters_active">Filtra (%1$d)</string>
+    <string name="kinno_library_clear_filters">Pastro filtrat</string>
+    <string name="kinno_library_no_filter_matches">Asnjë titull nuk përputhet me këta filtra.</string>
+    <string name="search_best_match">Përputhja më e mirë</string>
+    <string name="home_empty_no_sources_title">Nuk ka burime përmbajtjeje</string>
+    <string name="player_switch_to_mpv">Provo një luajtës tjetër (MPV)</string>
+</resources>

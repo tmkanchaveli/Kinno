@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kinno vector reconstruction v1. Source: sibling SVG; see VECTOR-PROVENANCE.md. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="65dp" android:height="65dp" android:viewportWidth="650" android:viewportHeight="650">
+  <group android:translateX="-116" android:translateY="-68">
+    <path android:name="upper-fold-panel" android:pathData="M397 271 685 79C703 66 717 72 717 93V243C717 293 699 325 654 355L568 412 383 298Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear" android:startX="562" android:startY="128" android:endX="556" android:endY="398">
+          <item android:offset="0" android:color="#C72D00" />
+          <item android:offset=".49" android:color="#FF5900" />
+          <item android:offset="1" android:color="#FFB900" />
+        </gradient>
+      </aapt:attr>
+    </path>
+    <path android:name="lower-fold-panel" android:pathData="M381 520 568 401 654 453C697 480 717 517 717 569V690C717 713 704 724 686 711Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear" android:startX="533" android:startY="437" android:endX="642" android:endY="703">
+          <item android:offset="0" android:color="#F04A00" />
+          <item android:offset=".45" android:color="#FF6200" />
+          <item android:offset="1" android:color="#C62E00" />
+        </gradient>
+      </aapt:attr>
+    </path>
+    <path android:name="folded-stem" android:pathData="M274 88C302 69 329 74 352 86 382 102 398 129 398 163V270L378 306 382 521 274 608C251 627 224 630 202 616 176 600 165 574 165 542V237C165 194 177 163 205 138 225 121 251 103 274 88Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear" android:startX="181" android:startY="180" android:endX="351" android:endY="233">
+          <item android:offset="0" android:color="#FFD006" />
+          <item android:offset=".46" android:color="#FF9F00" />
+          <item android:offset="1" android:color="#FF6500" />
+        </gradient>
+      </aapt:attr>
+    </path>
+    <path android:name="play-inset" android:pathData="M350 293C350 264 376 249 399 263L572 369C589 379 590 398 572 410L402 514C377 531 350 517 350 488Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear" android:startX="443" android:startY="277" android:endX="443" android:endY="519">
+          <item android:offset="0" android:color="#FAF5EC" />
+          <item android:offset=".55" android:color="#F9EDDC" />
+          <item android:offset="1" android:color="#FBD5AC" />
+        </gradient>
+      </aapt:attr>
+    </path>
+  </group>
+</vector>
